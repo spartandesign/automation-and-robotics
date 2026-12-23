@@ -29,7 +29,7 @@ add('a1-2',type='A',watch='input, process, output',tries='Try it: run the gear t
   ('Which one is an <strong>output</strong>?','A motor that spins','A button you press','A sensor that sees a hand','A person’s finger','An output makes something happen. A motor makes motion.','Which one does something after the Brain decides?'),
   ('A program says: spin, wait 4 seconds, stop. How long does the motor spin?','About 4 seconds','It never stops','Less than 1 second','About 8 seconds','The wait block holds the program for 4 seconds while the motor keeps spinning.','What is the motor doing during the wait?'),
   ('You changed your code, but the Brain still does the old thing. What did you forget?','To download the new version','To turn the iPad','To rename the motor','To add another motor','The Brain keeps the old program until you download again.','How does new code get to the Brain?'),
-  ('Why is <strong>FirstMotor</strong> a better name than <strong>Motor1</strong> when you have three motors?','It helps a reader tell the motors apart','It makes the motor faster','VEXcode requires it','It uses less battery','Clear names make code easier for people to read. The Brain doesn’t care.','Who reads the names: people or the Brain?')])
+  ('Your robot has three motors. Which set of names is easiest to read in code?','LeftWheel, RightWheel, Arm','Motor1, Motor2, Motor3','A, B, C','Thing, Thing2, Other','Each name says what the motor does.','Which names tell you what each motor moves?')])
 add('a1-3',type='A',watch='how the Res-Q-Bot drives',tries='Try it: drive the robot',
  goals=['I can build a four-wheeled robot from a build guide.','I can find a problem by checking one thing at a time.','I can write comments that say why the blocks are there.'],
  need=['Your 1.2 build and RunMotor program','1.3 build guide in myPLTW','Measuring tape',IP,DOC],
@@ -204,6 +204,28 @@ add('p3-1',type='B',watch='planning your capstone',tries='Try it: go around the 
   ('In round 1, four of six testers pressed the wrong button. What do you do before round 2?','Label the right button or move it','Tell people to be careful','Pick new testers','Ignore it, since two got it right','Most people were confused, so the design needs a better clue.','Four of six is more than half. What does that tell you?'),
   ('Two teammates disagree about the design. What helps most?','Go back to the matrix and the client’s needs','Pick the louder person’s idea','Build two robots','Stop working','The client’s needs give you a fair way to decide.','Who are you designing for?'),
   ('Why finish decorations <strong>after</strong> the main job works?','You may need to take parts off to fix things','Decorations are not allowed','Glue makes the motor faster','The client can’t see them','Fixing is easier when nothing is glued on top.','What happens if a gear breaks under the paint?')])
+# Open-ended questions: named in the grading tables and Canvas rubrics. Points do not change.
+OE={ # slug: {row number: text}; the last row always covers the claim question and the reflection questions
+'a1-1':{2:'Direction log, photo of the two-output build, and open-ended answers about the gear train’s job and your crank setup'},
+'a1-2':{1:'Photo of the motor and cable, a complete port map, and an open-ended answer about clear names'},
+'a1-3':{0:'Labeled photo of the finished robot, and open-ended answers about why rescue teams use robots and what yours must do'},
+'a1-5':{0:'Open-ended answers: what the client changed, and which moves repeat'},
+'a1-6':{0:'Rotation counts for all six gear trains, and an open-ended prediction before you start',3:'Open-ended: the fan challenge, with both gears picked and the math shown'},
+'a1-7':{0:'Open-ended answers: who the toy is for, and what the sketches tell you and leave out'},
+'a1-8':{2:'Photo with a ruler, a complete requirement check, and an open-ended answer about what you’d change'},
+'p1-9':{1:'Decision matrix, labeled sketch, flowchart, port map, and an open-ended answer about why your design won',2:'Working prototype, commented program, three-version test log, and an open-ended answer about what testers did'},
+'a2-1':{0:'System table with each port, and an open-ended answer about who an automatic door helps'},
+'a2-2':{0:'Open-ended: the problem broken into small steps, in order',1:'Three hue readings for each cube, and an open-ended prediction'},
+'a2-3':{2:'Finished photo, commented program, movement test in cm, and an open-ended answer about the next version'},
+'a2-4':{0:'Open-ended answers: what to move and where, and what could make a chain drive fail',2:'Cube test with three trials, and an open-ended answer about the next version'},
+'p2-5':{0:'Design brief with requirements you can test, and an open-ended answer about your user’s needs',1:'Matrix, sketch, flowchart, port map, milestone plan, and an open-ended answer about why your design won',2:'Working system, commented program, three-version test log, and an open-ended answer about what testers did'},
+'p3-1':{1:'Brainstorm, decision matrix, and an open-ended answer about why you chose your idea',6:'Open-ended team reflection: what worked, what you’d change, and how you worked together'}}
+for _s,_k in K.items():
+    _g=[list(r) for r in _k['grade']]
+    for _i,_t in OE.get(_s,{}).items(): _g[_i][0]=_t
+    for r in _g:
+        if r[2]=='Reflect': r[0]='Open-ended: '+r[0][0].lower()+r[0][1:]+', plus the reflection questions'; r[2]='Reflect: claim, evidence, reasoning, and reflection answers. Strong answers use complete sentences and point to a number, photo, or table'
+    _k['grade']=[tuple(r) for r in _g]
 if __name__=='__main__':
     P=dict(zip('a1-1 a1-2 a1-3 a1-4 a1-5 a1-6 a1-7 a1-8 p1-9 a2-1 a2-2 a2-3 a2-4 p2-5 p3-1'.split(),[20]*5+[40,20,20,50]+[30]*4+[60,100]))
     assert set(P)==set(K)

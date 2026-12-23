@@ -103,10 +103,10 @@ def submit(a):
         for b in a[d]:
             if b[0]=='p': out.append(b[1])
             elif b[0]=='t': out.append('Table: '+strip(b[1])[0].lower()+strip(b[1])[1:])
-    n=sum(b[0]=='q' for d in('define','develop','optimize') for b in a[d])
-    if n: out.append('Your written answer in the Doc' if n==1 else f'Your {n} written answers in the Doc')
-    out.append(f'<strong>Claim, evidence, and reasoning: </strong>{a["cer"]}'); out.append(f'{len(a["reflect"])} short reflection answers')
+    out.append('Your answers to every open-ended question below')
     return out
+def openq(parts):
+    return '<h3 id="open">Open-ended questions</h3><p>These count toward your points. Answer them in your '+parts[1]+'.</p><div class="tablewrap"><table class="dtable oq"><tbody><tr><th>Part</th><th>Question</th></tr>'+''.join(f'<tr><td>{p}</td><td>{q}</td></tr>' for p,q in parts[0])+'</tbody></table></div>'+card('note','What a strong answer looks like',ul('It answers the whole question in complete sentences. Aim for two to four.','It gives proof: a number with units, a photo, or a table in your Doc.','It explains <strong>why</strong>. Try: “I know this because…” or “This happened because…”','It’s in your own words.'))
 import re,json
 if __name__=='__main__':
     W=lambda n,t:open(os.path.join(OUT,n),'w').write(t)
@@ -121,10 +121,10 @@ if __name__=='__main__':
         lede=f'<div class="lede"><p><strong>{a["goal"]}</strong> {SUM[g]}</p></div>'
         more=card('code','Want to see more?',f'<p><a href="{BC}{LINK[g][0]}">{LINK[g][1]}</a> in our Build &amp; Code book has more pictures and animations. That class codes in C++, so just use the parts about building.</p>') if g in LINK else ''
         if g=='p3-1':
-            sub=['Capstone Team Notebook, sections A through G, with initials and dates','Photo and screenshot of your working system','Both test pages, with what you changed','Showcase presentation, in class','Team reflection']; lg=''; copy=ext(f'https://docs.google.com/presentation/d/{CAPNB}/copy','Make your team’s Capstone Notebook')
-        else: sub=submit(a); lg=logof(a); copy=ext(f'https://docs.google.com/document/d/{EV[g]}/copy','Make a copy of the '+a['id']+' Evidence Doc')
+            sub=['Capstone Team Notebook, sections A through G, with initials and dates','Photo and screenshot of your working system','Both test pages, with what you changed','Showcase presentation, in class','Your answers to every open-ended question below']; lg=''; oq=openq(([('Brainstorm and decide','We chose this design because…'),('Reflect','What was the best part of your system? Give evidence.'),('Reflect','If you made a version 3, what one thing would you change, and why?'),('Reflect','Which team norms helped? What would make your team better?')],'Capstone Team Notebook')); copy=ext(f'https://docs.google.com/presentation/d/{CAPNB}/copy','Make your team’s Capstone Notebook')
+        else: sub=submit(a); lg=logof(a); oq=openq(([(d.title(),b[1]) for d in('define','develop','optimize') for b in a[d] if b[0]=='q']+[('Claim, evidence, reasoning',a['cer'])]+[('Reflect',x) for x in a['reflect']],'Evidence Doc')); copy=ext(f'https://docs.google.com/document/d/{EV[g]}/copy','Make a copy of the '+a['id']+' Evidence Doc')
         ti=f'<ol><li>{copy}. {"One copy for the whole team." if a["mode"]=="G" else "Everyone makes their own."}</li><li>Finish every part. Save it as a PDF. <a href="turn-in.html">Here’s how on an iPad</a>.</li><li>Submit it on Canvas by <strong>{due}, 11:59 pm</strong>. {who}</li></ol>'
-        ctx=dict(due=due,kind=kind+' work',n=n,log=lg,submit=sub,turnin=ti,more=more,test={'p1-9':testcard('L1'),'p2-5':testcard('L2'),'p3-1':testcard('U')}.get(g,''))
+        ctx=dict(openq=oq,due=due,kind=kind+' work',n=n,log=lg,submit=sub,turnin=ti,more=more,test={'p1-9':testcard('L1'),'p2-5':testcard('L2'),'p3-1':testcard('U')}.get(g,''))
         eye={'1':'Lesson 1 · Automating Mechanisms','2':'Lesson 2 · Sensors and Systems','3':'Lesson 3 · Create and Automate'}[L]
         W(g+'.html',page(f"{a['id']} · {a['title']} — Automation &amp; Robotics",lede+f'<article class="prose wrap">{full(g,a["title"],ss,inner,ctx)}</article>',a['goal'],a['id'],a['id'],eye,a['title'],'<script src="mech.js"></script>'))
         rowsL[L]+=f'<tr><td><a href="{g}.html">{a["id"]} {a["title"]}</a></td><td>{kind}</td><td>{due}</td><td>{a["pts"]}</td></tr>'

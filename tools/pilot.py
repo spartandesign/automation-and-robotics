@@ -155,7 +155,7 @@ def full(g,title,secs,inner,ctx):
     if code: o+='<h2 id="fix">If it doesn’t work</h2><ol>'+''.join(f'<li>{x}</li>' for x in fixes(c))+'</ol><p>Check one thing at a time, then test again. Can’t connect? See <a href="ipad.html#trouble">iPad connection help</a>.</p>'
     o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('learn','🔎 Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')+ctx['more']
     rec=p.get('recap') or [q[0] for q in next(s for s in V[w]['scenes'] if s['h']=='Recap')['segs'][1:]]
-    o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+graded(g)+quiz(g,ctx['n'])
+    o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+ctx['openq']+graded(g)+quiz(g,ctx['n'])
     o+=card('tip','✅ Turn it in',ctx['turnin'])+ctx['test']+terms(p['terms'])+'<p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. The activity itself is in myPLTW.</p>'
     return o
 # ---------- iPad page ----------

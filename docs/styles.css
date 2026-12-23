@@ -537,3 +537,4 @@ a.ext::after{content:"\2197";font-size:.78em;margin-left:2px;color:var(--blue);v
 @media (max-width:640px){.steps__min{grid-column:2;}}
 .dtable .tot td{font-weight:800;}.logt td{height:34px;}.listen__speed button{min-height:36px;}
 .card--learn{background:var(--soft);border-left-color:var(--blue);}.card--learn .card__title{color:var(--blue-ink);}
+.oq td:first-child{width:30%;font-weight:600}@media(max-width:880px){.oq,.gr{white-space:normal!important}}
