@@ -32,7 +32,7 @@ function modal(title){c.fillStyle='rgba(20,30,50,.35)';c.fillRect(0,116,1280,514
 function pill(l,x,y,w,col){M.rr(c,x-w/2,y-21,w,42,8,col||M.B);M.text(c,l,x,y+1,18,'#fff','center',800)}
 function build(s,t){c.fillStyle='#EEF2F8';c.fillRect(860,116,420,514);c.fillStyle='#CBD4E1';c.fillRect(859,116,1,514);M.text(c,s.v.title||'Your build',880,142,18,M.K,'left',800);var v=s.v,a=s.pos;
  c.save();c.translate(878,168);c.scale(.51,.51);
- if(v.kind==='train'){M.motor(c,0,70,120,s.vel!==0);M.line(c,[[120,118],[190,118]],'#8a94a3',12);M.train(c,190,118,88,a)}
+ if(v.kind==='train'){M.mtrain(c,372,172,76,a,s.vel!==0)}
  else if(v.kind==='robot'){var x=Math.max(110,Math.min(660,140+a*100));M.S.robot(c,0,{x:x,bump:v.bump,press:v.press});if(v.hand){c.beginPath();c.arc(x+88,120+(v.press?22:0),24,0,7);c.fillStyle='rgba(197,90,17,.55)';c.fill()}}
  else if(v.kind==='door')M.S.door(c,0,{p:v.p||0,open:Math.max(0,Math.min(1,a)),lit:!!v.lit,quiet:1});
 

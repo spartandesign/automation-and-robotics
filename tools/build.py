@@ -1,6 +1,7 @@
 import os,sys,html
 sys.path.insert(0,os.path.dirname(__file__))
 from data import *; from figs import *; from pilot import full,card,IPAD,P,K,logtable,ALIAS,GLO
+from steps import ASM
 OUT=os.path.join(os.path.dirname(__file__),'..','docs')
 BC='https://spartandesign.github.io/build-and-code/'
 S=lambda i,h,f,b,fix='':dict(i=i,h=h,f=f,b=b,fix=fix)
@@ -126,7 +127,7 @@ if __name__=='__main__':
         ti=f'<ol><li>{copy}. {"One copy for the whole team." if a["mode"]=="G" else "Everyone makes their own."}</li><li>Finish every part. Save it as a PDF. <a href="turn-in.html">Here’s how on an iPad</a>.</li><li>Submit it on Canvas by <strong>{due}, 11:59 pm</strong>. {who}</li></ol>'
         ctx=dict(openq=oq,due=due,kind=kind+' work',n=n,log=lg,submit=sub,turnin=ti,more=more,test={'p1-9':testcard('L1'),'p2-5':testcard('L2'),'p3-1':testcard('U')}.get(g,''))
         eye={'1':'Lesson 1 · Automating Mechanisms','2':'Lesson 2 · Sensors and Systems','3':'Lesson 3 · Create and Automate'}[L]
-        W(g+'.html',page(f"{a['id']} · {a['title']} — Automation &amp; Robotics",lede+f'<article class="prose wrap">{full(g,a["title"],ss,inner,ctx)}</article>',a['goal'],a['id'],a['id'],eye,a['title'],'<script src="mech.js"></script>'+('<script src="asm3d.js" defer></script>' if g=='a1-1' else '')))
+        W(g+'.html',page(f"{a['id']} · {a['title']} — Automation &amp; Robotics",lede+f'<article class="prose wrap">{full(g,a["title"],ss,inner,ctx)}</article>',a['goal'],a['id'],a['id'],eye,a['title'],'<script src="mech.js"></script>'+('<script src="asm3d.js" defer></script>' if g in ASM else '')))
         rowsL[L]+=f'<tr><td><a href="{g}.html">{a["id"]} {a["title"]}</a></td><td>{kind}</td><td>{due}</td><td>{a["pts"]}</td></tr>'
     sect=lambda L:''.join(f'<section id="{i}"><h2>{h}</h2>{b}</section>' for i,h,b in L)
     W('ipad.html',page('VEXcode EXP on your iPad — Automation &amp; Robotics','<div class="lede"><p><strong>Connect your iPad to your EXP Brain, then save, download, and run a program.</strong> Use this page the first time you code, or any time your iPad won’t connect. You don’t need a computer or a cable.</p></div><article class="prose wrap">'+sect(IPAD)+'</article>','Connect an iPad to a VEX EXP Brain, save, download, and run','iPad','iPad','Start here','Set Up VEXcode EXP on Your iPad'))
