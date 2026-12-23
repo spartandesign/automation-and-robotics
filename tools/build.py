@@ -1,6 +1,6 @@
 import os,sys,html
 sys.path.insert(0,os.path.dirname(__file__))
-from data import *; from figs import *
+from data import *; from figs import *; from pilot import FULL,card
 OUT=os.path.join(os.path.dirname(__file__),'..','docs')
 BC='https://spartandesign.github.io/build-and-code/'
 S=lambda i,h,f,b,fix='':dict(i=i,h=h,f=f,b=b,fix=fix)
@@ -34,7 +34,7 @@ C={
  S('matrix','Use a decision matrix','',tb(['Design','Resources','Time','Client needs','Total'],['Robot arm','✘','✘','✔','1'],['<b>Rolling cart</b>','✔','✔','✔','<b>3</b>'],['Drone','✘','✘','✘','0'])+pp('Give a ✔ when the idea meets the need. The most checks wins. If two designs tie, build the one you can test sooner.')),
  S('usertest','Watch a user test','',ol('Tell the other team what it’s for, but not how to use it.','Stay quiet and watch.','Write what they <b>do</b>, not just what they say.','Ask one question at the end: “What confused you?”')+pp('If they press the wrong thing, that isn’t their mistake. It’s a clue about your design.')),PITCH],
 'a2-1':[S('ifthen','If-then in a flowchart',flow([('o','Start'),('d','Does the sensor|see an object?','Keep the|LED off'),('r','Turn the LED on'),('r','Open the door'),('r','Wait 3 seconds'),('r','Close the door')],'Flowchart with a yes or no decision'),pp('A diamond asks a yes-or-no question. Each answer gets its own arrow.')),
- S('forever','Why you need a forever loop','','<div class="sim" id="door"><div class="scene"><div class="dl"></div><div class="dr"></div><span class="led"></span></div><div class="ctl"><button id="hand" type="button" aria-pressed="false">Put a hand in front</button><label><input type="checkbox" id="fv" checked> Use a forever loop</label><button id="run" type="button">Run the program</button></div><p id="msg" aria-live="polite">Press Run to start.</p></div>'+pp('Without the loop, the Brain checks the sensor <b>once</b>, right when the program starts. With the loop, it keeps checking.')),
+ S('forever','Why you need a forever loop','','<div class="sim" id="door"><div class="scene"><div class="dl"></div><div class="dr"></div><span class="led"></span></div><div class="sim__bar"><button class="sim__btn" id="hand" type="button" aria-pressed="false">Put a hand in front</button><label><input type="checkbox" id="fv" checked> Use a forever loop</label><button class="sim__btn sim__btn--go" id="run" type="button">Run the program</button></div><p class="sim__say" id="msg" aria-live="polite">Press Run to start.</p></div>'+pp('Without the loop, the Brain checks the sensor <b>once</b>, right when the program starts. With the loop, it keeps checking.')),
  S('led','Turn the LED off, too','',blocks([(0,'ev','when started'),(0,'co','forever'),(1,'co','if object detected then'),(2,'ou','set LED to on'),(2,'mo','open the door, wait, close it'),(1,'co','else'),(2,'ou','set LED to off')])+pp('The LED stays the way you left it. If you never turn it off, it can stay on even after the program ends.'))],
 'a2-2':[S('parts','Break it into parts','',ol('Can the sensor see a cube at all?','Can it tell one color from the others?','Can the Brain show the right word?','Does it work for every color?')+pp('Finish and test <b>one</b> small part before you start the next. This is called decomposition.')),
  S('hue','Hue is a number on a wheel',hue(),'<label class="sl">Hue: <b id="hv">0</b>° <input type="range" id="hr" min="0" max="359" value="0"></label><p id="hn" aria-live="polite"></p>'+pp('The optical sensor reports color as a number from 0 to 359. Red sits at <b>both</b> ends of the numbers, near 0 and near 359.','The numbers change with light and distance. Trust your own readings.'),'Readings jumping around? Keep the cube at the same distance and keep the sensor out of shadows.'),
@@ -52,21 +52,52 @@ TURN=[S('check','Check your Doc first','',ul('Every name is at the top.','Every 
  S('laptop','On a laptop','',ol('In Google Docs, click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b>.','Open the assignment in Canvas and click <b>Start Assignment</b>.','Choose <b>File Upload</b> and pick your PDF.','Click <b>Submit Assignment</b>.')),
  S('ipad','On an iPad','',ol('In the Google Docs app, tap <b>⋯</b>, then <b>Share &amp; export</b>, then <b>Send a copy</b>.','Choose <b>PDF</b> and tap <b>OK</b>.','Tap <b>Save to Files</b>.','Open the assignment in Canvas, start your submission, choose <b>File Upload</b>, and pick your PDF.')),
  S('who','Who turns it in?','',tb(['Kind of work','Who submits'],['Individual','Everyone turns in their own PDF'],['Group','The team leader turns in one PDF for the team']),'After you submit, open it once in Canvas to make sure it’s the right file and all the photos show.')]
-def page(title,body,desc,home=0):
-    nav='' if home else '<a class="home" href="index.html">← All guides</a>'
-    return f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{html.escape(desc)}"><link rel="stylesheet" href="styles.css"></head><body><header class="top"><div>{nav}<span>Automation &amp; Robotics · Picture Guides</span></div></header><main>{body}</main><footer>Mary R. Stauffer Middle School · Period 4 · Spring 2027. Class support pages by the teacher. Not a VEX or PLTW product.</footer><script src="guide.js"></script></body></html>\n'
-def secs(ss): return '<nav class="jump" aria-label="On this page">'+''.join(f'<a href="#{x["i"]}">{x["h"]}</a>' for x in ss)+'</nav>'+''.join(f'<section id="{x["i"]}"><h2>{x["h"]}</h2>'+(f'<figure>{x["f"]}</figure>' if x['f'] else '')+x['b']+(f'<div class="fix"><b>🔧 Tip:</b> {x["fix"]}</div>' if x['fix'] else '')+'</section>' for x in ss)
+SUM={
+'a1-1':'You build a row of gears, turn it with a crank, and watch how each gear moves. Then you change the build so one input gear turns two output gears. Every machine in this class starts with these ideas.',
+'a1-2':'You take the gear train from 1.1 and let a motor turn it. You plug the motor into the Brain, name it in VEXcode, and write your first program. Then you find out why a program needs a wait.',
+'a1-3':'Your gear train becomes a robot with four wheels. You build it, program it to drive, and test how far and how straight it goes. When something goes wrong, you find the cause one step at a time.',
+'a1-4':'Your client wants the robot to do a dance to say thank you. You plan the moves in a flowchart, add a bumper switch, and write a program that starts when someone presses it. You take turns as driver and navigator.',
+'a1-5':'The client wants a longer dance. Instead of adding more and more blocks, you find the part that repeats and put it in a loop. Then you compare the two programs.',
+'a1-6':'You count turns and count teeth to find gear ratios. Then you use the ratios to predict which setups are faster and which have more turning force. At the end, you choose gears for a fan.',
+'a1-7':'You build a cat toy from someone else’s sketches. A special joint lets the toy keep turning when the shaft bends. You test it on flat and bumpy ground, then draw a better sketch.',
+'a1-8':'You design a tall device that can look around a corner. Bevel gears carry the turn from your hand crank up to the head. You build it, measure it, and check it against the requirements.',
+'p1-9':'Your team picks a client and solves a real problem for them. You write a brief, compare ideas, build and code a prototype, let another team try it, and pitch what you made.',
+'a2-1':'Your motor becomes a door. An optical sensor watches for a person, and the program decides when to open, when to close, and when to light the LED. You use if-then blocks inside a loop.',
+'a2-2':'Your sensor reads the color of each cube, and the Brain shows a message for it. You solve the problem in small parts and test each part before you add the next.',
+'a2-3':'You turn a spinning motor into up-and-down motion with a cam and a follower. Then you add a sensor so the decoration moves when someone comes close.',
+'a2-4':'You use a chain and two sprockets to move cubes from one place to another. You set the chain tension, line up the sprockets, and test how well it carries a load.',
+'p2-5':'Your team uses everything from the unit. You choose a client, plan your time, and build a system that senses, decides, and acts. Then you test it, improve it, and pitch it.'}
+def page(title,body,desc,ch='index',num='',eye='',h1='',scripts=''):
+    if ch!='index': body=f'<div class="chead"><div class="chead__in"><div class="chead__num">{num}</div><div><p class="chead__eyebrow">{eye}</p><h1 class="chead__title">{h1}</h1></div></div></div>'+body
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content="{html.escape(desc)}"><link rel="stylesheet" href="styles.css"></head>
+<body data-chapter="{ch}">
+<header class="topbar"><div class="topbar__in"><span class="topbar__mark">PERIOD 4 · VEX EXP</span><span class="topbar__title">Automation &amp; Robotics</span><span class="topbar__school">Mary R. Stauffer MS · Downey USD</span><button class="menu-btn" id="menuBtn" aria-label="Toggle contents">Contents</button></div></header>
+<div class="book"><nav class="toc" id="toc" aria-label="Table of contents"></nav><main class="main">{body}<nav class="pager" id="pager" aria-label="Activity navigation"></nav></main></div>
+<script src="nav.js"></script>{scripts}<script src="guide.js"></script></body></html>
+'''
+tip=lambda x:card('tip','🔧 Tip',f'<p>{x}</p>')
+inner=lambda x:(f'<figure class="pic">{x["f"]}</figure>' if x['f'] else '')+x['b']+(tip(x['fix']) if x['fix'] else '')
+jump=lambda L:'<nav class="jump" aria-label="On this page">'+''.join(f'<a href="#{i}">{h}</a>' for i,h in L)+'</nav>'
+def secs(ss): return jump([(x['i'],x['h']) for x in ss])+''.join(f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}</section>' for x in ss)
+JUMP={'a1-2':[('watch','▶ Watch first'),('system','Input and output'),('mech','See it move'),('ports','Ports'),('wait','The wait block'),('code','▶ Programming screencast'),('fix','Troubleshoot'),('recap','Recap'),('research','Research'),('check','Check yourself')]}
 if __name__=='__main__':
     W=lambda n,t:open(os.path.join(OUT,n),'w').write(t)
     cards={'1':'','2':''}
-    for k,a in enumerate(A):
-        ss=C[a['slug']]; want={b[2] for d in('define','develop','optimize') for b in a[d] if b[0]=='s'}|({'pitch'} if a.get('pitch') else set()); assert want=={x['i'] for x in ss},(a['slug'],want)
-        kind='Group' if a['mode']=='G' else 'Individual'; due=fmt(a['due'])
-        more=''
-        if a['slug'] in LINK: u,l=LINK[a['slug']]; more=f'<section class="more"><h2>Want to see more?</h2><p><a href="{BC}{u}">{l}</a> in our Build &amp; Code book has more pictures and animations. That class codes in C++, so just use the parts about building.</p></section>'
-        pv=f'<a href="{A[k-1]["slug"]}.html">← {A[k-1]["id"]}</a>' if k else '<span></span>'; nx=f'<a href="{A[k+1]["slug"]}.html">{A[k+1]["id"]} →</a>' if k<len(A)-1 else '<span></span>'
-        W(a['slug']+'.html',page(f"{a['id']} {a['title']} · Picture Guide",f'<p class="eye">{kind} · Due {due}</p><h1>{a["id"]} {a["title"]}</h1><p class="lead">{a["goal"]}</p>'+secs(ss)+more+f'<p class="ti"><a href="turn-in.html">How to turn in your PDF</a></p><nav class="pn">{pv}{nx}</nav>',a['goal']))
-        cards[a['id'][0]]+=f'<a class="card" href="{a["slug"]}.html"><b>{a["id"]} {a["title"]}</b><span>{kind} · Due {due}</span></a>'
-    W('turn-in.html',page('Turn it in · Picture Guide','<h1>Turn it in on Canvas as a PDF</h1><p class="lead">Do this once, after every part is finished.</p>'+secs(TURN),'How to save a Google Doc as a PDF and submit it on Canvas'))
-    W('index.html',page('Automation & Robotics · Picture Guides',f'<h1>Picture guides</h1><p class="lead">Stuck on a word or a step? Open the guide for your activity. Your instructions are in myPLTW and Canvas. These pages show you what things look like.</p><h2>Lesson 1: Automating Mechanisms</h2><div class="cards">{cards["1"]}</div><h2>Lesson 2: Sensors and Systems</h2><div class="cards">{cards["2"]}</div><h2>Every time</h2><div class="cards"><a class="card" href="turn-in.html"><b>Turn it in as a PDF</b><span>Laptop and iPad steps</span></a></div>','Picture guides for Automation and Robotics, Period 4',1))
+    for a in A:
+        g=a['slug']; ss=C[g]; want={b[2] for d in('define','develop','optimize') for b in a[d] if b[0]=='s'}|({'pitch'} if a.get('pitch') else set()); assert want=={x['i'] for x in ss},(g,want)
+        kind='Group' if a['mode']=='G' else 'Individual'; due=fmt(a['due']); L=a['id'][0]
+        lede=f'<div class="lede"><p><strong>Goal:</strong> {a["goal"]}</p><p><strong>What you’ll do:</strong> {SUM[g]}</p></div>'
+        note=card('note','Use this page to review',f'<p>Do the activity in <a href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>. Come back here when you missed a day, got stuck, or want to see it again. <b>{kind} work · Due {due}</b></p>')
+        if g in FULL: body=jump(JUMP[g])+FULL[g]['body']({x['i']:inner(x) for x in ss})
+        else: body=secs(ss)
+        if g in LINK: u,l=LINK[g]; body+=card('code','Want to see more?',f'<p><a href="{BC}{u}">{l}</a> in our Build &amp; Code book has more pictures and animations. That class codes in C++, so just use the parts about building.</p>')
+        body+='<p><a href="turn-in.html">How to turn in your PDF</a></p>'
+        W(g+'.html',page(f"{a['id']} {a['title']} · Automation & Robotics".replace('&','&amp;'),lede+f'<article class="prose wrap">{note}{body}</article>',a['goal'],a['id'],a['id'],'Lesson 1 · Automating Mechanisms' if L=='1' else 'Lesson 2 · Sensors and Systems',a['title'],'<script src="mech.js"></script>' if g in FULL else ''))
+        cards[L]+=f'<a class="acard" href="{g}.html"><b>{a["id"]} {a["title"]}</b><span>{kind} · Due {due}</span></a>'
+    W('turn-in.html',page('Turn it in · Automation &amp; Robotics','<div class="lede"><p>Do this once, after every part is finished.</p></div><article class="prose wrap">'+secs(TURN)+'</article>','How to save a Google Doc as a PDF and submit it on Canvas','PDF','PDF','Every time','Turn it in on Canvas'))
+    W('index.html',page('Automation &amp; Robotics · Period 4',f'<div class="hero"><div class="hero__in"><p class="hero__eyebrow">Period 4 · Spring 2027</p><h1>Automation &amp; Robotics</h1><p>Review what you did in class, or catch up on a day you missed. Your activities are still in myPLTW, and your work is still turned in on Canvas.</p></div></div><article class="prose wrap"><h2>Lesson 1: Automating Mechanisms</h2><div class="cards">{cards["1"]}</div><h2>Lesson 2: Sensors and Systems</h2><div class="cards">{cards["2"]}</div><h2>Every time</h2><div class="cards"><a class="acard" href="turn-in.html"><b>Turn it in as a PDF</b><span>Laptop and iPad steps</span></a></div><p class="sources">Class support pages by Coach T. Not a VEX or PLTW product.</p></article>','Review pages for Automation and Robotics, Period 4'))
+    import json; bc=open(os.path.join(os.path.dirname(__file__),'nav_logic.js')).read()
+    book=[dict(unit='Lesson 1 · Automating Mechanisms',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='1']),dict(unit='Lesson 2 · Sensors & Systems',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='2']),dict(unit='Every time',chapters=[dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html')])]
+    W('nav.js','/* Built by tools/build.py */\nconst BOOK = '+json.dumps(book,ensure_ascii=False,indent=1)+';\n'+bc)
     open(os.path.join(OUT,'.nojekyll'),'w').close()
