@@ -1,0 +1,11 @@
+/* generic concept video: SPEC.scenes = [{h,k,...,ids:[...]}] */
+var SC=SPEC.scenes;
+function mech(m,o,a,x,y,k){c.save();c.translate(x,y);c.scale(k,k);M.S[m](c,a,o);c.restore()}
+function draw(t){var i=0;SC.forEach(function(s,k){if(t>=at[s.ids[0]].start-.05)i=k});var s=SC[i],t0=at[s.ids[0]].start,a=Math.max(0,t-t0)*(s.r||.25)+(s.a0||0);head(SPEC.tag,s.h,i,SC.length);
+ if(s.k==='title'){c.letterSpacing='4px';M.text(c,SPEC.lesson,640,118,18,M.O,'center',700);c.letterSpacing='0px';M.text(c,SPEC.title,640,178,58,M.N,'center',900);mech(s.m,s.o,a,260,235,1)}
+ if(s.k==='steps')s.c.forEach(function(q,k){fade(E((t-t0-.4-k*1.5)/.5),function(){var x=105+k*365;M.rr(c,x,190,340,300,18,'#fff','#CFE0F2',3);M.rr(c,x,190,340,8,4,M.O);c.beginPath();c.arc(x+170,275,42,0,7);c.fillStyle=M.N;c.fill();M.text(c,String(k+1),x+170,277,40,'#fff','center',900);wrap(q[0],x+170,375,28,300,M.N,'center',800);wrap(q[1],x+170,440,22,300,M.Y,'center')})});
+ if(s.k==='mech'){mech(s.m,s.o,a,s.t?165:140,s.t?95:130,s.t?1.25:1.32);if(s.t)s.t.forEach(function(q,k){if(t>=at[s.ids[Math.min(k,s.ids.length-1)]].start&&(k===s.t.length-1||t<at[s.ids[Math.min(k+1,s.ids.length-1)]].start))fade(1,function(){M.rr(c,240,540,800,66,14,'#fff',M.O,3);M.text(c,q,640,574,27,M.N,'center',800)})})}
+ if(s.k==='comp')s.c.forEach(function(q,k){fade(P(t,s.ids[Math.min(k,s.ids.length-1)],s.ids.length>1?0:k*1.2,.5),function(){var x=110+k*550,g=q[2];M.rr(c,x,165,510,380,18,'#fff',g?M.G:M.O,4);M.rr(c,x,165,510,70,18,g?M.G:M.O);c.fillRect(x+2,200,506,35);M.text(c,q[0],x+255,201,29,'#fff','center',800);q[1].forEach(function(l,j){wrap(l,x+255,295+j*(q[1].length>3?56:70),26,450,M.K,'center',600)})})});
+ if(s.k==='list')s.c.forEach(function(r,k){fade(P(t,s.ids[Math.min(k+1,s.ids.length-1)],0,.5),function(){var dy=112,y=120+k*dy+(4-s.c.length)*50;M.rr(c,220,y,840,dy-18,12,'#fff','#CFE0F2',2);M.rr(c,220,y,8,dy-18,4,M.O);M.text(c,String(k+1),270,y+47,28,M.O,'center',800);M.text(c,r,315,y+47,27,M.N,'left',700)})});
+ if(s.k==='end'){mech(s.m,s.o,a,355,85,.75);s.c.forEach(function(q,k){fade(E((t-t0-.3-k*1.4)/.5),function(){var n=s.c.length,x=n===1?425:190+k*470;M.rr(c,x,400,430,140,18,k===n-1?M.N:'#fff',k===n-1?M.N:M.O,4);M.text(c,q[0],x+215,450,29,k===n-1?'#fff':M.O,'center',800);M.text(c,q[1],x+215,497,22,k===n-1?'#D7E5F5':M.Y,'center')})})}
+}

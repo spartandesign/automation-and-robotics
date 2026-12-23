@@ -1,6 +1,16 @@
 /* Built by tools/build.py */
 const BOOK = [
  {
+  "unit": "Start here",
+  "chapters": [
+   {
+    "n": "iPad",
+    "title": "Set up your iPad",
+    "file": "ipad.html"
+   }
+  ]
+ },
+ {
   "unit": "Lesson 1 · Automating Mechanisms",
   "chapters": [
    {

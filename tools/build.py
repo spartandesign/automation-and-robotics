@@ -1,6 +1,6 @@
 import os,sys,html
 sys.path.insert(0,os.path.dirname(__file__))
-from data import *; from figs import *; from pilot import FULL,card
+from data import *; from figs import *; from pilot import full,card,IPAD
 OUT=os.path.join(os.path.dirname(__file__),'..','docs')
 BC='https://spartandesign.github.io/build-and-code/'
 S=lambda i,h,f,b,fix='':dict(i=i,h=h,f=f,b=b,fix=fix)
@@ -49,8 +49,8 @@ C={
 LINK={'a1-1':('chapter-04.html','Mechanical gears'),'a1-2':('chapter-08.html','Robots as systems'),'a1-6':('gears-showcase.html','Gears showcase'),'a1-8':('appendix-a-mechanisms.html#bevel','Bevel gears'),'a2-3':('appendix-a-mechanisms.html#cam','Cam and follower'),'a2-4':('appendix-a-mechanisms.html#chain','Chain and sprocket'),'p1-9':('mechanisms-showcase.html','Mechanisms showcase'),'p2-5':('mechanisms-showcase.html','Mechanisms showcase')}
 DEV=dict(slug='turn-in',id='',title='Turn it in on Canvas as a PDF')
 TURN=[S('check','Check your Doc first','',ul('Every name is at the top.','Every box is filled in.','Photos are clear, and code is big enough to read.','Group work: the whole team is finished.')),
- S('laptop','On a laptop','',ol('In Google Docs, click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b>.','Open the assignment in Canvas and click <b>Start Assignment</b>.','Choose <b>File Upload</b> and pick your PDF.','Click <b>Submit Assignment</b>.')),
  S('ipad','On an iPad','',ol('In the Google Docs app, tap <b>⋯</b>, then <b>Share &amp; export</b>, then <b>Send a copy</b>.','Choose <b>PDF</b> and tap <b>OK</b>.','Tap <b>Save to Files</b>.','Open the assignment in Canvas, start your submission, choose <b>File Upload</b>, and pick your PDF.')),
+ S('laptop','On a laptop','',ol('In Google Docs, click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b>.','Open the assignment in Canvas and click <b>Start Assignment</b>.','Choose <b>File Upload</b> and pick your PDF.','Click <b>Submit Assignment</b>.')),
  S('who','Who turns it in?','',tb(['Kind of work','Who submits'],['Individual','Everyone turns in their own PDF'],['Group','The team leader turns in one PDF for the team']),'After you submit, open it once in Canvas to make sure it’s the right file and all the photos show.')]
 SUM={
 'a1-1':'You build a row of gears, turn it with a crank, and watch how each gear moves. Then you change the build so one input gear turns two output gears. Every machine in this class starts with these ideas.',
@@ -80,7 +80,6 @@ tip=lambda x:card('tip','🔧 Tip',f'<p>{x}</p>')
 inner=lambda x:(f'<figure class="pic">{x["f"]}</figure>' if x['f'] else '')+x['b']+(tip(x['fix']) if x['fix'] else '')
 jump=lambda L:'<nav class="jump" aria-label="On this page">'+''.join(f'<a href="#{i}">{h}</a>' for i,h in L)+'</nav>'
 def secs(ss): return jump([(x['i'],x['h']) for x in ss])+''.join(f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}</section>' for x in ss)
-JUMP={'a1-2':[('watch','▶ Watch first'),('system','Input and output'),('mech','See it move'),('ports','Ports'),('wait','The wait block'),('code','▶ Programming screencast'),('fix','Troubleshoot'),('recap','Recap'),('research','Research'),('check','Check yourself')]}
 if __name__=='__main__':
     W=lambda n,t:open(os.path.join(OUT,n),'w').write(t)
     cards={'1':'','2':''}
@@ -89,15 +88,15 @@ if __name__=='__main__':
         kind='Group' if a['mode']=='G' else 'Individual'; due=fmt(a['due']); L=a['id'][0]
         lede=f'<div class="lede"><p><strong>Goal:</strong> {a["goal"]}</p><p><strong>What you’ll do:</strong> {SUM[g]}</p></div>'
         note=card('note','Use this page to review',f'<p>Do the activity in <a href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>. Come back here when you missed a day, got stuck, or want to see it again. <b>{kind} work · Due {due}</b></p>')
-        if g in FULL: body=jump(JUMP[g])+FULL[g]['body']({x['i']:inner(x) for x in ss})
-        else: body=secs(ss)
+        J,o=full(g,a['title'],ss,inner); body=jump(J)+o
         if g in LINK: u,l=LINK[g]; body+=card('code','Want to see more?',f'<p><a href="{BC}{u}">{l}</a> in our Build &amp; Code book has more pictures and animations. That class codes in C++, so just use the parts about building.</p>')
         body+='<p><a href="turn-in.html">How to turn in your PDF</a></p>'
-        W(g+'.html',page(f"{a['id']} {a['title']} · Automation & Robotics".replace('&','&amp;'),lede+f'<article class="prose wrap">{note}{body}</article>',a['goal'],a['id'],a['id'],'Lesson 1 · Automating Mechanisms' if L=='1' else 'Lesson 2 · Sensors and Systems',a['title'],'<script src="mech.js"></script>' if g in FULL else ''))
+        W(g+'.html',page(f"{a['id']} {a['title']} · Automation & Robotics".replace('&','&amp;'),lede+f'<article class="prose wrap">{note}{body}</article>',a['goal'],a['id'],a['id'],'Lesson 1 · Automating Mechanisms' if L=='1' else 'Lesson 2 · Sensors and Systems',a['title'],'<script src="mech.js"></script>'))
         cards[L]+=f'<a class="acard" href="{g}.html"><b>{a["id"]} {a["title"]}</b><span>{kind} · Due {due}</span></a>'
+    W('ipad.html',page('VEXcode EXP on your iPad · Automation &amp; Robotics','<div class="lede"><p><strong>Goal:</strong> Connect your iPad to your EXP Brain, then save, download, and run a program.</p><p><strong>When to use it:</strong> The first time you code, or any time your iPad won’t connect. You don’t need a computer or a cable.</p></div><article class="prose wrap">'+jump([(i,h) for i,h,_ in IPAD])+''.join(f'<section id="{i}"><h2>{h}</h2>{b}</section>' for i,h,b in IPAD)+'</article>','Connect an iPad to a VEX EXP Brain, save, download, and run','iPad','iPad','Start here','Set Up VEXcode EXP on Your iPad'))
     W('turn-in.html',page('Turn it in · Automation &amp; Robotics','<div class="lede"><p>Do this once, after every part is finished.</p></div><article class="prose wrap">'+secs(TURN)+'</article>','How to save a Google Doc as a PDF and submit it on Canvas','PDF','PDF','Every time','Turn it in on Canvas'))
-    W('index.html',page('Automation &amp; Robotics · Period 4',f'<div class="hero"><div class="hero__in"><p class="hero__eyebrow">Period 4 · Spring 2027</p><h1>Automation &amp; Robotics</h1><p>Review what you did in class, or catch up on a day you missed. Your activities are still in myPLTW, and your work is still turned in on Canvas.</p></div></div><article class="prose wrap"><h2>Lesson 1: Automating Mechanisms</h2><div class="cards">{cards["1"]}</div><h2>Lesson 2: Sensors and Systems</h2><div class="cards">{cards["2"]}</div><h2>Every time</h2><div class="cards"><a class="acard" href="turn-in.html"><b>Turn it in as a PDF</b><span>Laptop and iPad steps</span></a></div><p class="sources">Class support pages by Coach T. Not a VEX or PLTW product.</p></article>','Review pages for Automation and Robotics, Period 4'))
+    W('index.html',page('Automation &amp; Robotics · Period 4',f'<div class="hero"><div class="hero__in"><p class="hero__eyebrow">Period 4 · Spring 2027</p><h1>Automation &amp; Robotics</h1><p>Review what you did in class, or catch up on a day you missed. Your activities are still in myPLTW, and your work is still turned in on Canvas.</p></div></div><article class="prose wrap"><h2>Start here</h2><div class="cards"><a class="acard" href="ipad.html"><b>Set up VEXcode EXP on your iPad</b><span>Connect, save, download, and run</span></a></div><h2>Lesson 1: Automating Mechanisms</h2><div class="cards">{cards["1"]}</div><h2>Lesson 2: Sensors and Systems</h2><div class="cards">{cards["2"]}</div><h2>Every time</h2><div class="cards"><a class="acard" href="turn-in.html"><b>Turn it in as a PDF</b><span>iPad and laptop steps</span></a></div><p class="sources">Class support pages by Coach T. Not a VEX or PLTW product.</p></article>','Review pages for Automation and Robotics, Period 4'))
     import json; bc=open(os.path.join(os.path.dirname(__file__),'nav_logic.js')).read()
-    book=[dict(unit='Lesson 1 · Automating Mechanisms',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='1']),dict(unit='Lesson 2 · Sensors & Systems',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='2']),dict(unit='Every time',chapters=[dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html')])]
+    book=[dict(unit='Start here',chapters=[dict(n='iPad',title='Set up your iPad',file='ipad.html')]),dict(unit='Lesson 1 · Automating Mechanisms',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='1']),dict(unit='Lesson 2 · Sensors & Systems',chapters=[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in A if a['id'][0]=='2']),dict(unit='Every time',chapters=[dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html')])]
     W('nav.js','/* Built by tools/build.py */\nconst BOOK = '+json.dumps(book,ensure_ascii=False,indent=1)+';\n'+bc)
     open(os.path.join(OUT,'.nojekyll'),'w').close()
