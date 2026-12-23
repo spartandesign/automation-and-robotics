@@ -1,7 +1,11 @@
-# Automation & Robotics: Picture Guides
+# Automation & Robotics, Period 4
 
-Student Review pages for Period 4, Spring 2027. Published from `/docs` with GitHub Pages at
-https://spartandesign.github.io/automation-and-robotics/
+Student review book for Automation & Robotics at Mary R. Stauffer Middle School. Live site: https://spartandesign.github.io/automation-and-robotics/
 
-- `docs/` is the website. The Google Evidence Docs link to these pages and section names, so don't rename files.
-- `tools/` rebuilds the pages: `python3 tools/build.py`. Dates and goals live in `tools/data.py`.
+It follows the Model & Make format: listen, watch, try it, check. The activities themselves are in myPLTW, and work is turned in on Canvas.
+
+- `docs/`: the site (GitHub Pages)
+- `tools/build.py`: rebuilds every page. Content is in `tools/book.py` (mission cards, plans, grading tables, quizzes), `tools/pilot.py` (research, animations, terms), `tools/data.py` (dates, points, Evidence Doc parts), and `tools/glossary.py`.
+- `tools/video/`: scripts for the videos and read-alouds
+
+**Keep out of this repository:** PLTW files, test questions, answer keys, class join codes, and student work. The self-check quizzes are original practice questions, and their answers can be seen in the page code.

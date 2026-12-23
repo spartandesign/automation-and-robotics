@@ -3,7 +3,7 @@ BASE="https://spartandesign.github.io/automation-and-robotics/"
 D=lambda m,d:date(2027,m,d)
 def fmt(d): return d.strftime('%a %b ')+str(d.day)
 OFF={D(1,18)}|{D(2,x) for x in range(15,20)}|{D(3,x) for x in range(26,32)}|{D(4,1),D(4,2),D(5,31)}
-OTHER=[("myPLTW Sign Up",D(1,8),10),("Lesson 1 Interim Assessment",D(3,17),15),("Lesson 2 Interim Assessment",D(5,5),8),
+OTHER=[("myPLTW Sign Up",D(1,8),10),("Lesson 1 Interim Assessment",D(3,17),15),("Lesson 2 Interim Assessment",D(5,5),15),
  ("Project 3.1 Show Your Skills (Capstone)",D(5,28),100),("Unit Summative Assessment",D(6,2),40)]
 q=lambda t,h=520:('q',t,h); p=lambda t:('p',t); s=lambda l,a:('s',l,a)
 t=lambda title,h,rows,w=None:('t',title,h,rows,w)

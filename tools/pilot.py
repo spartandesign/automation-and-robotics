@@ -4,11 +4,11 @@ H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/video')
 from scripts import V
 def video(name,label,cap,words=1):
     j=json.load(open(f'{H}/video/{name}.json')); s=round(j['total']); tr=' '.join(x['cap'] for x in j['segs'])
-    return f'''<figure class="video"><video controls preload="metadata" playsinline poster="media/{name}-poster.jpg" aria-label="{label}"><source src="media/{name}.mp4" type="video/mp4">Your browser can’t play this video. <a href="media/{name}.mp4">Download it here</a>.</video><figcaption>{cap} ({s//60}:{s%60:02}). Captions are built in.</figcaption></figure>'''+(f'<details class="qa"><summary>Read the words instead</summary><p>{tr}</p></details>' if words else '')
+    return f'''<figure class="video"><video controls preload="metadata" playsinline poster="media/{name}-poster.jpg" aria-label="{label}"><source src="media/{name}.mp4" type="video/mp4">Your browser can’t play this video. <a href="media/{name}.mp4">Download it here</a>.</video><figcaption>{cap} ({s//60}:{s%60:02}). Captions are built in.</figcaption></figure>'''+(f'<details class="transcript"><summary>Read the transcript</summary><p>{tr}</p></details>' if words else '')
 card=lambda k,t,b:f'<div class="card card--{k}"><p class="card__title">{t}</p>{b}</div>'
 a=lambda u,t:f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 KB='https://kb.vex.com/hc/en-us/articles/'
-IPADNOTE=card('note','Using your iPad','<p>First time, or can’t connect? Go to <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. The screen in this video is re-created for teaching. It is not a recording of the real app, so your buttons may look a little different.</p>')
+IPADNOTE=card('note','Using your iPad','<p>First time, or can’t connect? Go to <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. The screen in this video is re-created for teaching. It is not a recording of the real app, so your buttons may look a little different. Some versions of the app call the Logic drawer <b>Control</b> and the Screen drawer <b>Looks</b>.</p>')
 def live(m,say,opt=None,extra='',rate=.25,start='Start'):
     return f'''<div class="sim" data-mech="{m}" data-opt='{json.dumps(opt or {})}' data-rate="{rate}"><canvas class="live" width="760" height="330" role="img" aria-label="Animation. {say}"></canvas><div class="sim__bar"><button class="sim__btn sim__btn--go" data-do="go" type="button">{start}</button><button class="sim__btn" data-do="rev" type="button">Reverse</button><button class="sim__btn" data-do="slow" type="button" aria-pressed="false">Slow motion</button>{extra}</div><p class="sim__say">{say}</p></div>'''
 SEL='<label>Driving <select data-set="a"><option>12</option><option selected>24</option><option>36</option><option>48</option><option>60</option></select></label><label>Driven <select data-set="b"><option selected>12</option><option>24</option><option>36</option><option>48</option><option>60</option></select></label>'
@@ -46,13 +46,13 @@ P={
  res='<h3>Loops are older than computers</h3><p>In the 1800s, the Jacquard loom wove patterns into cloth by reading cards with holes in them. The cards were tied into a loop, so the pattern repeated again and again. Those cards helped inspire early computers.</p>',
  look=[f"See {a('https://www.columbia.edu/cu/computinghistory//jacquard.html','Columbia University’s page on the loom')}. What made the pattern repeat?",f"Read {a('https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom','the museum’s story of the loom')}. Who was helped by this machine, and who was worried about it?"],
  qa=[('A repeat 4 loop has two spins and two waits inside. How many spins happen in all?','Eight. Two spins, four times.'),('Why does a block under a forever loop never run?','The loop never ends, so the program never gets there.'),('What should stay outside the loop?','Anything that happens only once, like the last stop block.')],
- terms=['loop','repeat','forever','pattern','comment','test'],
+ terms=['loop','repeat loop','forever loop','pattern','comment','test'],
  src=[('Columbia University: The Jacquard Loom','https://www.columbia.edu/cu/computinghistory//jacquard.html'),('Science and Industry Museum: Programming Patterns','https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom')]),
 'a1-6':dict(live=[live('ratio','Pick two gears, then press Start. Compare the turns.',dict(a=24,b=12),SEL,.2)],
  res='<h3>Gears inside a wind turbine</h3><p>Wind turbine blades turn slowly. In many turbines, a gearbox speeds that up for the generator. The U.S. Department of Energy gives one example: about 18 turns a minute goes in, and about 1,800 turns a minute comes out.</p>',
  look=[f"Explore {a('https://www.energy.gov/cmei/systems/how-do-wind-turbines-work','how wind turbines work')}. Where is the gearbox?",'From 18 to 1,800 turns: how many times faster is that? What happens to the torque?','Try the gears on a bike. Which gear is easier uphill?'],
  qa=[('Driving 20 teeth, driven 60 teeth. What is the ratio from teeth?','60 : 20, which reduces to 3 : 1.'),('In that setup, is the output faster or slower?','Slower. The driving gear turns three times for one turn of the driven gear. The output has more torque.'),('The motor spins at 150 rpm, and you need 300 rpm. What do you need?','A driving gear with twice as many teeth as the driven gear.')],
- terms=['gear ratio','teeth','rotation','rpm','speed','torque','driving','driven'],
+ terms=['gear ratio','teeth','rotation','rpm','speed','torque','driving gear','driven gear'],
  src=[('Department of Energy: How Do Wind Turbines Work?','https://www.energy.gov/cmei/systems/how-do-wind-turbines-work'),('Department of Energy: How a Wind Turbine Works','https://www.energy.gov/articles/how-wind-turbine-works')]),
 'a1-7':dict(live=[live('ujoint','Move the slider to bend the joint. It keeps turning.',dict(g=32),ANG,.35)],
  res='<h3>Under a car</h3><p>In many cars and trucks, a long driveshaft carries the turning motion to the back wheels. Those wheels bounce up and down on the road, so the angle keeps changing. Universal joints let the shaft bend and still turn.</p>',
@@ -102,6 +102,11 @@ P={
  qa=[('You have two days left, and one feature isn’t working. What do you do?','Cut the extra feature, and make the main job work well.'),('Your user can’t hear well. How will they know it’s working?','Use a light, or words on the screen.'),('Why program one behavior at a time?','If something breaks, you know which part caused it.')],
  terms=['user','client','sensor','behavior','milestone','prototype','accessibility','pitch'],
  src=[('U.S. Access Board: Entrances, Doors, and Gates','https://www.access-board.gov/ada/guides/chapter-4-entrances-doors-and-gates/'),('NASA JPL: Design Process Flow Chart','https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/')]),
+'p3-1':dict(live=[live('cycle','You’ll go around this circle at least twice before the showcase.',rate=.2)],
+ res='<h3>Real internships, real teams</h3><p>In your capstone, you work the way an engineering team does. You get a client, a deadline, and two rounds of testing. NASA’s design process ends the same way yours does: once you have a solution, you share it.</p>',
+ look=[f"Look at {a('https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/','JPL’s design process flowchart')}. Which steps happen more than once?",'Find a video of a machine like the one you want to build. Write down two mechanisms you see. Give credit in your notebook.'],
+ qa=[],terms=['client','design brief','decision matrix','milestone','prototype','user test','visual cue','iterate','showcase'],
+ src=[('NASA JPL: Design Process Flow Chart','https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/'),('NASA: Engineering Design Process','https://www.nasa.gov/wp-content/uploads/2022/07/engineering_design_process_classroom_connections_508.pdf')]),
 }
 def steps(name,skip=('If it doesn’t work','Your turn','Meet the screen','Predict')):
     o='';k=0
@@ -110,22 +115,52 @@ def steps(name,skip=('If it doesn’t work','Your turn','Meet the screen','Predi
         k+=1; o+=f'<div class="tut__step"><h3>Step {k}: {sc["h"]}</h3><ol>'+''.join(f'<li>{g[0]}</li>' for g in sc['segs'])+'</ol></div>'
     return f'<div class="tut">{o}</div>'
 def fixes(name): return [g[0] for g in next(s for s in V[name]['scenes'] if s['h']=='If it doesn’t work')['segs'][1:]]
-def full(g,title,secs,inner):
-    p=P[g]; w=f'{g}-walkthrough'; c=f'{g}-screencast'; code=c in V
-    J=[('watch','▶ Watch first'),('mech','See it move')]+[(x['i'],x['h']) for x in secs]+([('code','▶ iPad screencast'),('fix','If it doesn’t work')] if code else [])+[('recap','Recap'),('research','Research'),('check','Check yourself')]
-    o=f'<h2 id="watch">Watch first</h2>{video(w,"Narrated introduction to "+title+", with captions","Introduction and recap")}<h2 id="mech">See it move</h2>'+''.join(p['live'])
+from book import K
+from glossary import G as GLO,ALIAS
+import re
+TYPE={'A':('activity','🧩 PLTW Activity','A <strong>PLTW Activity</strong> teaches a skill step by step. Follow the steps closely; the goal is to learn the skill.'),'P':('project','🛠️ PLTW Project','A <strong>PLTW Project</strong> uses skills you already have to make something real, with clear limits.'),'B':('problem','🏁 PLTW Problem','A <strong>PLTW Problem</strong> is open-ended. Your team decides the solution, tests it, and improves it.')}
+NAMES={'a1-2':'write your first program','a1-3':'make the robot drive','a1-4':'start with a button','a1-5':'add a loop','a2-1':'program the automatic door','a2-2':'name the color','a2-3':'start the cam with a sensor'}
+ul=lambda x:'<ul>'+''.join(f'<li>{y}</li>' for y in x)+'</ul>'
+def listen(slug):
+    f=f'{H}/listen.json'; m=json.load(open(f)).get(slug,3) if os.path.exists(f) else 3
+    return f'<div class="listen" data-src="media/{slug}-listen.mp3" data-min="{m}"></div>'
+def mission(slug,due,kind):
+    k=K[slug]; c,b,e=TYPE[k['type']]
+    return f'<section class="mission" aria-label="Mission card"><div class="mission__head"><span class="apb apb--{c}">{b}</span><span class="mission__when">{kind} · due {due}, 11:59 pm</span></div><p class="mission__apb">{e} The steps are in <a class="ext" href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>. Use this page to review, or to catch up if you were absent.</p><div class="mission__grid"><div class="mission__box mission__box--goal"><h3>🎯 Your goal</h3>{ul(k["goals"])}</div><div class="mission__box"><h3>🧰 You’ll need</h3>{ul(k["need"])}</div><div class="mission__box"><h3>⏳ Time and limits</h3>{ul([f"<strong>{len(k["plan"])} class meetings</strong>"]+k["time"])}</div></div></section>'
+def plan(slug):
+    o='<h2>Step-by-step plan</h2><p class="plan__intro">Follow the steps in order. The minutes are a guide. Check off each checkpoint before you move on.</p><div class="plan">'
+    for x in K[slug]['plan']: o+=f'<div class="session"><p class="session__head">{x["d"]} · {x["n"]} min</p><ol class="steps">'+''.join(f'<li><span class="steps__min">{m} min</span><span>{t}</span></li>' for m,t in x['s'])+f'</ol><p class="checkpoint"><span aria-hidden="true">✔</span> <strong>Checkpoint:</strong> {x["c"]}</p></div>'
+    return o+'</div>'
+def graded(slug):
+    r=K[slug]['grade']; return '<h2>How it’s graded</h2><table class="dtable gr"><tbody><tr><th>What you do</th><th>Points</th></tr>'+''.join(f'<tr><td>{d}</td><td>{p}</td></tr>' for d,p,_ in r)+f'<tr class="tot"><td>Total</td><td>{sum(x[1] for x in r)}</td></tr></tbody></table>'
+def quiz(slug,n):
+    pos=[(0,2,1,3,2),(3,1,0,2,1),(2,0,3,1,0),(1,3,2,0,3)][n%4]; q=[]
+    for (t,r,w1,w2,w3,why,hint),p in zip(K[slug]['quiz'],pos): o=[w1,w2,w3]; o.insert(p,r); q.append(dict(q=t,options=o,answer=p,why=why,hint=hint))
+    return '<h2 id="check">Check your understanding</h2><div class="quiz"><script type="application/json">'+json.dumps(q,ensure_ascii=False).replace('</','<\\/')+'</script></div>'
+def terms(t): 
+    for x in t: assert ALIAS.get(x,x) in GLO,x
+    return '<h2>Key terms</h2><div class="terms">'+''.join(f'<span class="term">{x}</span>' for x in t)+'</div><p>See the <a href="glossary.html">Glossary</a> for what each term means.</p>'
+def logtable(t):
+    """a blank copy of the Evidence Doc's data table"""
+    name=re.sub(r'\s*\(.*?\)\s*','',t[1]); name+='' if 'log' in name.lower() else ' log'
+    return f'<h2 id="log">{name}</h2><p>This table is in your Evidence Doc. Fill it in there, with units.</p><div class="tablewrap"><table class="dtable logt"><tbody><tr>'+''.join(f'<th>{x}</th>' for x in t[2])+'</tr>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in t[3])+'</tbody></table></div>'
+def full(g,title,secs,inner,ctx):
+    p=P[g]; k=K[g]; w=f'{g}-walkthrough'; c=f'{g}-screencast'; code=c in V; name=k['tries']
+    o=listen(g)+mission(g,ctx['due'],ctx['kind'])+plan(g)
+    o+=f'<h2 id="watch">Watch first: {k["watch"]}</h2>{video(w,"Narrated introduction to "+title+", with captions","Narrated walkthrough")}'
+    if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} on your iPad</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"iPad programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3>The same steps in writing</h3>{steps(c)}'
+    elif g in('p1-9','p2-5','p3-1'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>'+(', <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>' if g!='p1-9' else ', or <a href="a1-2.html#code">your first program</a>')+'.</p>')
+    lv=p['live']; o+=f'<h2 id="mech">{name}</h2><p>Press Start, and watch what each part does. Then try Reverse and Slow motion.</p>'+lv[0]+''.join(lv[1:]).replace('<h3>','<h2>').replace('</h3>','</h2>')
     for x in secs: o+=f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}{p.get("after",{}).get(x["i"],"")}</section>'
-    if code: o+=f'<h2 id="code">Programming screencast for iPad</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"Narrated iPad programming screencast for "+title+", with captions","Programming on your iPad",0)}{IPADNOTE}<h3>The same steps in writing</h3>{steps(c)}<h2 id="fix">If it doesn’t work</h2><ol>'+''.join(f'<li>{x}</li>' for x in fixes(c))+'</ol><p>Check one thing at a time, then test again. Can’t connect? See <a href="ipad.html#trouble">iPad connection help</a>.</p>'
-    elif g in('p1-9','p2-5'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>, <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>.</p>')
+    if code: o+='<h2 id="fix">If it doesn’t work</h2><ol>'+''.join(f'<li>{x}</li>' for x in fixes(c))+'</ol><p>Check one thing at a time, then test again. Can’t connect? See <a href="ipad.html#trouble">iPad connection help</a>.</p>'
+    o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('learn','🔎 Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')+ctx['more']
     rec=p.get('recap') or [q[0] for q in next(s for s in V[w]['scenes'] if s['h']=='Recap')['segs'][1:]]
-    o+='<h2 id="recap">Recap</h2><ul>'+''.join(f'<li>{x}</li>' for x in rec)+'</ul>'
-    o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('tip','Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')
-    o+='<h2 id="check">Check yourself</h2>'+''.join(f'<details class="qa"><summary>{q}</summary><p>{r}</p></details>' for q,r in p['qa'])
-    o+='<h2>Key terms</h2><div class="terms">'+''.join(f'<span class="term">{t}</span>' for t in p['terms'])+'</div><p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. The activity itself is in myPLTW.</p>'
-    return J,o
+    o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+graded(g)+quiz(g,ctx['n'])
+    o+=card('tip','✅ Turn it in',ctx['turnin'])+ctx['test']+terms(p['terms'])+'<p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. The activity itself is in myPLTW.</p>'
+    return o
 # ---------- iPad page ----------
 L=lambda *x:'<ol>'+''.join(f'<li>{y}</li>' for y in x)+'</ol>'
-IPAD=[('watch','▶ Watch: connect your iPad','<p>You need the free <b>VEXcode EXP</b> app. If it isn’t on your iPad, tell your teacher.</p>'+video('ipad-setup','Narrated video: connect an iPad to an EXP Brain','Connect, save, and run',0)+card('note','About this video','<p>The screen is re-created for teaching. It is not a recording of the real app, so your buttons may look a little different.</p>')),
+IPAD=[('watch','▶ Watch: connect your iPad','<p>You need the free <b>VEXcode EXP</b> app. If it isn’t on your iPad, tell your teacher.</p>'+video('ipad-setup','Narrated video: connect an iPad to an EXP Brain','Connect, save, and run')+card('note','About this video','<p>The screen is re-created for teaching. It is not a recording of the real app, so your buttons may look a little different.</p>')),
 ('connect','Connect to your Brain',L('Put the battery in the Brain. Press the <b>Check</b> button (✓) to turn it on.','Open <b>VEXcode EXP</b> on your iPad. If it asks to use Bluetooth, tap <b>OK</b>.','Tap the <b>Brain</b> icon at the top, then tap <b>Connect</b>.','Tap your Brain’s name in the list, then tap <b>Connect</b>.','Look at the Brain screen. It shows a 4-digit code. Type it on your iPad, and tap <b>Submit</b>.','The Brain icon turns <b>green</b>. You’re connected.')+card('tip','Which Brain is yours?','<p>There may be many Brains in the list. Check the name before you tap. If you don’t know your Brain’s name, ask your teacher.</p>')),
 ('save','Name and save your project',L('Tap the <b>project name</b> at the top.','Type the name from your activity, plus your initials.','Tap <b>Save</b>. If a file screen opens, tap <b>+</b>, type the name, and tap <b>OK</b>.','Look for the word <b>Saved</b> next to the name. After that, the app saves your changes for you.')+'<p>Want to keep your old version? Use <b>File</b>, then <b>Save As</b>, and give the copy a new name.</p>'),
 ('touch','Move blocks with your finger','<div class="tw"><table><tr><th>To do this</th><th>Do this</th></tr><tr><td>Add a block</td><td>Tap a drawer on the left. Drag a block into the middle.</td></tr><tr><td>Move a group</td><td>Drag the top block. Everything under it comes along.</td></tr><tr><td>Change a number</td><td>Tap the number and type.</td></tr><tr><td>Copy a block</td><td>Touch and hold it, then tap <b>Duplicate</b>.</td></tr><tr><td>Delete a block</td><td>Drag it back to the drawers on the left.</td></tr></table></div>'),

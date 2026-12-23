@@ -4,6 +4,11 @@ const BOOK = [
   "unit": "Start here",
   "chapters": [
    {
+    "n": "GS",
+    "title": "How this class works",
+    "file": "start-here.html"
+   },
+   {
     "n": "iPad",
     "title": "Set up your iPad",
     "file": "ipad.html"
@@ -91,12 +96,32 @@ const BOOK = [
   ]
  },
  {
-  "unit": "Every time",
+  "unit": "Lesson 3 · Create & Automate",
+  "chapters": [
+   {
+    "n": "3.1",
+    "title": "Show Your Skills",
+    "file": "p3-1.html"
+   }
+  ]
+ },
+ {
+  "unit": "Reference",
   "chapters": [
    {
     "n": "PDF",
     "title": "Turn it in on Canvas",
     "file": "turn-in.html"
+   },
+   {
+    "n": "📝",
+    "title": "Get ready for the tests",
+    "file": "tests.html"
+   },
+   {
+    "n": "A–Z",
+    "title": "Glossary",
+    "file": "glossary.html"
    }
   ]
  }

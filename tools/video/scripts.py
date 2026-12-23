@@ -8,8 +8,8 @@ def steps(c,*segs): return dict(h='Your goal',k='steps',c=c,segs=list(segs))
 def mech(h,m,t,*segs,**k): return dict(h=h,k='mech',m=m,t=t,segs=list(segs),**k)
 def comp(h,c,*segs): return dict(h=h,k='comp',c=c,segs=list(segs))
 def recap(*c): return dict(h='Recap',k='list',c=[x[0] for x in c],segs=[s('Let’s recap.',pad=.2)]+[s(x[1],pad=.3) for x in c])
-def end(m,cap,id,cast=0,**k): return dict(h='What’s next',k='end',m=m,c=([['▶ Watch the screencast','below this video']] if cast else [])+[['Do it in myPLTW','Activity '+id]],segs=[s(cap,pad=1.3)],**k)
-def walk(slug,id,name,lesson,*sc): V[slug+'-walkthrough']=dict(tag=f'ACTIVITY {id} · WALKTHROUGH',title=name,lesson=lesson,scenes=list(sc))
+def end(m,cap,id,cast=0,**k): return dict(h='What’s next',k='end',m=m,c=([['▶ Watch the screencast','below this video']] if cast else [])+[['Do it in myPLTW',('Problem ' if id=='3.1' else 'Project ' if id in('1.9','2.5') else 'Activity ')+id]],segs=[s(cap,pad=1.3)],**k)
+def walk(slug,id,name,lesson,*sc): V[slug+'-walkthrough']=dict(tag=('PROBLEM' if id=='3.1' else 'PROJECT' if id in('1.9','2.5') else 'ACTIVITY')+f' {id} · WALKTHROUGH',title=name,lesson=lesson,scenes=list(sc))
 
 walk('a1-1','1.1','Welcome Interns!',L1,
  title('Welcome Interns!','crank',s('Machines are full of gears. In this activity, you build your first gear train.'),r=.2),
@@ -131,6 +131,16 @@ walk('p2-5','2.5','Helping Hand',L2,
  mech('Test every day','cycle',['Small steps. Test each one.'],s('Program one behavior at a time, and test every day. If you fall behind, cut an extra feature and keep the main job.',pad=1.2),r=.28),
  recap(['Start with the user','Start with the user.'],['Sense, decide, act','Sense, decide, act.'],['One behavior at a time','Program one behavior at a time.'],['Practice the pitch','And practice your pitch.']),
  end('system','Now open myPLTW and start your brief.','2.5'))
+
+walk('p3-1','3.1','Show Your Skills','LESSON 3 · CREATE AND AUTOMATE',
+ title('Show Your Skills','system',s('This is your capstone. Your team picks the problem, and your team decides the solution.'),r=.3),
+ steps([['Plan','for a real client'],['Build','a system that senses and acts'],['Show','it at the showcase']],s('Your goal: go from a client’s problem to a working system, and show it to an audience.',pad=1)),
+ comp('What your system needs',[['Must have',['At least two mechanisms','At least one input','At least one output'],1],['And',['Lights, signs, or decorations','that invite people to use it'],1]],s('Your system needs at least two mechanisms, one input, and one output.'),s('It also needs visual cues, so people know what to do.',pad=1)),
+ mech('Sense, decide, act','system',['Choose your input, your program, and your output'],s('Start with what it should do for your client. Then choose the sensor, the code, and the mechanisms.',pad=1.4),r=.3),
+ mech('Two rounds of testing','cycle',['Test, improve, and test again'],s('Another team tries it. You watch, fix the biggest problem, and test again.',pad=1.6),r=.3),
+ comp('Your finish dates',[['Plan it',['May 7: brief','May 12: matrix','May 14: design plan'],1],['Make it',['May 19: version 1','May 21 and 26: tests','May 28: showcase'],1]],s('Your plan is finished by May fourteenth.'),s('Version one runs by May nineteenth. The showcase is May twenty-eighth.',pad=1.2)),
+ recap(['Two mechanisms, an input, an output','Two mechanisms, an input, and an output.'],['Main job first, decorations last','Get the main job working first. Decorate last.'],['Test twice','Test it twice.'],['Finish each section on time','Finish each notebook section on time.']),
+ end('system','Now open myPLTW, meet with your team, and choose your client.','3.1'))
 
 # ---------- iPad screencasts ----------
 b=lambda k,*p,**x:dict(k=k,p=list(p),**x)
