@@ -18,7 +18,7 @@ WAITSIM='''<h3>Try it: change the wait</h3><div class="sim"><canvas class="live"
 RECAP12=['An automated system has an input, a process, and an output.','The port in your code has to match the port on the Brain.','A clear name, like FirstMotor, makes code easier to read.','A wait block gives the motor time to work before the next block runs.']
 # live: html list; res: (title, html); look: list; qa: (q,a); terms; src: links; tips: extra troubleshooting for non-coding pages
 P={
-'a1-1':dict(live=[live('crank','Watch the lines on the gears. Which two gears turn the same way?'),'<h3>One input, two outputs</h3>'+live('onetwo','The input gear touches both outputs, so both turn opposite to it.')],
+'a1-1':dict(live=[live('onetwo','This is your build. The crank turns the middle gear, so both end gears turn opposite to it.'),'<h3>Move the crank to an end gear</h3>'+live('crank','Now the middle gear is an idler. The far gear turns the same way as the crank.')],
  res='<h3>Gears from ancient Greece</h3><p>Sailors found the Antikythera mechanism in a shipwreck. It is more than 2,000 years old. A person turned a crank, and bronze gears moved pointers that showed where the sun and moon would be. One input, many outputs.</p>',
  look=[f"Read about {a('https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets','how scientists figured out the machine')}. What was the input? What was the output?",'Find something at home with gears in it. What turns them?'],
  qa=[('Three gears in a row. The first turns clockwise. What does the third do?','It turns clockwise, too. The direction flips twice.'),('What does a shaft collar do?','It locks onto the shaft so parts can’t slide off.'),('Does an idler gear change the speed of the last gear?','No. It only changes the direction.')],
@@ -116,6 +116,8 @@ def steps(name,skip=('If it doesn’t work','Your turn','Meet the screen','Predi
     return f'<div class="tut">{o}</div>'
 def fixes(name): return [g[0] for g in next(s for s in V[name]['scenes'] if s['h']=='If it doesn’t work')['segs'][1:]]
 from book import K
+sys.path.insert(0,H+'/cad')
+from steps import asm
 from glossary import G as GLO,ALIAS
 import re
 TYPE={'A':('activity','🧩 PLTW Activity','A <strong>PLTW Activity</strong> teaches a skill step by step. Follow the steps closely; the goal is to learn the skill.'),'P':('project','🛠️ PLTW Project','A <strong>PLTW Project</strong> uses skills you already have to make something real, with clear limits.'),'B':('problem','🏁 PLTW Problem','A <strong>PLTW Problem</strong> is open-ended. Your team decides the solution, tests it, and improves it.')}
@@ -151,6 +153,7 @@ def full(g,title,secs,inner,ctx):
     if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} on your iPad</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"iPad programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3>The same steps in writing</h3>{steps(c)}'
     elif g in('p1-9','p2-5','p3-1'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>'+(', <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>' if g!='p1-9' else ', or <a href="a1-2.html#code">your first program</a>')+'.</p>')
     lv=p['live']; o+=f'<h2 id="mech">{name}</h2><p>Press Start, and watch what each part does. Then try Reverse and Slow motion.</p>'+lv[0]+''.join(lv[1:]).replace('<h3>','<h2>').replace('</h3>','</h2>')
+    o+=asm(g)
     for x in secs: o+=f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}{p.get("after",{}).get(x["i"],"")}</section>'
     if code: o+='<h2 id="fix">If it doesn’t work</h2><ol>'+''.join(f'<li>{x}</li>' for x in fixes(c))+'</ol><p>Check one thing at a time, then test again. Can’t connect? See <a href="ipad.html#trouble">iPad connection help</a>.</p>'
     o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('learn','🔎 Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')+ctx['more']

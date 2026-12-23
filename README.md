@@ -9,3 +9,5 @@ It follows the Model & Make format: listen, watch, try it, check. The activities
 - `tools/video/`: scripts for the videos and read-alouds
 
 **Keep out of this repository:** PLTW files, test questions, answer keys, class join codes, and student work. The self-check quizzes are original practice questions, and their answers can be seen in the page code.
+
+`tools/cad/` makes the 3D build models: `parts.py` (simplified parts), one file per build, `steps.py` (the words), and `viewer.js` (bundled with three.js, MIT license, into `docs/asm3d.js` using esbuild). The models are our own and are not official VEX CAD.
