@@ -166,11 +166,11 @@ dl=lambda o=.3:dict(op='dl',o=o,len=3.2); run=lambda o=.3:dict(op='run',o=o,len=
 view=lambda o=0,**x:dict(op='view',o=o,v=x); vel=lambda x,o=0:dict(op='vel',v=x,o=o); hi=lambda i,o=0:dict(op='hi',i=i,o=o)
 msg=lambda *m,o=0:dict(op='msg',m=list(m) or None,o=o)
 proj=lambda t,o=.3:dict(op='proj',n=t,o=o,len=3)
-def add(t,name,port,wire=0,o=.2): return dict(op='add',type=t,name=name,port=port,wire=wire,o=o,len=5.4 if wire else 4.8)
+def add(t,name,port,wire=0,o=.2): return dict(op='add',type=t,name=name,port=port,wire=wire,o=o,len=6.5 if wire else 5.9)
 def fix(first,*c): return dict(h='If it doesn’t work',segs=[s(first,dict(op='check',c=[x[0] for x in c]),pad=.2)]+[s(x[1],pad=.35) for x in c])
 def fin(cap,m='Now do it in myPLTW'): return dict(h='Your turn',segs=[s(cap,dict(op='end',m=m),pad=1.6)])
 sc=lambda h_,*g:dict(h=h_,segs=list(g))
-def cast(slug,id,start,*scenes,name=None,**k): V[name or slug+'-screencast']=dict(tag=(f'ACTIVITY {id} · iPAD SCREENCAST' if id else 'iPAD SETUP · SCREENCAST'),start=start,scenes=list(scenes),**k)
+def cast(slug,id,start,*scenes,name=None,**k): V[name or slug+'-screencast']=dict(tag=(f'ACTIVITY {id} · VEXCODE SCREENCAST' if id else 'iPAD SETUP · SCREENCAST'),start=start,scenes=list(scenes),**k)
 PW='Is the Brain on, and is its battery charged?'
 
 cast('', '',[ST],
@@ -191,7 +191,7 @@ A12=[ST,spin(),wait(10),stopb()]
 cast('a1-2','1.2',[ST],
  sc('Meet the screen',s('This screencast shows the programming for Activity 1.2, On the Move, on your iPad.'),s('Blocks live in the drawers on the left. Your program goes in the middle.'),s('Plug the motor into Smart Port 1. Then connect your iPad to the Brain with Bluetooth.',view(ports=[1]),pad=.8)),
  sc('Save it first',s('Tap the project name. Call it A12_RunMotor, plus your initials.',proj('A12_RunMotor_TT'))),
- sc('Tell VEXcode about the motor',s('Tap Devices, then Add a device. Pick Motor, and then Port 1. Name it FirstMotor, and tap Done.',add('MOTOR','FirstMotor',1),pad=.6)),
+ sc('Tell VEXcode about the motor',s('Tap the Devices icon. It looks like a port. Tap Add a device, and pick Motor, and then Port 1. Name it FirstMotor, and tap Done.',add('MOTOR','FirstMotor',1),pad=.6)),
  sc('Spin, then stop',s('Open the Motion drawer. Drag a spin block under when started.',drag([ST,spin()],1,'Motion',0)),s('Then drag in a stop block.',drag([ST,spin(),stopb()],2,'Motion',2))),
  sc('Predict',s('Pause the video here. What do you think will happen when you run it?',msg('Pause and predict','What will the motor do?'),pad=1.6)),
  sc('Run it: what happened?',s('Tap Download, and then tap Run.',msg(),dl(),run(3.4),hi(2,4),hi(-1,4.8),pad=1.2),s('It looks like nothing happened! The Brain ran both blocks so fast that the motor never got going.',view(note='Motor: no real movement',bad=1),msg('spin → stop','just a tiny moment apart',o=2.5),pad=.8)),
@@ -208,9 +208,9 @@ cast('a1-3','1.3',R0,
  sc('Set the distance',s('The second wait is how long the robot drives. Ten seconds is a long way! Change it to four.',hi(3,.3),edit(R3,3,3.6),pad=.6)),
  sc('Download and test',s('Tap Download. You’re using Bluetooth, so there is no cable to unplug.',dl()),s('Put the robot on the floor, with a clear path in front.'),s('Run it from the Brain. Press the Check button.',view(o=1.6,checkp=1),view(o=2.4,checkp=0),hi(1,2.4),pad=.8),
   s('It waits three seconds, drives for four, and stops.',view(note='Waiting…',screen=['A12_RunMotor']),hi(1),hi(2,2.6),vel(1.1,2.6),view(o=2.6,note='Driving'),hi(3,2.8),vel(0,6.6),hi(4,6.6),view(o=6.6,note='Stopped'),hi(-1,7.4),pad=4.5)),
- sc('Add comments',s('When it works, add comments. Open the Comments drawer, and drag one to the top.',view(note=None),drag([ST,cm('comment')]+R3[1:],1,'Comments',0,1)),s('Tap it, and write what the program is for.',edit(R4,1)),s('Add another one where a teammate might get confused.',drag(R5,2,'Comments',0),pad=.8)),
+ sc('Add comments',s('When it works, add comments. Open the Logic drawer, and scroll to the bottom. Drag a comment to the top.',view(note=None),drag([ST,cm('comment')]+R3[1:],1,'Comments',0,1)),s('Tap it, and write what the program is for.',edit(R4,1)),s('Add another one where a teammate might get confused.',drag(R5,2,'Comments',0),pad=.8)),
  fix('If the robot doesn’t drive well, check one thing at a time.',['Loose collar or gear on the shaft?','Is a collar or gear loose on the shaft?'],['Wheels rubbing on the frame?','Are the wheels rubbing on the frame?'],['Newest version downloaded?','Did you download your newest version?']),
- fin('Now it’s your turn. Test your own robot three times, and write down how far it goes.'),proj='A12_RunMotor_TT',view=dict(kind='robot'),poster=50)
+ fin('Now it’s your turn. Test your own robot three times, and write down how far it goes.'),proj='A12_RunMotor_TT',devs='F',view=dict(kind='robot'),poster=50)
 
 BU=b('ev','when',v('BumperA'),v('pressed'))
 S1=[BU,spin(),wait(1)]; SF=[BU,spin(),wait(2),spin(d='reverse'),wait(2),stopb()]
@@ -238,9 +238,9 @@ cast('a1-5','1.5',G0,
  sc('Add the repeat loop',s('Open the Logic drawer. Drag a repeat block around the moves.',hi(-1),drag(G1,1,'Logic',1)),s('Check that all four blocks are inside, and stop is below it.'),s('Change the ten to three.',edit(G2,1))),
  sc('Test it',s('Download, run, and press the bumper.',dl(),run(3.4),view(o=4.6,press=1,hand=1),view(o=5.1,press=0,hand=0),pad=.6),s('It does the moves three times. Then it leaves the loop and stops. This video is sped up.',*passes(3,.5),pad=3)),
  sc('What if you used forever?',s('With a forever loop, the robot never gets to the stop block.',view(note=None),edit(GF,1,.3),hi(6,2),msg('This block never runs',o=2.2),pad=1.2),s('This client wants an ending, so go back to repeat.',msg(),edit(G2,1,.8))),
- sc('Add a comment',s('Add a comment that explains the loop. Then compare it with your old program.',drag(G3,1,'Comments',0),pad=.9)),
+ sc('Add a comment',s('Add a comment that explains the loop. Comments are at the bottom of the Logic drawer. Then compare it with your old program.',drag(G3,1,'Comments',0),pad=.9)),
  fix('If the dance looks wrong, check these.',['All four moves inside the loop?','Are all four moves inside the loop?'],['A wait after every spin?','Is there a wait after every spin?'],['Stop block below the loop?','Is the stop block below the loop?']),
- fin('Now it’s your turn. Loop your own dance, and count the blocks you saved.'),proj='A14_Shuffle',view=dict(kind='robot',bump=1,wire='A'),poster=63)
+ fin('Now it’s your turn. Loop your own dance, and count the blocks you saved.'),proj='A14_Shuffle',devs='FB',view=dict(kind='robot',bump=1,wire='A'),poster=63)
 
 FO='Optical2 found an object?'; o1=lambda i:spinf('Motor1','forward',i=i); o2=lambda i:spinf('Motor1','reverse',i=i)
 D1=[ST,iff('')]; D2=[ST,iff(FO)]; D3=[ST,iff(FO),o1(1)]; D4=[ST,FOR,iff(FO,i=1),o1(2)]
@@ -251,11 +251,11 @@ cast('a2-1','2.1',[ST],
  sc('Ask a question',s('Open the Logic drawer. Drag an if-then block under when started.',drag(D1,1,'Logic',3)),s('Open Sensing. Drag “found an object” into the empty space.',drag(D2,1,'Sensing',0,drag=dict(k='se',p=[h(FO)]))),s('Inside it, spin the motor to open the door.',drag(D3,2,'Motion',1))),
  sc('Run it: what happened?',s('Download and run it. Then put your hand in front of the sensor.',dl(),run(3.4),hi(1,3.9),hi(-1,4.4),view(o=5.2,p=1),pad=1.6),s('Nothing! The program checked one time, before your hand was there.',view(note='Checked once. Program over.',bad=1),pad=1)),
  sc('Keep checking',s('Drag a forever loop around the if-then block.',view(note=None,p=0),drag(D4,1,'Logic',2)),s('Now it checks again and again. Download, run, and try your hand.',dl(),run(3.4),view(o=4.6,p=1,note='Sees a hand → door opens'),vel(1.6,4.7),hi(3,4.7),vel(0,5.4),hi(-1,6),pad=1.8)),
- sc('Light the LED',s('Open the 3-Wire drawer. Add set LED on, above the spin block.',view(p=0,note=None),dict(op='pos',v=0,o=0),drag(D5,3,'3-Wire',1)),s('The LED won’t turn off by itself. Switch to an if-then-else, and set the LED off in the else part.',drag(D6,5,'Logic',4,.6),pad=.8)),
- sc('Close the door',s('Add a wait for three seconds, so people can walk through.',drag(D7,5,'Logic',0)),s('Then spin in reverse to close the door.',drag(D8,6,'Motion',1))),
+ sc('Light the LED',s('Open the 3-Wire drawer. Drag “set LEDA on” above the spin block.',view(p=0,note=None),dict(op='pos',v=0,o=0),drag(D5,3,'3-Wire',1)),s('The LED won’t turn off by itself. Switch to an if-then-else, and set the LED off in the else part.',drag(D6,5,'Logic',4,.6),pad=.8)),
+ sc('Close the door',s('Add a wait for three seconds, so people can walk through.',drag(D7,5,'Logic',0)),s('Add another spin block, and change it to reverse. That closes the door.',drag(D8,6,'Motion',1))),
  sc('Test the whole thing',s('Download it and run it. A person walks up. The light turns on, and the door opens.',dl(),run(3.3),view(o=4.4,p=1),view(o=4.7,lit=1,note='LED on, door opens'),hi(3,4.7),vel(1.6,4.9),hi(4,4.9),vel(0,5.6),hi(5,5.6),pad=.8),s('It waits. Then the door closes, and the light goes off.',view(o=.8,p=0,note='Waiting 3 seconds'),vel(-1.6,1.8),hi(6,1.8),view(o=1.8,note='Door closes'),vel(0,2.5),view(o=2.9,lit=0,note='LED off'),hi(8,2.9),hi(-1,3.8),pad=1.4)),
  fix('If it doesn’t work, check these.',['LED wire turned the right way?','Is the LED plugged in the right way around?'],['Sensor in Port 2, LED in Port A?','Is the sensor in Port 2, and the LED in Port A?'],['If-then inside the forever loop?','Is the if-then block inside the forever loop?']),
- fin('Now it’s your turn. Add comments, and test your door in myPLTW.'),motor='Motor1',view=dict(kind='door',ports=[1]),poster=105)
+ fin('Now it’s your turn. Add comments, and test your door in myPLTW.'),motor='Motor1',view=dict(kind='door',ports=[1]),poster=74)
 
 pr=lambda t,**x:b('sc','print',n(t),**x); CL=lambda **x:b('sc','clear screen',**x); CU=lambda **x:b('sc','set cursor to row',n(1),'column',n(1),**x)
 qb='Optical2 detects blue?'; qg='Optical2 detects green?'
@@ -270,7 +270,7 @@ cast('a2-2','2.2',[ST],
  sc('Copy it for green',s('Touch and hold the if block, and choose Duplicate.',hi(4,.4),msg('Touch and hold → Duplicate',o=.8),edit(C9,6,2),pad=.8),s('Change blue to green in both places.',msg(),edit(C10,6,.5),edit(C11,7,2))),
  sc('Test both',s('Download and run. Try green, and then blue.',dl(),run(3.3),view(o=4.4,cube=1,note='Green cube'),hi(6,4.4),view(o=4.8,screen=['Green Detected!']),view(o=6.8,cube=2,note='Blue cube'),hi(4,6.8),view(o=7.2,screen=['Blue Detected!']),hi(-1,8.6),dict(op='view',v={},o=9),pad=1),s('Do the same thing for red. Then check it against what your client needs.',pad=.8)),
  fix('If nothing prints, check these.',['Cube close to the sensor?','Is the cube close to the sensor?'],['Right color picked in the block?','Did you pick the right color in the block?'],['Room too dark or too bright?','Is the room too dark, or is there a bright glare?']),
- fin('Now it’s your turn. Add red and your comments, and test every cube.'),view=dict(kind='color',ports=[],cube=-1),poster=92)
+ fin('Now it’s your turn. Add red and your comments, and test every cube.'),view=dict(kind='color',ports=[],cube=-1),poster=56)
 
 F1=[ST,FOR]; F2=[ST,FOR,b('lo','if',{'h':'      ','e':1},'then',c=1,i=1),els(i=1)]; F3=[ST,FOR,iff(FO,i=1),els(i=1)]; F4=[ST,FOR,iff(FO,i=1),spin('Motor1',i=2),els(i=1)]; F5=[*F4,stopb('Motor1',i=2)]
 F6=[ST,FOR,iff(FO,i=1),spin('Motor1',i=2),wait(1,i=2),els(i=1),stopb('Motor1',i=2)]; F7=[ST,FOR,iff(FO,i=1),spin('Motor1',i=2),wait(5,i=2),els(i=1),stopb('Motor1',i=2)]
@@ -281,5 +281,5 @@ cast('a2-3','2.3',[ST],
  sc('Test it',s('Download and run it. Walk up to it, and the follower moves.',dl(),run(3.3),hi(5,3.8),view(o=4.6,p=1,note='Someone is near'),hi(3,4.7),vel(.45,4.7),pad=2),s('Walk away, and it stops.',view(o=.8,p=0,note='No one near'),hi(5,.9),vel(0,.9),pad=1.3)),
  sc('Make it last longer',s('Want it to keep moving for a bit? Add a wait after spin, and set it to five seconds.',view(note=None),hi(-1),drag(F6,4,'Logic',0,.8),edit(F7,4,3.8),pad=.6)),
  fix('If it doesn’t move right, check these.',['Follower sliding freely?','Does the follower slide freely in its guide?'],['Collar tight on the cam’s shaft?','Is the collar tight on the cam’s shaft?'],['Sensor facing the person?','Is the sensor facing the person?']),
- fin('Now it’s your turn. Get it moving first. Decorate it last.'),motor='Motor1',view=dict(kind='cam',ports=[1]),poster=72)
+ fin('Now it’s your turn. Get it moving first. Decorate it last.'),motor='Motor1',view=dict(kind='cam',ports=[1]),poster=43)
 if __name__=='__main__': print(len(V),sum(len(x['scenes']) for x in V.values()))

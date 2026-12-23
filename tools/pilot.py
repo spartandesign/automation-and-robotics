@@ -8,7 +8,7 @@ def video(name,label,cap,words=1):
 card=lambda k,t,b:f'<div class="card card--{k}"><p class="card__title">{t}</p>{b}</div>'
 a=lambda u,t:f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 KB='https://kb.vex.com/hc/en-us/articles/'
-IPADNOTE=card('note','Using your iPad','<p>First time, or can’t connect? Go to <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. The screen in this video is re-created for teaching. It is not a recording of the real app, so your buttons may look a little different. Some versions of the app call the Logic drawer <b>Control</b> and the Screen drawer <b>Looks</b>.</p>')
+IPADNOTE=card('note','Using your iPad','<p>First time, or can’t connect? Go to <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. The screens here come from VEXcode EXP on the web. Your iPad app may look a little different. For example, some versions call the Logic drawer <b>Control</b> and the Screen drawer <b>Looks</b>.</p><p><b>On a computer or Chromebook?</b> Open <a class="ext" href="https://codeexp.vex.com/" target="_blank" rel="noopener">codeexp.vex.com</a> in Chrome or Edge. The blocks are the same, but you connect the Brain with a <b>USB cable</b>, not Bluetooth.</p>')
 def live(m,say,opt=None,extra='',rate=.25,start='Start'):
     return f'''<div class="sim" data-mech="{m}" data-opt='{json.dumps(opt or {})}' data-rate="{rate}"><canvas class="live" width="760" height="330" role="img" aria-label="Animation. {say}"></canvas><div class="sim__bar"><button class="sim__btn sim__btn--go" data-do="go" type="button">{start}</button><button class="sim__btn" data-do="rev" type="button">Reverse</button><button class="sim__btn" data-do="slow" type="button" aria-pressed="false">Slow motion</button>{extra}</div><p class="sim__say">{say}</p></div>'''
 SEL='<label>Driving <select data-set="a"><option>12</option><option selected>24</option><option>36</option><option>48</option><option>60</option></select></label><label>Driven <select data-set="b"><option selected>12</option><option>24</option><option>36</option><option>48</option><option>60</option></select></label>'
@@ -109,10 +109,21 @@ P={
  src=[('NASA JPL: Design Process Flow Chart','https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/'),('NASA: Engineering Design Process','https://www.nasa.gov/wp-content/uploads/2022/07/engineering_design_process_classroom_connections_508.pdf')]),
 }
 def steps(name,skip=('If it doesn’t work','Your turn','Meet the screen','Predict')):
-    o='';k=0
+    from PIL import Image
+    o='';k=0;n=-1;dl=0
     for sc in V[name]['scenes']:
+        body=''
+        for g in sc['segs']:
+            body+=f'<li>{g[0]}'
+            for op in g[2] or []:
+                n+=1; f=f'media/steps/{name[:4]}-{n}.webp'; p=f'{H}/../docs/{f}'
+                if sc['h'] in skip or not os.path.exists(p) or (op['op']=='dl' and dl): continue
+                dl|=op['op']=='dl'; w,h=Image.open(p).size
+                alt={'dl':'VEXcode toolbar: 1, Download. 2, Run.','proj':'Project name box: 1, type the name. 2, Save.','add':'Devices screens, with numbers on what to tap'}.get(op['op'],f'VEXcode: 1, the {"Logic" if op.get("from")=="Comments" else op.get("from")} drawer. 2, the block. 3, where to drop it.' if op.get('from') else 'The program after this step, with the changed block circled')
+                body+=f'<img class="tut__pic" src="{f}" width="{w}" height="{h}" style="max-width:{min(760,round(w/1.35))}px" loading="lazy" alt="{alt}">'
+            body+='</li>'
         if sc['h'] in skip: continue
-        k+=1; o+=f'<div class="tut__step"><h3>Step {k}: {sc["h"]}</h3><ol>'+''.join(f'<li>{g[0]}</li>' for g in sc['segs'])+'</ol></div>'
+        k+=1; o+=f'<div class="tut__step"><h3>Step {k}: {sc["h"]}</h3><ol>{body}</ol></div>'
     return f'<div class="tut">{o}</div>'
 def fixes(name): return [g[0] for g in next(s for s in V[name]['scenes'] if s['h']=='If it doesn’t work')['segs'][1:]]
 from book import K
@@ -150,7 +161,7 @@ def full(g,title,secs,inner,ctx):
     p=P[g]; k=K[g]; w=f'{g}-walkthrough'; c=f'{g}-screencast'; code=c in V; name=k['tries']
     o=listen(g)+mission(g,ctx['due'],ctx['kind'])+plan(g)
     o+=f'<h2 id="watch">Watch first: {k["watch"]}</h2>{video(w,"Narrated introduction to "+title+", with captions","Narrated walkthrough")}'
-    if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} on your iPad</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"iPad programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3>The same steps in writing</h3>{steps(c)}'
+    if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} in VEXcode EXP</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"VEXcode programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3 id="steps">Step by step, with pictures</h3><p>Follow the numbers in each picture. Download and Run stay gray until your Brain is connected.</p>{steps(c)}'
     elif g in('p1-9','p2-5','p3-1'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>'+(', <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>' if g!='p1-9' else ', or <a href="a1-2.html#code">your first program</a>')+'.</p>')
     lv=p['live']; o+=f'<h2 id="mech">{name}</h2><p>Press Start, and watch what each part does. Then try Reverse and Slow motion.</p>'+lv[0]+''.join(lv[1:]).replace('<h3>','<h2>').replace('</h3>','</h2>')
     o+=asm(g)
@@ -169,4 +180,5 @@ IPAD=[('watch','▶ Watch: connect your iPad','<p>You need the free <b>VEXcode E
 ('touch','Move blocks with your finger','<div class="tw"><table><tr><th>To do this</th><th>Do this</th></tr><tr><td>Add a block</td><td>Tap a drawer on the left. Drag a block into the middle.</td></tr><tr><td>Move a group</td><td>Drag the top block. Everything under it comes along.</td></tr><tr><td>Change a number</td><td>Tap the number and type.</td></tr><tr><td>Copy a block</td><td>Touch and hold it, then tap <b>Duplicate</b>.</td></tr><tr><td>Delete a block</td><td>Drag it back to the drawers on the left.</td></tr></table></div>'),
 ('run','Download and run',L('Make sure the Brain icon is green.','Tap <b>Download</b>, and wait for it to finish.','Put your robot in a safe, open spot.','Tap <b>Run</b>. You can also press the <b>Check</b> button on the Brain.','Tap <b>Stop</b> to end the program.')+'<p>Changed something? <b>Download again</b>. The Brain keeps the old program until you do.</p>'),
 ('shots','Put screenshots and photos in your Evidence Doc',L('<b>iPad with a Home button:</b> press the top button and the Home button together.','<b>iPad with no Home button:</b> press the top button and a volume button together.','Open your Evidence Doc in the <b>Google Docs</b> app, and tap the pencil to edit.','Tap the box where the picture goes.','Tap <b>+</b>, then <b>Image</b>, then <b>From Photos</b>. Pick your screenshot.')+'<p>Before you take the screenshot, move your blocks so the whole program fits on the screen. For a photo of your build, use <b>From Camera</b>.</p>'),
+('computer','Using a computer or Chromebook',L('Open <a class="ext" href="https://codeexp.vex.com/" target="_blank" rel="noopener">codeexp.vex.com</a> in <b>Chrome</b> or <b>Edge</b>.','Turn on the Brain. Plug it into the computer with a <b>USB cable</b>.','Click the <b>Brain</b> icon, and then click <b>Connect via USB</b>.','Pick your Brain in the box that opens, and follow the steps on the screen.')+'<p>The blocks and drawers are the same as in our screencasts. On an iPad, use the <b>VEXcode EXP</b> app instead.</p>'+f'<p class="sources"><strong>Source:</strong> {a(KB+"4423646192020-Connecting-to-the-Brain-with-Web-Based-VEXcode-EXP-Chromebook","VEX: Connecting with web-based VEXcode EXP")}.</p>'),
 ('trouble','If it won’t connect','<h3>Your Brain isn’t in the list</h3>'+L('Is the Brain on, with a charged battery?','In iPad <b>Settings</b>, is <b>Bluetooth</b> on? Turn it off and on again.','In <b>Settings</b>, look under <b>Privacy</b>, then <b>Bluetooth</b>. VEXcode EXP should be on.','Turn the Brain off and on. Close the app, and open it again.','Still not there? Tell your teacher. The Brain may need an update.')+'<h3>It connects, then drops</h3>'+L('Move closer. Stay within about 30 feet.','Make sure no other iPad is connected to your Brain.','Turn the Brain and your iPad off and on.')+f'<p class="sources"><strong>Sources:</strong> {a(KB+"7258269954708-Connecting-with-App-based-VEXcode-EXP-to-an-EXP-Brain-iPad","VEX: Connecting on an iPad")}, {a(KB+"7784592835220-Saving-a-VEXcode-EXP-Blocks-Project-on-an-iPad","VEX: Saving on an iPad")}, {a(KB+"4414788755220-Downloading-and-Running-a-VEXcode-EXP-Project","VEX: Downloading and Running")}, {a(KB+"360056546852-Troubleshooting-a-Bluetooth-Connection-on-iOS","VEX: Bluetooth Help")}.</p>')]

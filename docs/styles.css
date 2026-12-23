@@ -539,3 +539,5 @@ a.ext::after{content:"\2197";font-size:.78em;margin-left:2px;color:var(--blue);v
 .card--learn{background:var(--soft);border-left-color:var(--blue);}.card--learn .card__title{color:var(--blue-ink);}
 .oq td:first-child{width:30%;font-weight:600}@media(max-width:880px){.oq,.gr{white-space:normal!important}}
 .asm__view{background:linear-gradient(#f4f7fb,#e3eaf3);border-radius:10px;min-height:290px;overflow:hidden}.asm__view canvas{display:block;touch-action:none;cursor:grab}.asm__row{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin:10px 0 0}.asm__n{color:var(--orange)}.asm__p{color:var(--gray);font-size:14.5px}.asm .sim__btn{min-height:40px}.asm .sim__btn:disabled{opacity:.4;cursor:default}.asm input[type=range]{width:min(300px,60vw)}.transcript ol{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px 10px 32px;margin:8px 0 0}
+
+.tut__pic{display:block;width:100%;height:auto;margin:10px 0 16px;border:1px solid var(--rule);border-radius:10px;}
