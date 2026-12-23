@@ -109,6 +109,11 @@ const BOOK = [
   "unit": "Reference",
   "chapters": [
    {
+    "n": "Code",
+    "title": "Starter code",
+    "file": "starter-code.html"
+   },
+   {
     "n": "PDF",
     "title": "Turn it in on Canvas",
     "file": "turn-in.html"

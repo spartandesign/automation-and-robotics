@@ -2,6 +2,7 @@ import os,sys,html
 sys.path.insert(0,os.path.dirname(__file__))
 from data import *; from figs import *; from pilot import full,card,IPAD,P,K,logtable,ALIAS,GLO
 from steps import ASM
+import starter
 OUT=os.path.join(os.path.dirname(__file__),'..','docs')
 BC='https://spartandesign.github.io/build-and-code/'
 S=lambda i,h,f,b,fix='':dict(i=i,h=h,f=f,b=b,fix=fix)
@@ -131,6 +132,7 @@ if __name__=='__main__':
         rowsL[L]+=f'<tr><td><a href="{g}.html">{a["id"]} {a["title"]}</a></td><td>{kind}</td><td>{due}</td><td>{a["pts"]}</td></tr>'
     sect=lambda L:''.join(f'<section id="{i}"><h2>{h}</h2>{b}</section>' for i,h,b in L)
     W('ipad.html',page('VEXcode EXP on your iPad — Automation &amp; Robotics','<div class="lede"><p><strong>Connect your iPad to your EXP Brain, then save, download, and run a program.</strong> Use this page the first time you code, or any time your iPad won’t connect. You don’t need a computer or a cable.</p></div><article class="prose wrap">'+sect(IPAD)+'</article>','Connect an iPad to a VEX EXP Brain, save, download, and run','iPad','iPad','Start here','Set Up VEXcode EXP on Your iPad'))
+    W('starter-code.html',page('Starter code — Automation &amp; Robotics',starter.body(card),'Sample VEXcode EXP blocks to build on for projects 1.9, 2.5, and 3.1','Code','Code','Reference','Starter Code for Your Projects'))
     W('turn-in.html',page('Turn it in — Automation &amp; Robotics','<div class="lede"><p><strong>Save your Google Doc as a PDF, and submit it on Canvas.</strong> Do this once, after every part is finished.</p></div><article class="prose wrap">'+secs(TURN)+'</article>','How to save a Google Doc as a PDF and submit it on Canvas','PDF','PDF','Reference','Turn It In on Canvas'))
     # glossary
     first={}
@@ -164,6 +166,6 @@ if __name__=='__main__':
       +tb(['',''],['<strong>Semester</strong>','Wed Jan 6 to Fri Jun 4, 2027'],['<strong>Meets</strong>','Monday, 47 minutes. Wednesday and Friday blocks, 80 minutes. No Monday class in short weeks.'],['<strong>Work is due</strong>','Wednesdays or Fridays at 11:59 pm, on Canvas'],['<strong>Questions?</strong>','Message your teacher in Canvas.']).replace('<tr><th></th><th></th></tr>','')
       +f'<h2>The semester at a glance</h2><h3>Lesson 1: Automating Mechanisms</h3>{tbl(tr(OTHER[0])+rowsL["1"]+tr(OTHER[1]))}<h3>Lesson 2: Sensors and Systems</h3>{tbl(rowsL["2"]+tr(OTHER[2]))}<h3>Lesson 3: Create and Automate</h3>{tbl(rowsL["3"]+tr(OTHER[4]))}<p><strong>Total: {tot} points.</strong> See <a href="tests.html">Get ready for the tests</a>.</p><p class="sources">Class support pages by Coach T. Not a VEX or PLTW product.</p></section>','Period 4 Automation and Robotics: review pages, videos, and practice'))
     bc=open(os.path.join(os.path.dirname(__file__),'nav_logic.js')).read(); ch=lambda L:[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in ALL if a['id'][0]==L]
-    book=[dict(unit='Start here',chapters=[dict(n='GS',title='How this class works',file='start-here.html'),dict(n='iPad',title='Set up your iPad',file='ipad.html')]),dict(unit='Lesson 1 · Automating Mechanisms',chapters=ch('1')),dict(unit='Lesson 2 · Sensors & Systems',chapters=ch('2')),dict(unit='Lesson 3 · Create & Automate',chapters=ch('3')),dict(unit='Reference',chapters=[dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html'),dict(n='📝',title='Get ready for the tests',file='tests.html'),dict(n='A–Z',title='Glossary',file='glossary.html')])]
+    book=[dict(unit='Start here',chapters=[dict(n='GS',title='How this class works',file='start-here.html'),dict(n='iPad',title='Set up your iPad',file='ipad.html')]),dict(unit='Lesson 1 · Automating Mechanisms',chapters=ch('1')),dict(unit='Lesson 2 · Sensors & Systems',chapters=ch('2')),dict(unit='Lesson 3 · Create & Automate',chapters=ch('3')),dict(unit='Reference',chapters=[dict(n='Code',title='Starter code',file='starter-code.html'),dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html'),dict(n='📝',title='Get ready for the tests',file='tests.html'),dict(n='A–Z',title='Glossary',file='glossary.html')])]
     W('nav.js','/* Built by tools/build.py */\nconst BOOK = '+json.dumps(book,ensure_ascii=False,indent=1)+';\n'+bc)
     open(os.path.join(OUT,'.nojekyll'),'w').close(); print('built',len(ALL)+6,'pages,',tot,'points')
