@@ -25,6 +25,6 @@ class Asm:
             if i['p'] not in D['parts']: v,t=sh.tessellate(tol,.4); D['parts'][i['p']]=dict(n=nm,c=col,v=[round(q,3) for p in v for q in(p.X,p.Y,p.Z)],i=[q for x in t for q in x])
             T=i['loc'].wrapped.Transformation(); J={k:w for k,w in i.items() if k!='loc'}; J['t']=[round(T.Value(r,c),5) for r in(1,2,3) for c in(1,2,3,4)]; D['items'].append(J)
             o=sh.moved(i['loc']); o.label=f'{nm} {n+1}'; o.color=Color(col)
-            if not i.get('out'): kids.append(o)
+            if not i.get('out') and not i.get('act'): kids.append(o)
         json.dump(D,open(OUT+s.n+'.json','w'),separators=(',',':')); f=f'{OUT}{s.n}-{s.title}.step'; export_step(Compound(label=s.title,children=kids),f,unit=Unit.IN)
         b=Compound(children=kids).bounding_box(); print(s.n,len(kids),'pieces; box',[round(x,1) for x in(*b.min,*b.max)],os.path.getsize(OUT+s.n+'.json')//1024,'KB json',round(os.path.getsize(f)/1e6,1),'MB step',flush=True)

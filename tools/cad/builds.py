@@ -106,13 +106,42 @@ def a1_8():
     a.add('sh12',al(0),4,(5.0,0,0),'h'); a.add('col',al(.45),4,(0,-.9,0),'h'); a.add('b32',Pos(-1/3,0,0)*Rot(0,90,0)*Rot(0,0,90),4,(0,-1.0,0),'h'); a.add('col',al(-.70),4,(0,-1.4,0),'h'); a.add('col',al(-.98),4,(0,-1.9,0),'h')
     a.add('col',al(-2.9),5,(-.7,0,0),'h'); a.add('cr',Pos(-2.95,0,0)*Rot(0,-90,0)*Rot(0,0,180),5,(-1.6,0,0),'h'); a.add('col',al(-3.55),5,(-3.0,0,0),'h')
     a.write(dict(c=[-.8,1.2,0],r=4.8,d=[-6,3.5,11]))
+FL='steel'
+def bolt(a,kind,at,out,t,step,e1=.9,e2=.6): # screw with its head at `at`, facing `out`; the nut goes on after `t` inches of parts
+    o=Vector(*out); q=Vector(*at); a.add(kind,Plane(q,z_dir=o).location,step,tuple(o*e1)); n=q-o*t; a.add('nut',Plane(n,z_dir=o*-1).location,step,tuple(o*-e2))
+def cardstock(a):
+    pet=Sketch()
+    for k in range(12): pet+=Rot(0,0,30*k)*Pos(1.12,0)*Ellipse(.62,.27)
+    a.part('petal',extrude(pet+Circle(.9),.05),'#F4B81C','Cardstock petals'); a.part('disc',extrude(Circle(.82),.05),'#7A4A21','Cardstock face')
+    a.part('eyew',extrude(Pos(-.28,.18)*Circle(.17)+Pos(.28,.18)*Circle(.17),.03),'#FFFFFF','Eyes'); a.part('eyeb',extrude(Pos(-.25,.17)*Circle(.085)+Pos(.31,.17)*Circle(.085),.03),'#14181F','Eyes')
+    a.part('smile',extrude((Circle(.46)-Circle(.38))&Pos(0,-.45)*Rectangle(1,.62),.03),'#FFFFFF','Smile')
+    lf=Sketch()
+    for m in(-1,1): lf+=Pos(m*.78,.16)*Rot(0,0,m*24)*Ellipse(.62,.24)
+    a.part('leaf',extrude(lf+Rectangle(.4,.3),.05),'#4E9A3B','Cardstock leaves')
+    g=[(-3.2,0)]
+    for k in range(17): x=-3.2+k*.4; g+=[(x+.03,.35),(x+.2,.95+.22*((k*7)%4)/3),(x+.37,.35)] if k<16 else []
+    a.part('grass',extrude(make_face(Polyline(*g,(3.2,0),close=True)),.05),'#4E9A3B','Cardstock grass')
 def a2_3():
-    a=Asm('a2-3','cam-and-follower'); a.group('m',(0,0,0),(0,0,1),-1); S0=(0,0)
-    a.add('plate15',Pos(0,2.5,0),1); a.add('ub',Pos(0,-1.32,-1.35),1,(0,-.8,0)); a.part('foot',plate(9,9),'steel','Base plate'); a.add('foot',Pos(0,-3.86,-1.0)*Rot(-90,0,0),1,(0,-1.4,0))
-    for x in(-1,1): a.screwset('s1',x,-1.0,F,-F,1)
-    a.add('bear',Pos(0,-.5,F)*Rot(0,0,90),2,(0,0,.6)); a.add('motor11',Pos(0,0,-F),2,(0,0,-2.2))
-    a.add('sh4',Pos(0,0,.35),3,(0,0,3.6),'m'); a.add('sp',Pos(0,0,F+.19),3,(0,0,.6),'m'); a.add('camr',Pos(0,0,.52),3,(0,0,1.4),'m'); a.add('col',Pos(0,0,.68),3,(0,0,2.2),'m')
-    # follower height for each cam angle: a small wheel resting on the cam's edge, turning clockwise
+    a=Asm('a2-3','cam-and-follower'); a.group('m',(0,0,0),(0,0,1),-1); a.extra['near']=1; cardstock(a); F1=-3.78; Zg=.3125
+    a.part('s5',screw(.5),'zinc','Screw, 1/2 inch'); a.part('gus5',gusset90(2,3,3),'steel','90-degree gusset')
+    # 1 base: two long plates crossed (12.5 in each way)
+    a.add('plate25',Pos(0,F1-.031,Zg-1)*Rot(90,0,0),1,(0,.8,0)); a.add('plate25',Pos(0,F1-.094,Zg-2.5)*Rot(0,90,0)*Rot(90,0,0),1,(0,-.4,0))
+    for x in(-1,1):
+        for z in(Zg-.5,Zg-1.5): bolt(a,'s38',(x,F1-.125,z),(0,-1,0),.125,1,.9,1.5)
+    # 2 tower: tall plate, U-shaped bracket behind it, gusset in front
+    a.add('plate15',Pos(0,0,0),2,(0,.9,0)); a.add('ub',Pos(0,-2.5,-F-.031)*Rot(90,0,0),2,(0,0,-1.5)); a.add('gus5',Pos(0,-2.25,F+.031)*Rot(180,0,0),2,(0,0,1.3))
+    for x in(-.25,.25): bolt(a,'s38',(x,-3.75+.03,Zg),(0,1,0),.19,2,1.1,.5)
+    for x,y in((-.25,-2.75),(.25,-2.75)): bolt(a,'s5',(x,y,F+.0625),(0,0,1),.19,2,2.0,2.3)
+    for x in(-1,1): bolt(a,'s5',(x,-1.5,F),(0,0,1),.125,2,1.4,2.3)
+    # 3 side supports
+    for m in(-1,1):
+        zz=Zg-1.69; a.add('stand',Pos(m*1.345,F1+.031,zz)*Rot(0,0 if m>0 else 180,0),3,(m*1.3,0,0))
+        bolt(a,'s38',(m*1.75,F1+.0625,zz),(0,1,0),.19,3,1.0,.5); bolt(a,'s38',(m*1.376,-2.6,zz),(m,0,0),.1,3,2.4,.6)
+    # 4 motor
+    a.add('bear',Pos(0,-.5,F)*Rot(0,0,90),4,(0,0,.7)); a.add('motor11',Pos(0,0,-F),4,(0,0,-1.9))
+    for y in(-.5,-1.0): a.add('s5',Pos(0,y,F+.19),4,(0,0,1.4))
+    # 5 cam
+    a.add('sh3',Pos(0,0,-.1),5,(0,0,3.2),'m'); a.add('sp',Pos(0,0,F+.2),5,(0,0,.5),'m'); a.add('cam',Pos(0,0,.52),5,(0,0,1.2),'m'); a.add('col',Pos(0,0,.68),5,(0,0,2.0),'m')
     N=180; rr=.2; tab=[]
     for k in range(N):
         t=k*360/N; best=0
@@ -120,22 +149,66 @@ def a2_3():
             w=j*.5; r=camr(w+t); x=r*math.cos(math.radians(w)); y=r*math.sin(math.radians(w))
             if abs(x)<rr and y>0: best=max(best,y+math.sqrt(rr*rr-x*x))
         tab.append(round(best,3))
-    a.groups['f']=dict(o=[0,0,0],a=[0,1,0],r=0,lift=[round(v-tab[0],3) for v in tab])
-    y0=tab[0]
-    a.add('fbr',Pos(0,4.4,.24),4,(0,0,1.4))
+    a.groups['f']=dict(o=[0,0,0],a=[0,1,0],r=0,lift=[round(v-tab[0],3) for v in tab]); y0=tab[0]
+    # 6 guide, 7 follower
+    a.add('fbr',Pos(0,3.0,.22),6,(0,0,1.4))
     for x in(-.75,.75):
-        for y in(3.9,4.9): a.add('s1',Pos(x,y,.30),4,(0,0,2.6)); a.add('nut',Pos(x,y,-F-.12),4,(0,0,-.8))
-    a.add('fol',Pos(0,y0,.52),5,(0,1.4,0),'f'); a.add('rol',Pos(0,y0,.52),5,(0,1.4,0),'f'); a.add('star',Pos(0,y0+5.6,.68),6,(0,.5,1.2),'f')
-    print('follower moves',round(max(tab)-min(tab),2),'in'); a.write(dict(c=[0,2.3,0],r=7.6,d=[7,3,13]))
+        for y in(2.5,3.5): bolt(a,'s1',(x,y,.28),(0,0,1),.315,6,2.4,.7); a.add('sp',Pos(x,y,F),6,(0,0,.6))
+    a.part('folg',follower(),'green','Cam follower'); a.add('folg',Pos(0,y0,.47),7,(0,2.0,0),'f'); a.add('rol',Pos(0,y0,.47),7,(0,2.0,0),'f')
+    # 8 Brain and battery, down low on the back
+    B=(0,F1+.77,-5.45); R=Rot(0,180,0); L=lambda x,y,z:Pos(*B)*R*Pos(x,y,z)
+    a.add('bmount',Pos(0,F1+.031,B[2]),8,(0,.7,0)); a.add('brain',L(0,0,0),8,(0,2.2,0)); a.add('btop',L(0,.66,0),8,(0,2.2,0)); a.add('bscr',L(0,.64,-.5),8,(0,2.2,0))
+    for u,v in((-.35,1.1),(.05,1.1),(-.35,1.5),(.05,1.5)): a.add('bbtn',L(u,.7,v),8,(0,2.2,0))
+    for m in(-1,1):
+        for v in(-2,2): a.add('s25',Pos(m*1.53,F1+.5,B[2]+v)*Rot(0,90*m,0),8,(m*1.0,0,0))
+    a.add('batt',L(-.05,-.42,.12),8,(0,0,-3.4))
+    for z in(-1.0,1.0): bolt(a,'s38',(0,F1-.156,Zg-6+z),(0,-1,0),.22,8,.6,.9)
+    # 9 sensor and cables
+    zs=Zg+3.0; a.add('gus5',Pos(0,F1+.031+1.5,zs)*Rot(180,0,0)*Rot(0,180,0),9,(0,1.0,0))
+    for x in(-.25,.25): bolt(a,'s38',(x,F1+.0625,zs-.75),(0,1,0),.13,9,1.6,.5)
+    sb=fillet(Box(1.7,.95,.5).edges(),.1)-Pos(0,0,.25)*extrude(Circle(.3),.1,both=True)-Pos(-.62,0,.25)*extrude(Circle(.13),.12,both=True)-Pos(.62,0,.25)*extrude(Circle(.13),.12,both=True)
+    yS=F1+1.2; a.part('opt',sb,'black','Optical sensor'); a.part('lens',extrude(Circle(.27),.06),'#6C7A8F','Optical sensor window'); a.add('opt',Pos(0,yS,zs+.29),9,(0,1.0,1.3)); a.add('lens',Pos(0,yS,zs+.46),9,(0,1.0,1.3),None,lit=1)
+    a.part('cm',cable([(0,1.45,-.93),(.1,2.1,-1.1),(.9,1.9,-2.2),(1.75,.2,-3.3),(2.0,-1.6,-3.7),(1.62,F1+1.05,-3.75)]),'black','Smart Cable to Port 1'); a.add('cm',Pos(0,0,0),9,(1.6,.6,0))
+    a.part('cs',cable([(.3,yS,zs+.05),(.9,yS-.2,zs-.5),(2.1,F1+.2,zs-1.6),(2.75,F1+.12,-.6),(2.7,F1+.14,-2.6),(2.2,F1+.7,-4.0),(1.62,F1+1.05,-4.17)]),'black','Smart Cable to Port 2'); a.add('cs',Pos(0,0,0),9,(1.6,.2,0))
+    # 10 decoration
+    hy=y0+6.0
+    for k,z in(('petal',.63),('disc',.685),('eyew',.74),('eyeb',.775),('smile',.74)): a.add(k,Pos(0,hy,z),10,(0,.4,1.6+z),'f')
+    a.add('leaf',Pos(0,y0+3.95,.625),10,(0,0,1.2),'f'); a.add('grass',Pos(0,F1+.03,zs-.12),10,(0,0,2.6))
+    # your hand (only in the viewer): slides up to the sensor
+    hd=extrude(RectangleRounded(1.7,1.8,.4),.45)
+    for k,(x,l) in enumerate(((-.63,1.25),(-.21,1.5),(.21,1.42),(.63,1.1))): hd+=Pos(x,.8+l/2)*extrude(RectangleRounded(.37,l+.3,.18),.38)
+    hd+=Pos(1.05,.1)*Rot(0,0,-38)*extrude(RectangleRounded(.4,1.4,.19),.38)+Pos(0,-1.2)*extrude(RectangleRounded(1.2,1.2,.2),.42)
+    a.part('hand',hd,'#C98B62','Your hand'); a.add('hand',Pos(0,yS-.1,zs+2.6),1,(0,0,0),None,act=[0,0,6.5])
+    print('follower moves',round(max(tab)-min(tab),2),'in'); a.write(dict(c=[.4,2.2,-1.0],r=9.1,w=7.4,d=[7.5,3.2,12]))
+CG=dict(s0=.62,th=1.0,fall=.8)
+def cargo(D,u): # where a cube is after the chain has moved u inches: x, y, turn, size. The viewer has the same steps.
+    X,r,h=D['X'],D['r'],D['h']; A=2*X-CG['s0']
+    if u<A: return(-X+CG['s0']+u,r+h,0,min(1,u/.5))
+    w=u-A; t=w/r
+    if t<CG['th']: return(X+(r+h)*math.sin(t),(r+h)*math.cos(t),-t,1)
+    q=(w-CG['th']*r)/CG['fall']; a=CG['th']; x,y=X+(r+h)*math.sin(a),(r+h)*math.cos(a)
+    if q<1: return(x+(D['x2']-x)*q,y+(D['y2']-y)*(.45*q+.55*q*q),-a+(a-math.pi/2)*min(1,q*1.15)*1,1)
+    v=D['cyc']-D['gone']; return(D['x2'],D['y2'],-math.pi/2,max(0,min(1,(v-u)/.5)))
 def a2_4():
-    a=Asm('a2-4','chain-drive'); n=64; T=18; k=1/(2*math.sin(math.pi/T)); p=9/(n/2-math.pi*k); r=k*p; X=4.5; Z=.75
-    a.group('s',(-X,0,0),(0,0,1),-1); a.group('t',(X,0,0),(0,0,1),-1); a.add('plate25',Pos(0,0,0),1)
-    for x in(-4.5,4.5): a.add('ub',Pos(x,-1.3,-1.36),1,(0,-1.0,0)); a.screwset('s1',x-1,-1.0,F,-F,1); a.screwset('s1',x+1,-1.0,F,-F,1)
-    a.part('spr',sprocket(T,p),'black','Sprocket, 18 teeth'); a.part('lnk',link(p),'gray','Chain link')
-    for x,g in((-X,'s'),(X,'t')):
-        for z,f in((F,0),(-F,180)): a.add('bear',Pos(x,0,z)*Rot(0,f,0),2,(0,0,.6 if not f else -.6))
-        for d in(-.5,.5): a.screwset('s1',x+d,0,F+.19,-F-.19,2)
-        a.add('sh4',Pos(x,0,.9),2,(0,0,3.0),g); a.add('col',Pos(x,0,-.55),2,(0,0,-1.6),g); a.add('spr',Pos(x,0,Z)*Rot(0,0,90 if 0 else 90-180/T*0),2,(0,0,1.6),g); a.add('col',Pos(x,0,Z+.26),2,(0,0,2.4),g)
+    a=Asm('a2-4','assembly-line'); n=64; T=18; k=1/(2*math.sin(math.pi/T)); p=9/(n/2-math.pi*k); r=k*p; X=4.5; Z=.7; FY=-2.78; ZF=1.40; IN=ZF-F
+    a.group('s',(-X,0,0),(0,0,1),-1); a.group('t',(X,0,0),(0,0,1),-1)
+    a.part('post',Rot(0,0,90)*plate(9,1),'steel','Steel bar, 1 × 9'); a.part('bar25',plate(25,1),'steel','Steel bar, 1 × 25'); a.part('gus5',gusset90(2,3,3),'steel','90-degree gusset')
+    a.part('spr',sprocket(T,p),'green','Sprocket'); L=link(p); a.part('lnk',L,'gray','Chain link'); a.part('flap',L+Pos(0,.45,0)*fillet(Box(.16,.8,.86).edges(),.05)+Pos(0,.1,0)*Box(.3,.12,.86),'#3E8E5A','Tank tread link')
+    CB='#C79A63'
+    # 1 back of the frame
+    for m in(-1,1):
+        x=3*m; xg=x+.25*m; a.add('plate15',Pos(xg,FY-.031,.6875)*Rot(90,0,0),1,(0,-.6,0)); a.add('post',Pos(x,-.5,-.0625),1,(0,0,-.5))
+        a.add('gus5',Pos(xg,-1.25,-.125)*Rot(180,0,0)*Rot(0,180,0),1,(0,0,-1.4))
+        for y in(-2.5,-1.5): bolt(a,'s38',(x,y,-.031),(0,0,1),.13,1,1.0,2.2)
+        for d in(-.25,.25): bolt(a,'s38',(xg+d,FY+.0625,-.875),(0,1,0),.13,1,1.4,.9)
+        for y in(1.5,.5): bolt(a,'s38',(x,y,F),(0,0,1),.125,1,1.0,1.2)
+    a.add('plate25',Pos(0,.5,0),1,(0,.5,.5))
+    # 2 shafts and sprockets
+    for m,g in((-1,'s'),(1,'t')):
+        x=m*X; a.add('bear',Pos(x,0,-F)*Rot(0,180,0),2,(0,0,-.7))
+        for d in(-.5,.5): bolt(a,'s38',(x+d,0,F),(0,0,1),.25,2,.9,1.3)
+        a.add('sh3',Pos(x,0,.85 if m<0 else .7),2,(0,0,3.6),g); a.add('col',Pos(x,0,-.5),2,(0,0,-1.6),g); a.add('col',Pos(x,0,.17),2,(0,0,1.2),g); a.add('spr',Pos(x,0,Z)*Rot(0,0,90),2,(0,0,2.0),g)
+    # 3 chain; a tank tread link after every 15 chain links
     P_=2*X; A=math.pi*r; Lc=2*P_+2*A
     def at(s):
         s%=Lc
@@ -146,9 +219,30 @@ def a2_4():
         if s<P_: return(X-s,-r,-math.pi)
         s-=P_; t=-math.pi/2-s/r; return(-X+r*math.cos(t),r*math.sin(t),t-math.pi/2)
     a.extra['path']=dict(x=X,r=round(r,5),z=0)
-    for j in range(n): s=(j+.5)*Lc/n; x,y,t=at(s); a.add('lnk',Pos(x,y,Z)*Rot(0,0,math.degrees(t)),3,(0,0,2.2),None,q=round(s,4))
-    a.add('col',Pos(-X,0,1.5),4,(0,0,.8),'s'); a.add('cr',Pos(-X,0,1.8),4,(0,0,1.6),'s'); a.add('col',Pos(-X,0,2.1),4,(0,0,2.8),'s')
-    a.part('push',Box(.12,.75,.4),'red','Pusher'); s=.8; a.add('push',Pos(-X+s,r+.45,Z),5,(0,1.2,0),None,q=s,top=.45); a.add('cube',Pos(-X+s+.65,r+.68,Z),5,(0,2.0,0),None,q=s+.65,top=.68)
-    print('chain pitch',round(p,3),'sprocket radius',round(r,3)); a.write(dict(c=[0,-.4,.3],r=6.4,d=[-5,5,14]))
+    for j in range(n): s=(j+.5)*Lc/n; x,y,t=at(s); a.add('flap' if j%16==0 else 'lnk',Pos(x,y,Z)*Rot(0,0,math.degrees(t)),3,(0,0,1.9),None,q=round(s,4))
+    # 4 front of the frame
+    a.add('bar25',Pos(0,0,ZF),4,(0,0,1.0)); a.add('bar25',Pos(0,1.5,ZF),4,(0,0,1.0))
+    for m in(-1,1):
+        x=3*m; xg=x+.25*m; a.add('post',Pos(x,-.5,ZF+.0625),4,(0,0,1.7)); a.add('gus5',Pos(xg,-1.25,ZF+.125)*Rot(180,0,0),4,(0,0,2.6))
+        for y in(1.5,0): bolt(a,'s38',(x,y,IN),(0,0,-1),.125,4,.0,2.3)
+        for y in(-2.5,-1.5): bolt(a,'s38',(x,y,ZF+.031),(0,0,-1),.13,4,-.7,3.2)
+        for d in(-.25,.25): bolt(a,'s38',(xg+d,FY+.0625,ZF+.875),(0,1,0),.13,4,1.8,.6)
+        a.add('bear',Pos(m*X,0,ZF+F),4,(0,0,1.8))
+        for d in(-.5,.5): bolt(a,'s38',(m*X+d,0,IN),(0,0,-1),.25,4,.0,2.4)
+    a.add('col',Pos(X,0,ZF+.24),4,(0,0,2.8),'t')
+    # 5 crank
+    a.add('cr',Pos(-X,0,1.68),5,(0,0,1.0),'s'); a.add('col',Pos(-X,0,1.98),5,(0,0,2.2),'s')
+    # 6 cardboard ramp and signs
+    x0,y0,x1,y1,xe=6.62,.15,8.75,-2.1,10.35; t=.07; W=1.5; prof=[(x0,FY),(x0,y0),(x1,y1),(xe,y1),(xe,FY)]; rail=[(x0,FY),(x0,y0+.45),(x1+.1,y1+.55),(xe,y1+.55),(xe,FY)]
+    top=[(x0,y0),(x1,y1),(xe,y1),(xe,y1-t),(x1-.03,y1-t),(x0,y0-t*1.5)]
+    f=lambda q,w:extrude(make_face(Polyline(*q,close=True)),w); a.part('ramp',Pos(0,0,Z-W/2)*f(top,W)+Pos(0,0,Z-W/2-t)*f(rail,t)+Pos(0,0,Z+W/2)*f(rail,t)+Pos(xe+t/2,(FY+y1+.75)/2,Z)*Box(t,y1+.75-FY,W+2*t),CB,'Cardboard ramp'); a.add('ramp',Pos(0,0,0),6,(1.8,0,0))
+    for nm,x,col in(('START',-X,'#2E7D46'),('FINISH',X,'#C55A11')):
+        a.part('sg'+nm,extrude(RectangleRounded(2.2,.75,.1),.05)+Pos(-.6,-.55)*extrude(Rectangle(.3,.6),.05)+Pos(.6,-.55)*extrude(Rectangle(.3,.6),.05),col,nm.title()+' sign'); a.part('tx'+nm,extrude(Text(nm,.44,font_style=FontStyle.BOLD),.03),'#FFFFFF',nm.title()+' sign')
+        a.add('sg'+nm,Pos(x,2.95-.4,-.09),6,(0,1.0,0)); a.add('tx'+nm,Pos(x,2.95-.4,-.04),6,(0,1.0,0))
+    # 7 cubes
+    D=dict(X=X,r=round(r,5),h=.6,cyc=round(3*Lc/4,4),gone=3.6,x2=9.55,y2=y1+.5,**CG); a.extra['cargo']=D
+    for j,col in enumerate(('#2E75B6','#D3202E','#F2C230')):
+        ph=round(.5*Lc/n*0+.35+j*Lc/4,4); x,y,t,_=cargo(D,ph); a.part(f'cube{j}',chamfer(Box(1,1,1).edges(),.05),col,'Cube'); a.add(f'cube{j}',Pos(x,y,Z)*Rot(0,0,math.degrees(t)),7,(0,1.4,0),None,cg=ph)
+    a.write(dict(c=[1.7,-.3,.6],r=6.4,w=10.2,d=[-2.6,5.0,13]))
 if __name__=='__main__':
     for k in sys.argv[1:] or ['a1_1','a1_2','a1_3','a1_4','a1_7','a1_8','a2_3','a2_4']: globals()[k]()

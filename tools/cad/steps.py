@@ -43,19 +43,25 @@ ASM={
  ['Add the tall shaft.','Slide a 12-inch shaft down through the top. Add the small bevel gear, with a collar above the bracket and one below the gear.'],
  ['Add the crank shaft.','Slide the other 12-inch shaft in from the side. Add the big bevel gear and its collars. The teeth should touch without squeezing.'],
  ['Add the crank.','Put a collar on each side of it.']]),
-'a2-3':dict(note='This is an example we made with the parts from the 2.3 list. Your guide in myPLTW may look different, so use it for the exact build.',ui=dict(turn='Run the motor',dir=1,done='<b>Spinning turns into up and down.</b> The cam pushes the follower up a little at a time. Then the follower drops all at once.'),steps=[
- ['Make a wide base.','Bolt the tall plate to a bracket and a wide base plate, so it can’t tip over.'],
- ['Add the motor.','Put the motor behind the plate. The bearing flat goes in front.'],
+'a2-3':dict(note='This is one example of a finished decoration: a flower that grows when you walk up. Build the cam and follower from your myPLTW guide. Then design your own decoration around it.',ui=dict(turn='Walk up to it',dir=1,done='<b>The flower grows when it sees you.</b> The sensor finds your hand, and the Brain starts the motor. The cam lifts the flower a little at a time. Then the flower drops back down.'),steps=[
+ ['Make a wide base.','Cross two long plates. Bolt them together with four screws. A wide base can’t tip as easily.'],
+ ['Stand up the tall plate.','Bolt the winch bracket behind it and a 90-degree gusset in front. Bolt the gusset to the base.'],
+ ['Add side supports.','Bolt an angle gusset on each side. Push on the tower. It shouldn’t wobble.'],
+ ['Add the motor.','Put the bearing flat in front and the motor in back. Two screws hold them both.'],
  ['Add the cam.','Slide the shaft into the motor. Add a spacer, the cam, and a collar.'],
- ['Add the guide.','Bolt the follower bracket above the cam. It keeps the follower straight.'],
- ['Drop in the follower.','Slide it down through the bracket until its wheel rests on the cam.'],
- ['Decorate it.','Add something light to the top. Test it again after you do.']]),
-'a2-4':dict(note='This is one example. In 2.4, your team designs its own, so yours can look different.',ui=dict(turn='Turn the crank',dir=1,done='<b>One turn moves the whole chain.</b> Both sprockets turn the same way, and the cube rides along the top.'),steps=[
- ['Make the frame.','Bolt a bracket under each end of the long plate, so it stands up.'],
- ['Add the sprockets.','On each end, add bearing flats, a shaft, a sprocket, and collars. Look from above, and line them up.'],
- ['Add the chain.','Snap the links together around both sprockets. Take out a link if it sags too much.'],
- ['Add the crank.','Put a collar on each side of it.'],
- ['Move a cube.','Add a pusher to the chain, and set the cube in front of it.']])}
+ ['Add the guide.','Bolt the follower bracket above the cam, with a spacer behind each corner. It keeps the follower straight.'],
+ ['Drop in the follower.','Slide it down through the bracket until its wheel rests on the cam. Turn the cam by hand to test it.'],
+ ['Put the Brain down low.','Bolt the bracket to the back of the base. Add the Brain and the battery. Their weight helps hold the tower up.'],
+ ['Add the sensor.','Bolt the optical sensor to a gusset, facing the person. Plug the motor into Port 1 and the sensor into Port 2. Keep both cables away from the cam.'],
+ ['Decorate it last.','This one is a cardstock flower with grass. Keep yours light, and test it again after you add it.']]),
+'a2-4':dict(note='This is one example of an assembly line. In 2.4, your team designs its own, so yours can look different.',ui=dict(turn='Turn the crank',dir=1,done='<b>Cubes go from START to FINISH.</b> The crank turns one sprocket, and the chain turns the other one the same way. The tall green links push the cubes along.'),steps=[
+ ['Build the back of the frame.','Bolt two bars to the long plate for legs. Bolt each leg to a foot plate with a 90-degree gusset.'],
+ ['Add the sprockets.','On each end, add a bearing flat, a shaft, a sprocket, and collars. Look from above, and line up the two sprockets.'],
+ ['Add the chain.','Snap the links together around both sprockets. Put in a tall tank tread link after every 15 chain links. These push the cubes.'],
+ ['Build the front of the frame.','Add two more legs and two long bars. The low bar holds the shafts. The high bar is a rail, so cubes can’t fall off.'],
+ ['Add the crank.','Lock it on with a collar. Turn it slowly. The chain should go all the way around without catching.'],
+ ['Add a ramp and signs.','Make a cardboard ramp for the finish. Leave a gap so the tall links don’t hit it.'],
+ ['Load the cubes.','Set each cube on the chain in front of a tall link. Take it out when it gets to the finish.']])}
 def asm(g):
     a=ASM.get(g)
     if not a: return ''
