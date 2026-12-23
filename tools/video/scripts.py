@@ -223,7 +223,7 @@ cast('a1-4','1.4',[ST],
  sc('Test it',s('Tap Download, and then Run. Nothing moves yet. It’s waiting for you.',dl(),run(3.4),view(o=4,note='Waiting for a press'),pad=1.4),
   s('Press the bumper. There’s the dance!',view(o=.6,hand=1),view(o=1,press=1),hi(0,1),view(o=1.5,press=0,hand=0,note='Dancing'),hi(1,1.3),vel(1.1,1.3),hi(2,1.5),vel(-1.1,3.3),hi(3,3.3),hi(4,3.5),vel(0,5.3),hi(5,5.3),view(o=5.3,note='Finished. Press to go again.'),hi(-1,6.2),pad=4.2)),
  fix('If the press does nothing, check these.',['Bumper in Port A on the Brain?','Is the bumper plugged into Port A on the Brain?'],['Port A picked in Devices?','Did you pick Port A in Devices?'],['Did you tap Run first?','Did you tap Run first? The program has to be running to notice the press.']),
- fin('Now it’s your turn. Build the dance from your own flowchart, and swap driver and navigator.'),view=dict(kind='robot',bump=1),poster=70)
+ fin('Now it’s your turn. Build the dance from your own flowchart, and swap driver and navigator.'),view=dict(kind='robot',bump=1),poster=60)
 
 IN=[spin(i=1),wait(2,i=1),spin(d='reverse',i=1),wait(2,i=1)]
 G0=SF; G1=[BU,rep(10),*IN,stopb()]; G2=[BU,rep(3),*IN,stopb()]; GF=[BU,FOR,*IN,stopb()]; G3=[BU,cm('Dance: forward and back, 3 times'),rep(3),*IN,stopb()]
@@ -240,7 +240,7 @@ cast('a1-5','1.5',G0,
  sc('What if you used forever?',s('With a forever loop, the robot never gets to the stop block.',view(note=None),edit(GF,1,.3),hi(6,2),msg('This block never runs',o=2.2),pad=1.2),s('This client wants an ending, so go back to repeat.',msg(),edit(G2,1,.8))),
  sc('Add a comment',s('Add a comment that explains the loop. Comments are at the bottom of the Logic drawer. Then compare it with your old program.',drag(G3,1,'Comments',0),pad=.9)),
  fix('If the dance looks wrong, check these.',['All four moves inside the loop?','Are all four moves inside the loop?'],['A wait after every spin?','Is there a wait after every spin?'],['Stop block below the loop?','Is the stop block below the loop?']),
- fin('Now it’s your turn. Loop your own dance, and count the blocks you saved.'),proj='A14_Shuffle',devs='FB',view=dict(kind='robot',bump=1,wire='A'),poster=63)
+ fin('Now it’s your turn. Loop your own dance, and count the blocks you saved.'),proj='A14_Shuffle',devs='FB',view=dict(kind='robot',bump=1,wire='A'),poster=55)
 
 FO='Optical2 found an object?'; o1=lambda i:spinf('Motor1','forward',i=i); o2=lambda i:spinf('Motor1','reverse',i=i)
 D1=[ST,iff('')]; D2=[ST,iff(FO)]; D3=[ST,iff(FO),o1(1)]; D4=[ST,FOR,iff(FO,i=1),o1(2)]
