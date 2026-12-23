@@ -12,6 +12,11 @@ const BOOK = [
     "n": "iPad",
     "title": "Set up your iPad",
     "file": "ipad.html"
+   },
+   {
+    "n": "Plan",
+    "title": "Plan and debug",
+    "file": "toolkit.html"
    }
   ]
  },

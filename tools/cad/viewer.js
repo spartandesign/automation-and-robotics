@@ -30,7 +30,7 @@ function go(el,box,say,D){var steps=JSON.parse(q('script[type="application/json"
  var ax=new T.Vector3();
  function rot(){Object.keys(GR).forEach(function(k){var g=GR[k],a=ang*g.r;if(g.uj){a=Math.atan2(Math.sin(ang)*1,Math.cos(ang)*g.uj)}if(g.lift){var n=g.lift.length,f=((ang/6.283185*n)%n+n)%n,i=Math.floor(f),v=g.lift[i],w=g.lift[(i+1)%n];spin[k].position.y=g.o[1]+v+(w-v)*(f-i);return}spin[k].quaternion.setFromAxisAngle(ax.fromArray(g.a),a)})}
  function setEnd(v){end=v;items.forEach(function(x){if(!x.i.mv)return;pose(x,v?D.alt.g:x.i.g,v?x.i.t2:x.i.t)});B('move').textContent=v?U.moveb:U.move;show()}
- function size(){var w=box.clientWidth,h=Math.round(Math.max(290,Math.min(460,w*.66)));R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+ function size(){var w=box.clientWidth;if(!w)return;var h=Math.round(Math.max(290,Math.min(460,w*.66)));R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
  B('prev').onclick=function(){step=Math.max(0,step-1);ex1(base&&step===0?0:1);show()};B('next').onclick=function(){step=Math.min(steps.length,step+1);ex1(step<steps.length&&!(base&&step===0)?1:0);show()};B('first').onclick=function(){step=0;ex1(base?0:1);if(end)setEnd(false);show()};
  function ex1(v){exT=v;B('ex').value=v*100;dirty=true}
  B('ex').oninput=function(){exT=this.value/100;dirty=true};

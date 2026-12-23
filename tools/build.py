@@ -2,7 +2,7 @@ import os,sys,html
 sys.path.insert(0,os.path.dirname(__file__))
 from data import *; from figs import *; from pilot import full,card,IPAD,P,K,logtable,ALIAS,GLO
 from steps import ASM
-import starter
+import starter,toolkit
 OUT=os.path.join(os.path.dirname(__file__),'..','docs')
 BC='https://spartandesign.github.io/build-and-code/'
 S=lambda i,h,f,b,fix='':dict(i=i,h=h,f=f,b=b,fix=fix)
@@ -80,7 +80,7 @@ def page(title,body,desc,ch='index',num='',eye='',h1='',scripts=''):
 <body data-chapter="{ch}">
 <header class="topbar"><div class="topbar__in"><span class="topbar__mark">PERIOD 4 · VEX EXP</span><span class="topbar__title">Automation &amp; Robotics</span><span class="topbar__school">Mary R. Stauffer MS · Downey USD</span><button class="menu-btn" id="menuBtn" aria-label="Toggle contents">Contents</button></div></header>
 <div class="book"><nav class="toc" id="toc" aria-label="Table of contents"></nav><main class="main">{body}<nav class="pager" id="pager" aria-label="Activity navigation"></nav></main></div>
-<script src="nav.js"></script><script src="learn.js"></script>{scripts}<script src="guide.js"></script></body></html>
+<script src="nav.js"></script><script src="learn.js"></script>{scripts}<script src="guide.js"></script><script src="fold.js"></script></body></html>
 '''
 tip=lambda x:card('tip','🔧 Tip',f'<p>{x}</p>')
 inner=lambda x:(f'<figure class="pic">{x["f"]}</figure>' if x['f'] else '')+x['b']+(tip(x['fix']) if x['fix'] else '')
@@ -133,6 +133,7 @@ if __name__=='__main__':
     sect=lambda L:''.join(f'<section id="{i}"><h2>{h}</h2>{b}</section>' for i,h,b in L)
     W('ipad.html',page('VEXcode EXP on your iPad — Automation &amp; Robotics','<div class="lede"><p><strong>Connect your iPad to your EXP Brain, then save, download, and run a program.</strong> Use this page the first time you code, or any time your iPad won’t connect. You don’t need a computer or a cable.</p></div><article class="prose wrap">'+sect(IPAD)+'</article>','Connect an iPad to a VEX EXP Brain, save, download, and run','iPad','iPad','Start here','Set Up VEXcode EXP on Your iPad'))
     W('starter-code.html',page('Starter code — Automation &amp; Robotics',starter.body(card),'Sample VEXcode EXP blocks to build on for projects 1.9, 2.5, and 3.1','Code','Code','Reference','Starter Code for Your Projects'))
+    W('toolkit.html',page('Plan and Debug — Automation &amp; Robotics',toolkit.body(card),'Flowcharts, port maps, comments, and tracing charts for VEX EXP projects','Plan','Plan','Start here','Plan and Debug','<script src="trace.js"></script>'))
     W('turn-in.html',page('Turn it in — Automation &amp; Robotics','<div class="lede"><p><strong>Save your Google Doc as a PDF, and submit it on Canvas.</strong> Do this once, after every part is finished.</p></div><article class="prose wrap">'+secs(TURN)+'</article>','How to save a Google Doc as a PDF and submit it on Canvas','PDF','PDF','Reference','Turn It In on Canvas'))
     # glossary
     first={}
@@ -147,7 +148,7 @@ if __name__=='__main__':
       +ul('Work alone.','You may use your own Evidence Docs, your Engineering Notebook, and a calculator.','You have one attempt. There is no time limit, except the end of class.','“Select all that apply” means there may be more than one right answer.','Tap a picture and zoom in if the blocks are too small to read.')
       +'<h2>Lesson 1: what to review</h2>'+rv(['Name the input, output, and idler in a gear train?','a1-1'],['Tell which way each gear turns?','a1-1'],['Read a short program and say what the robot will do?','a1-2 a1-3'],['Say what makes a robot autonomous?','a1-3'],['Start a program with a button?','a1-4'],['Use the right flowchart shapes?','a1-4'],['Explain repeat and forever?','a1-5'],['Choose gears to make an output faster?','a1-6'],['Draw a useful concept sketch?','a1-7'],['Follow the design process and team norms?','p1-9'],['Use a decision matrix?','p1-9'])
       +'<h2>Lesson 2: what to review</h2>'+rv(['Explain if-then, forever, and event blocks?','a2-1'],['Fix a program that leaves the LED on?','a2-1'],['Finish a flowchart that checks for a color?','a2-2'],['Write comments that match the code?','a1-3 a2-2'],['Explain how a cam and follower moves?','a2-3'],['Explain how a chain drive works, and which way it turns?','a2-4'],['Plan milestones and share the work?','p2-5'])
-      +'<h2>Unit test: what to review</h2><p>Everything above, plus:</p>'+rv(['Put the design process steps in order?','p1-9 p3-1'],['Explain why you test again and again?','p1-9 p2-5'],['Explain what the driver and navigator do?','a1-4'],['Pick a mechanism that fits a client’s needs?','a2-3 a2-4 p3-1'],['Trace a longer program, block by block?','a2-1 a2-2'])
+      +'<h2>Unit test: what to review</h2><p>Everything above, plus:</p>'+rv(['Put the design process steps in order?','p1-9 p3-1'],['Explain why you test again and again?','p1-9 p2-5'],['Explain what the driver and navigator do?','a1-4'],['Pick a mechanism that fits a client’s needs?','a2-3 a2-4 p3-1'],['<a href="toolkit.html#tracing">Trace a longer program</a>, block by block?','a2-1 a2-2'])
       +'<h2>How to study</h2>'+ol('Pick two rows where you’re not sure.','Open the page. Listen, or watch the video again.','Take the <strong>Check your understanding</strong> quiz until you get all five on the first try.','Explain it out loud to a partner, without looking.')+'</article>','What to review before each Automation and Robotics test','📝','📝','Reference','Get Ready for the Tests'))
     # start here
     W('start-here.html',page('Start Here — Automation &amp; Robotics','<div class="lede"><p><strong>How this class works, and the tools you’ll use.</strong> Read this once in the first week. Come back when you forget where something goes.</p></div><article class="prose wrap"><h2>Where everything is</h2>'
@@ -166,6 +167,6 @@ if __name__=='__main__':
       +tb(['',''],['<strong>Semester</strong>','Wed Jan 6 to Fri Jun 4, 2027'],['<strong>Meets</strong>','Monday, 47 minutes. Wednesday and Friday blocks, 80 minutes. No Monday class in short weeks.'],['<strong>Work is due</strong>','Wednesdays or Fridays at 11:59 pm, on Canvas'],['<strong>Questions?</strong>','Message your teacher in Canvas.']).replace('<tr><th></th><th></th></tr>','')
       +f'<h2>The semester at a glance</h2><h3>Lesson 1: Automating Mechanisms</h3>{tbl(tr(OTHER[0])+rowsL["1"]+tr(OTHER[1]))}<h3>Lesson 2: Sensors and Systems</h3>{tbl(rowsL["2"]+tr(OTHER[2]))}<h3>Lesson 3: Create and Automate</h3>{tbl(rowsL["3"]+tr(OTHER[4]))}<p><strong>Total: {tot} points.</strong> See <a href="tests.html">Get ready for the tests</a>.</p><p class="sources">Class support pages by Coach T. Not a VEX or PLTW product.</p></section>','Period 4 Automation and Robotics: review pages, videos, and practice'))
     bc=open(os.path.join(os.path.dirname(__file__),'nav_logic.js')).read(); ch=lambda L:[dict(n=a['id'],title=a['title'],file=a['slug']+'.html') for a in ALL if a['id'][0]==L]
-    book=[dict(unit='Start here',chapters=[dict(n='GS',title='How this class works',file='start-here.html'),dict(n='iPad',title='Set up your iPad',file='ipad.html')]),dict(unit='Lesson 1 · Automating Mechanisms',chapters=ch('1')),dict(unit='Lesson 2 · Sensors & Systems',chapters=ch('2')),dict(unit='Lesson 3 · Create & Automate',chapters=ch('3')),dict(unit='Reference',chapters=[dict(n='Code',title='Starter code',file='starter-code.html'),dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html'),dict(n='📝',title='Get ready for the tests',file='tests.html'),dict(n='A–Z',title='Glossary',file='glossary.html')])]
+    book=[dict(unit='Start here',chapters=[dict(n='GS',title='How this class works',file='start-here.html'),dict(n='iPad',title='Set up your iPad',file='ipad.html'),dict(n='Plan',title='Plan and debug',file='toolkit.html')]),dict(unit='Lesson 1 · Automating Mechanisms',chapters=ch('1')),dict(unit='Lesson 2 · Sensors & Systems',chapters=ch('2')),dict(unit='Lesson 3 · Create & Automate',chapters=ch('3')),dict(unit='Reference',chapters=[dict(n='Code',title='Starter code',file='starter-code.html'),dict(n='PDF',title='Turn it in on Canvas',file='turn-in.html'),dict(n='📝',title='Get ready for the tests',file='tests.html'),dict(n='A–Z',title='Glossary',file='glossary.html')])]
     W('nav.js','/* Built by tools/build.py */\nconst BOOK = '+json.dumps(book,ensure_ascii=False,indent=1)+';\n'+bc)
     open(os.path.join(OUT,'.nojekyll'),'w').close(); print('built',len(ALL)+6,'pages,',tot,'points')

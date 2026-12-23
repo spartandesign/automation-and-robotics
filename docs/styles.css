@@ -544,3 +544,28 @@ a.ext::after{content:"\2197";font-size:.78em;margin-left:2px;color:var(--blue);v
 
 .starter__two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start;}
 @media (max-width:640px){.starter__two{grid-template-columns:1fr;}}
+
+/* sections that open and close */
+.fold{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:8px 0;margin:0;width:100%;min-height:48px;text-align:left;display:flex;align-items:center;gap:14px;cursor:pointer;touch-action:manipulation;}
+.fold::before{content:"";flex:none;width:10px;height:10px;margin:0 4px;border-right:4px solid var(--orange);border-bottom:4px solid var(--orange);transform:rotate(-45deg);transition:transform .15s;}
+.fold[aria-expanded=true]::before{transform:rotate(45deg) translate(-2px,-2px);}
+.fold:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px;}
+.prose .fold__h{margin:8px 0 0;padding:0;}
+.fold__b{padding:12px 0 24px;}
+.fold__b[hidden]{display:none;}
+.fold-all{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;margin:18px 0 6px;border:2px solid var(--rule);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;}
+@media (prefers-reduced-motion:reduce){.fold::before{transition:none;}}
+@media print{.fold-all{display:none;}}
+/* tracing tool */
+.trace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;}
+.trace__pic{position:relative;max-width:100%;}
+.trace__pic img{display:block;max-width:100%;height:auto;}
+.trace__ring{position:absolute;border:4px solid var(--orange);border-radius:8px;transition:all .25s;pointer-events:none;}
+.trace table{width:100%;font-size:15px;}
+.trace td:last-child{font-weight:700;}
+.trace .bad{color:#B42318;}
+.trace .dtable td,.trace .dtable th{white-space:normal;}
+@media (max-width:1180px){.trace{grid-template-columns:minmax(0,1fr);}.trace__pic{justify-self:start;}}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.tpl figure{margin:0;}.tpl img{width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;display:block;}
+.tpl figcaption{font-weight:700;margin-top:6px;}
