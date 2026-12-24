@@ -90,14 +90,22 @@ walk('p1-9','1.9','Purposeful Design',L1,
  recap(['Clear brief','Write a clear brief.'],['Matrix picks the idea','Let the matrix pick the idea.'],['Test, fix, test again','Test, fix, and test again.'],['Practice the pitch','And practice your pitch with a timer.']),
  end('cycle','Now open myPLTW and meet with your team.','1.9'))
 
+def code(h,prog,do,*segs,**k): return dict(h=h,k='code',prog=prog,do=do,segs=list(segs),**k)
+def B_(k,*p,i=0,**o): return dict(k=k,p=list(p),i=i,**o)
+_v=lambda x:dict(v=x); _ask=dict(h='Optical2 found an object?')
+_open=['spin',_v('Motor1'),_v('forward'),'for',dict(n='90'),'degrees']; _shut=['spin',_v('Motor1'),_v('reverse'),'for',dict(n='90'),'degrees']
+D1=[B_('ev','when started'),B_('lo','if',_ask,'then',c=1),B_('wi','set',_v('LEDA'),_v('on'),i=1),B_('mo',*_open,i=1)]
+D2=[B_('ev','when started'),B_('lo','forever',c=1),B_('lo','if',_ask,'then',i=1,c=1),B_('wi','set',_v('LEDA'),_v('on'),i=2),B_('mo',*_open,i=2),B_('lo','wait',dict(n='3'),'seconds',i=2),B_('mo',*_shut,i=2),B_('lo','else',i=1,e=1),B_('wi','set',_v('LEDA'),_v('off'),i=2)]
 walk('a2-1','2.1','Makes Sense',L2,
- title('Makes Sense','door',s('How does an automatic door know you are there?'),r=.35),
- steps([['Sense','a person with the optical sensor'],['Decide','with an if-then block'],['Act','with a motor and an LED']],s('Your goal: sense a person, decide what to do, and open the door with a light on.',pad=1.4)),
- mech('Sense, decide, act','door',['Input: optical sensor. Outputs: motor and LED.'],s('The optical sensor is the input. The motor and the LED are the outputs. The program decides.',pad=2),r=.38),
- comp('If, then, else',[['If it’s true',['Someone is there','LED on, open the door'],1],['Else',['No one is there','LED off'],0]],s('An if-then block asks a yes or no question. If the answer is yes, it runs these blocks.'),s('Else means the answer is no.',pad=1)),
- comp('Check once, or keep checking?',[['No loop',['Checks one time','Then the program ends'],0],['Forever loop',['Checks again and again','Sees people who come later'],1]],s('Without a loop, the program checks one time, before anyone walks up.'),s('With a forever loop, it keeps checking.',pad=1)),
+ title('Makes Sense','door',s('An automatic door opens before you touch it. How does it know you are there?',pad=1),r=.35),
+ mech('The motor is your door','dial',['There is no door to build','90 degrees to open, 90 degrees back'],s('You won’t build a real door in this activity. The motor stands in for it.',pad=.8),s('It turns ninety degrees to open. Then it turns ninety degrees back to close.',pad=2.2),r=.4),
+ dict(h='Watch me: plug in three parts',k='mech',m='wire',t=['Start with the Brain','Motor: Smart Port 1','Optical sensor: Smart Port 2','LED: 3-Wire Port A','Names and ports match'],wire=[0,1,2,3,4],segs=[s('First, the wiring. Put the battery in the Brain, and turn it on.',pad=.8),s('The motor goes in Smart Port 1. Push the cable in until it clicks.',pad=.9),s('The optical sensor goes in Smart Port 2. It gets its own Smart Cable.',pad=.9),s('The LED goes in 3-Wire Port A. That port has a letter, not a number.',pad=.9),s('Now check. Every name and port in VEXcode has to match the Brain.',pad=1.2)]),
+ code('Watch me: be the Brain',D1,[[-1,0,0,0,'No loop'],[1,0,0,0,'Is someone there? No.'],[-1,0,0,0,'Skip. The program is over.'],[-1,1,0,0,'Nothing is checking']],s('Now I will act like the Brain. This program has no loop.',pad=.8),s('First question. Did the sensor find an object? No one is there, so the answer is no.',pad=.9),s('I skip these blocks. Nothing is left to do, so the program ends.',pad=.9),s('Then someone walks up. The door stays closed, because the program is already over.',pad=1.3),z=22),
+ code('Now add a forever loop',D2,[[1,0,0,0,'Ask again and again'],[8,0,0,0,'No. Run the else part.'],[4,1,1,1,'Yes! Light on, door open.',1.2],[6,1,0,1,'Wait, then close',2.6],[2,0,0,1,'Back to the question']],s('Here is the program with a forever loop. It asks the question again and again.',pad=.9),s('No one is there. So I run the else part. The light stays off.',pad=.9),s('Now a person walks up. The answer is yes. The light turns on, and the door opens.',pad=1.2),s('I wait three seconds, so they can walk through. Then the door closes.',pad=1.2),s('The person leaves. The loop goes back to the top, and I ask again.',pad=.9)),
+ code('Your turn',D2,[[2,0,0,1,''],[8,0,0,0,'No. The else part turns the light off.']],s('Your turn. The person is gone, but the light is still on. Which block runs next? Pause here, and decide.',pad=6.3),s('No one is there, so the answer is no. The else part runs, and it turns the light off.',pad=1.4),ask=0),
  recap(['Sense, decide, act','Sense, decide, act.'],['If asks a yes-or-no question','If asks a yes or no question.'],['Forever keeps checking','Forever keeps checking.'],['Turn the LED off, too','And remember to turn the LED off, too.']),
  end('door','Next, watch the programming screencast. Then automate your door in myPLTW.','2.1',1))
+V['a2-1-walkthrough']['speed']=.9
 
 walk('a2-2','2.2','Color Coded',L2,
  title('Color Coded','color',s('Your sensor can do more than see that something is there. It can tell what color it is.'),r=.35),
