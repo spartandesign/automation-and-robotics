@@ -2,10 +2,11 @@
 import sys,json,re,os,numpy as np,soundfile as sf
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from scripts import V
+from vr_scripts import V as VR; V={**V,**VR}
 from kokoro_onnx import Kokoro
 T='/home/claude/work/tts/'; k=Kokoro(T+'kokoro-v1.0.onnx',T+'voices-v1.0.bin'); H=os.path.dirname(os.path.abspath(__file__)); os.makedirs('/tmp/vid',exist_ok=True)
 N='zero one two three four five six seven eight nine'.split()
-SUB=[(r'\bA(\d)_?(\d)_?(\w+)',lambda m:f'A {N[int(m[1])]} {N[int(m[2])]}, '+re.sub(r'(?<=[a-z])(?=[A-Z])',' ',m[3])),(r'\b([12])\.([1-9])\b',lambda m:f'{N[int(m[1])]} point {N[int(m[2])]}'),(r'VEXcode','VEX code'),(r'myPLTW','my P L T W'),(r'3-Wire','three wire'),(r'\bLEDA\b','L E D A'),(r'\bLED\b','L E D'),(r'Res-Q-Bot','Rescue Bot'),(r'FirstMotor','First Motor'),(r'Motor1','Motor one'),(r'Optical2','Optical two'),(r'BumperA','Bumper A'),(r'\bPort (\d)',lambda m:'Port '+N[int(m[1])]),(r'\bPDF\b','P D F'),(r'\b0204\b','zero two zero four'),(r'°',' degrees')]
+SUB=[(r'\bA(\d)_?(\d)_?(\w+)',lambda m:f'A {N[int(m[1])]} {N[int(m[2])]}, '+re.sub(r'(?<=[a-z])(?=[A-Z])',' ',m[3])),(r'\b([12])\.([1-9])\b',lambda m:f'{N[int(m[1])]} point {N[int(m[2])]}'),(r'vr\.vex\.com','V R dot vex dot com'),(r'\bVR\b','V R'),(r'FrontEye','Front Eye'),(r'VEXcode','VEX code'),(r'myPLTW','my P L T W'),(r'3-Wire','three wire'),(r'\bLEDA\b','L E D A'),(r'\bLED\b','L E D'),(r'Res-Q-Bot','Rescue Bot'),(r'FirstMotor','First Motor'),(r'Motor1','Motor one'),(r'Optical2','Optical two'),(r'BumperA','Bumper A'),(r'\bPort (\d)',lambda m:'Port '+N[int(m[1])]),(r'\bPDF\b','P D F'),(r'\b0204\b','zero two zero four'),(r'°',' degrees')]
 def say(s):
     for a,b in SUB: s=re.sub(a,b,s)
     return s

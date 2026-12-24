@@ -119,6 +119,11 @@ const BOOK = [
     "file": "starter-code.html"
    },
    {
+    "n": "VR",
+    "title": "Virtual robot practice",
+    "file": "virtual-robot.html"
+   },
+   {
     "n": "PDF",
     "title": "Turn it in on Canvas",
     "file": "turn-in.html"

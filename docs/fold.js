@@ -1,6 +1,6 @@
 /* Sections open and close with a tap. Same idea as the Innovators & Makers book. With no JavaScript, everything stays open. */
 (function () {
-  if (!/^(\d|Code|iPad|Plan)/.test(document.body.dataset.chapter || "")) return;
+  if (!/^(\d|Code|iPad|Plan|VR)/.test(document.body.dataset.chapter || "")) return;
   const art = document.querySelector("article.prose"); if (!art) return;
   const kids = [...art.children], groups = []; let g = null;
   kids.forEach(k => {

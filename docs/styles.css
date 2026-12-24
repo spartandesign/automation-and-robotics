@@ -569,3 +569,7 @@ a.ext::after{content:"\2197";font-size:.78em;margin-left:2px;color:var(--blue);v
 .tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
 .tpl figure{margin:0;}.tpl img{width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;display:block;}
 .tpl figcaption{font-weight:700;margin-top:6px;}
+
+/* virtual robot page: tables wrap so nothing is cut off on an iPad */
+body[data-chapter="VR"] .dtable th,body[data-chapter="VR"] .dtable td{white-space:normal;}
+body[data-chapter="VR"] .dtable{min-width:0;}
