@@ -630,3 +630,19 @@ body[data-chapter="VR"] .dtable{min-width:0;}
 .pr__two .pr__prog{flex:0 1 470px;min-width:0;width:auto;max-width:100%;margin:0}
 .pr__two .pr__door{flex:0 1 280px;min-width:0;width:auto;max-width:100%;margin:0}
 .pr__two canvas[hidden]{display:none}
+.sm{background:#fff;border:2px solid var(--soft-line);border-radius:14px;padding:14px 16px 16px;margin:16px 0 24px}
+.sm__tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sm__tabs button{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--soft-line);background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
+.sm__tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sm__in{color:var(--gray);margin:10px 0 4px}
+.sm__code{display:block;width:100%;max-width:560px;height:auto;margin:10px 0}
+.sm__note{background:var(--green-bg);border-radius:10px;padding:10px 14px;margin:14px 0}
+.sm__note p{margin:4px 0}
+.sm .sim__bar .sim__btn{min-height:44px}
+.sm .sim__btn:disabled{opacity:.4}
+.pr__lead{margin:14px 0 4px;color:var(--gray);font-weight:600}
+.pr__card{background:#FBE5D6;border-radius:8px;padding:12px 14px;font-weight:600}
+.sm .dtable{width:100%;min-width:0}
+.sm .dtable th,.sm .dtable td{white-space:normal;vertical-align:top}
+.sm .dtable td:first-child{min-width:5em}
+.sm__p>svg,.sm__p figure svg{max-width:360px;height:auto}

@@ -37,6 +37,31 @@ W21=[('optical-sensor','optical sensor','sensor óptico','A sensor that uses lig
 ('else','else','si no','If the answer is no, these blocks run.',door(0,0)),
 ('forever-loop','forever loop','bucle infinito','Blocks that repeat until the program stops.',box(52,40,76,'check')+f'<path d="M136 52A46 38 0 1 1 90 14" fill="none" stroke="{O}" stroke-width="5"/><path d="M0 0L-13 -8V8z" transform="translate(103 14)" fill="{O}"/>'),
 ('accessibility','accessibility','accesibilidad','Designing things so people with different abilities can use them.',f'<g fill="none" stroke="{N}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="86" cy="70" r="26"/><path d="M88 32V58H114L126 86M88 42H110"/></g><circle cx="88" cy="18" r="10" fill="{N}"/>')]
+sheet=lambda x,y,w,h,rows='':f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="#fff" stroke="{N}" stroke-width="4"/>'+rows
+ln=lambda x,y,w,c='#B9C4D3':f'<path d="M{x} {y}h{w}" stroke="{c}" stroke-width="5" stroke-linecap="round"/>'
+yes=lambda x,y,k=1:f'<path d="M{x-7*k} {y}l{5*k} {6*k} {9*k} -{12*k}" fill="none" stroke="{G}" stroke-width="{4*k}" stroke-linecap="round" stroke-linejoin="round"/>'
+nope=lambda x,y:f'<path d="M{x-6} {y-6}l12 12M{x+6} {y-6}l-12 12" stroke="#B3261E" stroke-width="4" stroke-linecap="round"/>'
+say=lambda x,y,w,t,c=N:f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="#fff" stroke="{c}" stroke-width="3"/><path d="M{x+16} {y+29}l-6 12 16 -12z" fill="{c}"/>'+T(x+w/2,y+21,t,c,15)
+W_={
+'client':('client','cliente','The person or group you are helping.',man(48,0,O)+say(72,10,92,'I need…',O)),
+'design-brief':('design brief','resumen del diseño','A short plan that tells who needs help, what is hard, and what you will make.',sheet(56,6,68,92,T(90,28,'BRIEF',O,14)+ln(68,44,44)+ln(68,58,34)+ln(68,72,44)+ln(68,86,26))),
+'requirement':('requirement','requisito','Something your design has to do. You can test it with yes or no.',sheet(30,18,120,70,yes(50,38)+ln(68,38,64)+yes(50,66)+ln(68,66,48))),
+'decision-matrix':('decision matrix','matriz de decisión','A table that helps you compare ideas and choose one.',sheet(28,10,124,84,''.join(f'<path d="{d}" stroke="#B9C4D3" stroke-width="2"/>' for d in('M30 38H150','M30 66H150','M70 12V92','M110 12V92'))+T(50,30,'A',N,15)+T(50,58,'B',N,15)+T(50,86,'C',N,15)+yes(90,24)+nope(130,24)+nope(90,52)+nope(130,52)+yes(90,80)+yes(130,80))),
+'prototype':('prototype','prototipo','An early version you build so you can test it.',f'<rect x="46" y="44" width="88" height="40" rx="5" fill="#EFD9BF" stroke="#8A5A2B" stroke-width="3" stroke-dasharray="7 5"/>'+gear(70,44,18,10,O,fo)+gear(112,44,14,8,N,fn)+T(90,76,'v1',N,18)),
+'iterate':('iterate','repetir y mejorar','To test, change something, and test again.',T(90,58,'v1 → v2',N,18)+f'<path d="M150 58A60 42 0 1 1 122 17" fill="none" stroke="{O}" stroke-width="5"/><path d="M0 0L-13 -8V8z" transform="translate(133 24) rotate(32)" fill="{O}"/>'),
+'user-test':('user test','prueba con usuarios','Watching someone try your design, without helping them.',man(40,0,O)+f'<rect x="66" y="66" width="44" height="26" rx="4" fill="#D9E1EE" stroke="{N}" stroke-width="3"/><circle cx="88" cy="62" r="8" fill="{O}"/>'+man(146,0,N)+f'<path d="M132 38H108" stroke="{Y}" stroke-width="3" stroke-dasharray="5 4"/>'),
+'pitch':('pitch','presentación','A short talk that shows people your idea and why it works.',man(38,0,N)+say(62,8,104,'It works!')+gear(128,78,18,10,O,fo)),
+'user':('user','usuario','The person who will use what you make.',man(52,0,O)+f'<rect x="92" y="54" width="56" height="38" rx="5" fill="#D9E1EE" stroke="{N}" stroke-width="3"/><circle cx="106" cy="50" r="8" fill="{O}"/><path d="M66 66L94 54" stroke="{O}" stroke-width="8" stroke-linecap="round"/>'),
+'behavior':('behavior','comportamiento','One thing your system does, like raising a flag.',f'<rect x="60" y="78" width="60" height="18" rx="4" fill="#1A1A1A"/><path d="M90 78V12" stroke="{Y}" stroke-width="5"/><path d="M91 12L130 26L91 40z" fill="{O}"/><path d="M62 60V28" stroke="{N}" stroke-width="4"/><path d="M62 16l-8 14h16z" fill="{N}"/>'),
+'milestone':('milestone','meta intermedia','A big step to finish by a certain day.',f'<path d="M18 84H162" stroke="#B9C4D3" stroke-width="7" stroke-linecap="round"/>'+''.join(f'<circle cx="{x}" cy="84" r="9" fill="{c}"/>' for x,c in((36,G),(90,O),(146,"#8A94A3")))+f'<path d="M90 76V18" stroke="{N}" stroke-width="4"/><path d="M91 18L126 30L91 42z" fill="{O}"/>'+yes(36,56)),
+'mechanism':('mechanism','mecanismo','Parts that work together to move something, like gears, a cam, or a chain.',gear(46,52,26,14,O,fo,1)+gear(84,52,14,8,N,fn)+f'<ellipse cx="140" cy="66" rx="15" ry="21" fill="{O}"/><path d="M122 43H158M140 43V14" stroke="{N}" stroke-width="5"/>'),
+'visual-cue':('visual cue','señal visual','Something people can see that tells them what to do.',T(90,24,'Press me!',O,20)+f'<path d="M90 34V56" stroke="{O}" stroke-width="5"/><path d="M90 66l-9 -13h18z" fill="{O}"/><rect x="66" y="70" width="48" height="16" rx="7" fill="{O}"/><rect x="52" y="84" width="76" height="16" rx="5" fill="#1A1A1A"/>'),
+'showcase':('showcase','exhibición','A day when you show your finished work to other people.',f'<path d="M90 6l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#FFD43B" stroke="{N}" stroke-width="2"/><rect x="60" y="60" width="60" height="36" rx="4" fill="{N}"/>'+gear(90,50,14,9,O,fo)+man(26,4,O)+man(154,4,G))}
+_old={w[0]:w for w in W16+W21}
+pick=lambda *k:[(x,*W_[x]) if x in W_ else _old[x] for x in k]
+WP={'p1-9':pick('client','design-brief','requirement','decision-matrix','prototype','iterate','user-test','pitch'),
+'p2-5':pick('user','input','output','behavior','milestone','user-test','iterate','accessibility'),
+'p3-1':pick('mechanism','input','output','visual-cue','milestone','prototype','iterate','showcase')}
 def cards(ws):
     return '<div class="wc">'+''.join(f'<div class="wc__c"><svg viewBox="0 0 180 104" role="img" aria-label="Picture for {w}">{p}</svg><p class="wc__w"><strong>{w}</strong><button class="wc__b" type="button" data-word="media/words/{g}.mp3" aria-label="Hear {w}">🔊</button></p><p>{m}</p><p class="wc__es" lang="es">{es}</p></div>' for g,w,es,m,p in ws)+'</div>'
 def ex(title,q,steps,a,b):
@@ -85,13 +110,15 @@ X={'a1-6':dict(js='practice.js',
  build='<h2 id="wiring">Wire it: one part at a time</h2><p>There is no door to build. The motor turns 90 degrees to stand in for a door that opens. Your job is to plug in three parts.</p>'+WIRE,
  pre='<h2 id="words">Words to know</h2><p>Tap 🔊 to hear the word and what it means.</p>'+cards(W21),
  mid='<h2 id="practice">Practice: be the Brain</h2><p>Read the program the way the Brain does. If you’re stuck, tap <b>Hint</b>. It isn’t graded, and nothing is saved.</p><div class="pr pr--code" id="practice-tool"><noscript>Turn on JavaScript to use the practice problems.</noscript></div>')}
+import sample
+for _g,_w in WP.items(): X[_g]=dict(js='sample.js',words=_w,pre='<h2 id="words">Words to know</h2><p>Tap 🔊 to hear the word and what it means.</p>'+cards(_w),build=sample.page(_g),mid=sample.practice(_g))
 for _g in FR: X.setdefault(_g,{})['frames']=FRAMES(_g)
 if __name__=='__main__':
     import os,subprocess,numpy as np,soundfile as sf
     from kokoro_onnx import Kokoro
     k=Kokoro('/home/claude/work/tts/kokoro-v1.0.onnx','/home/claude/work/tts/voices-v1.0.bin'); D=os.path.dirname(os.path.abspath(__file__))+'/../docs/media/words'; os.makedirs(D,exist_ok=True); os.makedirs('/tmp/vid',exist_ok=True)
     import sys
-    for g,w,es,m,_ in (W21 if '2.1' in sys.argv else W16):
+    for g,w,es,m,_ in ([(q,*W_[q]) for q in W_] if 'projects' in sys.argv else W21 if '2.1' in sys.argv else W16):
         au=[np.zeros(2400,'float32')]
         for t in((w.capitalize() if w!='rpm' else 'R P M')+'.',m):
             y,r=k.create(t,voice='af_heart',speed=.85); y=y.astype('float32'); nz=np.where(abs(y)>.01)[0]; au+=[y[max(0,nz[0]-900):nz[-1]+2500],np.zeros(int(.35*r),'float32')]
