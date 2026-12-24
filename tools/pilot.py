@@ -2,6 +2,8 @@
 import json,os,sys
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/video')
 from scripts import V
+sys.path.insert(0,H)
+from words import X as XW
 def video(name,label,cap,words=1):
     j=json.load(open(f'{H}/video/{name}.json')); s=round(j['total']); tr=' '.join(x['cap'] for x in j['segs'])
     return f'''<figure class="video"><video controls preload="metadata" playsinline poster="media/{name}-poster.jpg" aria-label="{label}"><source src="media/{name}.mp4" type="video/mp4">Your browser can’t play this video. <a href="media/{name}.mp4">Download it here</a>.</video><figcaption>{cap} ({s//60}:{s%60:02}). Captions are built in.</figcaption></figure>'''+(f'<details class="transcript"><summary>Read the transcript</summary><p>{tr}</p></details>' if words else '')
@@ -48,7 +50,7 @@ P={
  qa=[('A repeat 4 loop has two spins and two waits inside. How many spins happen in all?','Eight. Two spins, four times.'),('Why does a block under a forever loop never run?','The loop never ends, so the program never gets there.'),('What should stay outside the loop?','Anything that happens only once, like the last stop block.')],
  terms=['loop','repeat loop','forever loop','pattern','comment','test'],
  src=[('Columbia University: The Jacquard Loom','https://www.columbia.edu/cu/computinghistory//jacquard.html'),('Science and Industry Museum: Programming Patterns','https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom')]),
-'a1-6':dict(live=[live('ratio','Pick two gears, then press Start. Compare the turns.',dict(a=24,b=12),SEL,.2)],
+'a1-6':dict(live=[live('ratio','Pick two gears, then press Start. Compare the turns.',dict(a=24,b=12),SEL,.2)],after={'torque':'<h3>Try it: same motor, two lifts</h3>'+live('winch','Press Start. Which side lifts faster? Which side lifts more?',rate=.25)},
  res='<h3>Gears inside a wind turbine</h3><p>Wind turbine blades turn slowly. In many turbines, a gearbox speeds that up for the generator. The U.S. Department of Energy gives one example: about 18 turns a minute goes in, and about 1,800 turns a minute comes out.</p>',
  look=[f"Explore {a('https://www.energy.gov/cmei/systems/how-do-wind-turbines-work','how wind turbines work')}. Where is the gearbox?",'From 18 to 1,800 turns: how many times faster is that? What happens to the torque?','Try the gears on a bike. Which gear is easier uphill?'],
  qa=[('Driving 20 teeth, driven 60 teeth. What is the ratio from teeth?','60 : 20, which reduces to 3 : 1.'),('In that setup, is the output faster or slower?','Slower. The driving gear turns three times for one turn of the driven gear. The output has more torque.'),('The motor spins at 150 rpm, and you need 300 rpm. What do you need?','A driving gear with twice as many teeth as the driven gear.')],
@@ -163,6 +165,7 @@ VRL={'a1-5':('loops','Loops with VEXcode VR'),'a2-1':('v21','Conditional Logic i
 def full(g,title,secs,inner,ctx):
     p=P[g]; k=K[g]; w=f'{g}-walkthrough'; c=f'{g}-screencast'; code=c in V; name=k['tries']
     o=listen(g)+mission(g,ctx['kind'])+plan(g)+(card('tip','🧰 Tools for this one','<p>'+HELP[g]+'</p>') if g in HELP else '')
+    x_=XW.get(g,{}); o+=x_.get('pre','')
     o+=f'<h2 id="watch">Watch first: {k["watch"]}</h2>{video(w,"Narrated introduction to "+title+", with captions","Narrated walkthrough")}'
     if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} in VEXcode EXP</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"VEXcode programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3 id="steps">Step by step, with pictures</h3><p>Follow the numbers in each picture. Download and Run stay gray until your Brain is connected.</p>{steps(c)}'
     elif g in('p1-9','p2-5','p3-1'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>'+(', <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>' if g!='p1-9' else ', or <a href="a1-2.html#code">your first program</a>')+f'.</p><p><strong>Need a place to begin?</strong> See <a href="starter-code.html#for-{g[1:]}">starter code for {g[1:].replace("-",".")}</a>. It has small pieces of code you can change to fit your design.</p>')
@@ -170,10 +173,11 @@ def full(g,title,secs,inner,ctx):
     lv=p['live']; o+=f'<h2 id="mech">{name}</h2><p>Press Start, and watch what each part does. Then try Reverse and Slow motion.</p>'+lv[0]+''.join(lv[1:]).replace('<h3>','<h2>').replace('</h3>','</h2>')
     o+=asm(g)
     for x in secs: o+=f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}{p.get("after",{}).get(x["i"],"")}</section>'
+    o+=x_.get('mid','')
     if code: o+='<h2 id="fix">If it doesn’t work</h2><ol>'+''.join(f'<li>{x}</li>' for x in fixes(c))+'</ol><p>Check one thing at a time, then test again. Can’t connect? See <a href="ipad.html#trouble">iPad connection help</a>.</p>'
     o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('learn','🔎 Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')+ctx['more']
     rec=p.get('recap') or [q[0] for q in next(s for s in V[w]['scenes'] if s['h']=='Recap')['segs'][1:]]
-    o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+ctx['openq']+graded(g)+quiz(g,ctx['n'])
+    o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+ctx['openq']+x_.get('frames','')+graded(g)+quiz(g,ctx['n'])
     o+=card('tip','✅ Turn it in',ctx['turnin'])+ctx['test']+terms(p['terms'])+'<p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. The activity itself is in myPLTW.</p>'
     return o
 # ---------- iPad page ----------

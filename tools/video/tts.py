@@ -6,7 +6,7 @@ from vr_scripts import V as VR; V={**V,**VR}
 from kokoro_onnx import Kokoro
 T='/home/claude/work/tts/'; k=Kokoro(T+'kokoro-v1.0.onnx',T+'voices-v1.0.bin'); H=os.path.dirname(os.path.abspath(__file__)); os.makedirs('/tmp/vid',exist_ok=True)
 N='zero one two three four five six seven eight nine'.split()
-SUB=[(r'\bA(\d)_?(\d)_?(\w+)',lambda m:f'A {N[int(m[1])]} {N[int(m[2])]}, '+re.sub(r'(?<=[a-z])(?=[A-Z])',' ',m[3])),(r'\b([12])\.([1-9])\b',lambda m:f'{N[int(m[1])]} point {N[int(m[2])]}'),(r'vr\.vex\.com','V R dot vex dot com'),(r'\bVR\b','V R'),(r'FrontEye','Front Eye'),(r'VEXcode','VEX code'),(r'myPLTW','my P L T W'),(r'3-Wire','three wire'),(r'\bLEDA\b','L E D A'),(r'\bLED\b','L E D'),(r'Res-Q-Bot','Rescue Bot'),(r'FirstMotor','First Motor'),(r'Motor1','Motor one'),(r'Optical2','Optical two'),(r'BumperA','Bumper A'),(r'\bPort (\d)',lambda m:'Port '+N[int(m[1])]),(r'\bPDF\b','P D F'),(r'\b0204\b','zero two zero four'),(r'°',' degrees')]
+SUB=[(r'\bA(\d)_?(\d)_?(\w+)',lambda m:f'A {N[int(m[1])]} {N[int(m[2])]}, '+re.sub(r'(?<=[a-z])(?=[A-Z])',' ',m[3])),(r'\b([12])\.([1-9])\b',lambda m:f'{N[int(m[1])]} point {N[int(m[2])]}'),(r'vr\.vex\.com','V R dot vex dot com'),(r'\bVR\b','V R'),(r'FrontEye','Front Eye'),(r'VEXcode','VEX code'),(r'myPLTW','my P L T W'),(r'3-Wire','three wire'),(r'\bLEDA\b','L E D A'),(r'\bLED\b','L E D'),(r'Res-Q-Bot','Rescue Bot'),(r'FirstMotor','First Motor'),(r'Motor1','Motor one'),(r'Optical2','Optical two'),(r'BumperA','Bumper A'),(r'\bPort (\d)',lambda m:'Port '+N[int(m[1])]),(r'\bPDF\b','P D F'),(r'\brpm\b','R P M'),(r'\b0204\b','zero two zero four'),(r'°',' degrees')]
 def say(s):
     for a,b in SUB: s=re.sub(a,b,s)
     return s
@@ -16,7 +16,7 @@ for name in (sys.argv[1:] or V):
         ids=[]
         for g in sc['segs']:
             cap,pad,op=g; id=f's{n}'; n+=1; ids.append(id)
-            a,r=k.create(say(cap),voice='af_heart',speed=.95); a=a.astype('float32'); nz=np.where(abs(a)>.01)[0]; a=a[max(0,nz[0]-1200):nz[-1]+3000]; L=len(a)/r
+            a,r=k.create(say(cap),voice='af_heart',speed=v.get('speed',.95)); a=a.astype('float32'); nz=np.where(abs(a)>.01)[0]; a=a[max(0,nz[0]-1200):nz[-1]+3000]; L=len(a)/r
             need=max([o.get('o',0)+o.get('len',0) for o in (op or [])]+[0]); pad=max(pad,need-L+.25)
             meta.append(dict(id=id,cap=cap,start=round(t,3),dur=round(L+pad,3))); m=int(pad*r); au+=[a,np.zeros(m,'float32')]; t+=(len(a)+m)/r
             for o in op or []: ops.append(dict(o,id=id))
