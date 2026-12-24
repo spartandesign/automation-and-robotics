@@ -124,7 +124,7 @@ const BOOK = [
     "file": "virtual-robot.html"
    },
    {
-    "n": "PDF",
+    "n": "📥",
     "title": "Turn it in on Canvas",
     "file": "turn-in.html"
    },
