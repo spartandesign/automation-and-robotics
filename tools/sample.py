@@ -79,9 +79,77 @@ PR['p3-1'][0][2]=[rule('A bumper starts a motor. The motor turns a gear train an
  rule('An optical sensor starts two motors. One runs a chain drive, and one lifts a gate with gears. An LED turns on.',1,'Look again: chain drive and gears, a sensor, and motors with an LED. It has everything.','Check for two mechanisms, one input, and one output.'),
  rule('A bumper turns on an LED and prints “Hello.”',0,'It has an input and outputs, but no mechanisms.','What moves?'),
  rule('When the program starts, a motor turns bevel gears and a chain drive. It runs until someone turns off the Brain.',0,'It has two mechanisms and an output. What tells it when to start? It needs a sensor or a switch.','Where is the input?')]
+two=lambda q,a,A,b_,why,h:[q,[[a,int(A==0),'' if A==0 else why],[b_,int(A==1),'' if A==1 else why]],h]
+way=lambda q,A,why,h='Point to each gear, and flip the direction.':two(q,'Clockwise (CW)',0 if A=='CW' else 1,'Counterclockwise (CCW)',why,h)
+def mc(q,ok,w1,r1,w2,r2,h): return [q,[[ok,1],[w1,0,r1],[w2,0,r2]],h]
+def ipo(q,A,why,h='Does it bring information in, decide, or do something?'):
+    L=['Input','Process','Output']; return [q,[[x,int(x==A),'' if x==A else why] for x in L],h]
+def dn(q,A,why): return two(q,'Driver',0 if A=='D' else 1,'Navigator',why,'The driver’s hands are on the iPad. The navigator reads, watches, and talks.')
+def rf(q,A,why,h='Do you know how many times it should run?'): return two(q,'Repeat',0 if A=='R' else 1,'Forever',why,h)
+PR['a1-1']=[['Which way does it turn?','Gears that touch turn opposite ways.',[
+ way('Two gears touch. The first turns clockwise. What about the second?','CCW','There is one flip.'),
+ way('Five gears in a row. The first turns counterclockwise. What about the fifth?','CCW','Count again: CCW, CW, CCW, CW, CCW.'),
+ way('Six gears in a row. The first turns clockwise. What about the last?','CCW','There are five flips. An odd number of flips ends the other way.'),
+ way('Seven gears in a row. The first turns clockwise. What about the last?','CW','There are six flips. An even number of flips ends the same way.'),
+ way('Four gears in a row. The last one turns clockwise. What about the first?','CCW','Go backward down the line, and flip each time.'),
+ way('You want the last of two gears to turn clockwise. Which way do you turn the first?','CCW','The two gears touch, so they turn opposite ways.')]],
+ ['Fix the build','What would you do first?',[
+ mc('One gear turns, but the gear next to it doesn’t.','Move them so their teeth lock together','Turn the crank harder','Forcing it can bend a shaft. Are the teeth touching?','Add a second crank','The first gear already turns. Look at the space between the gears.','Look at the teeth where the gears meet.'),
+ mc('A gear slides along its shaft.','Hold it in place with a shaft collar','Use a longer shaft','It would still slide. What locks onto a shaft?','Take off the bearing','The shaft would wobble, and the gear would still slide.','Which part locks onto the shaft?'),
+ mc('The crank was easy to turn. You added a collar, and now it sticks.','Leave a tiny gap next to the collar','Add another collar','That could rub even more.','Use a bigger gear','The gear isn’t what changed. What did you just add?','What changed right before it got stuck?'),
+ mc('The shaft tilts, and the gears pull apart.','Hold the shaft in a second place','Push the gears together with your hand','That works only while you hold it.','Take out the spacer','The gears could line up even worse.','How many places hold the shaft?'),
+ mc('Two gears are next to each other, but one sits farther forward. The teeth hardly touch.','Add a spacer to line them up','Turn the crank faster','Speed won’t line them up.','Bend the shaft','Never bend a part. What fills a gap?','Which part fills a gap on a shaft?'),
+ mc('Step 6 of the guide doesn’t fit.','Go back and check step 5','Skip step 6','The next steps need step 6.','Force it','You could break a part. A mistake is probably one step back.','What if the mistake happened earlier?')]]]
+PR['a1-2']=[['Be the Brain','Read what happened. What is the answer?',[
+ mc('The program says: spin, wait 7 seconds, stop. How long does the motor spin?','About 7 seconds','Less than 1 second','The wait holds the program while the motor spins.','It never stops','There is a stop block after the wait.','What does the motor do during the wait?'),
+ mc('The program says: wait 3 seconds, spin, wait 5 seconds, stop. When does the motor start?','After 3 seconds','Right away','Read the first block again.','After 8 seconds','That’s when it stops.','Go one block at a time.'),
+ mc('The program says: wait 3 seconds, spin, wait 5 seconds, stop. How long does the motor spin?','5 seconds','3 seconds','That wait comes before the spin.','8 seconds','The first 3 seconds happen before the motor starts.','Which wait comes after “spin”?'),
+ mc('The cable is in Port 4. VEXcode says Port 1. What happens?','Nothing moves','The motor spins slowly','No power goes to Port 4, so it won’t spin at all.','The Brain finds the motor by itself','It uses only the port you picked.','Where does the Brain send the command?'),
+ mc('You changed “forward” to “reverse,” but the motor still goes forward.','Download the new version','Turn the motor around','The code is the problem, not the motor.','Change the port','The motor moves, so the port is right.','How does new code get to the Brain?'),
+ mc('The program says: spin. There is no stop block. What happens?','The motor keeps spinning','The motor never starts','The spin block did run.','It stops after 1 second','Nothing tells it to stop.','What tells the motor to stop?')]],
+ ['Input, process, or output?','Which part of the system is it?',[
+ ipo('An automatic sink sees your hands.','Input','The sensor brings information in.'),ipo('The sink turns on the water.','Output','The water is what happens at the end.'),
+ ipo('A crosswalk’s computer decides when to change the light.','Process','It’s deciding, not sensing or doing.'),ipo('You press the crosswalk button.','Input','Your press tells the system something.'),
+ ipo('A game controller shakes in your hands.','Output','It’s something the system does.'),ipo('A thermostat reads that the room is 62 degrees.','Input','It’s getting information about the room.'),
+ ipo('The thermostat checks: is 62 colder than 70?','Process','It’s comparing, so it can decide.')]]]
+PR['a1-3']=[['Find the problem','What would you check first?',[
+ mc('The robot curves to the left every time.','Look for a loose or rubbing wheel on one side','Add more wait time','It would curve for longer.','Change the comments','Comments don’t change how it moves.','Does something slow down one side?'),
+ mc('The robot moves right when you press Run, and it bumps your hand.','Add a wait at the top of the program','Add a wait at the bottom','It would still start right away.','Press the button faster','You need time to step back. The program can give it to you.','What should happen before the motor spins?'),
+ mc('The motor hums, but the wheels don’t turn.','See if something is stuck, or a gear is loose','Download the program again','The motor is trying to run, so the program is there.','Charge the iPad','The iPad isn’t what turns the wheels.','The motor gets power. What is between the motor and the wheels?'),
+ mc('Nothing happens at all. The Brain’s screen is dark.','Charge or push in the battery','Rewrite the program','The Brain can’t run any program without power.','Change the port','First, the Brain needs power.','What does a dark screen tell you?'),
+ mc('You changed the wheels, the port, and the program. Now it works! What did you learn?','Not much. You don’t know what fixed it.','The wheels were the problem','Maybe, but you changed three things.','The port was the problem','Maybe, but you changed three things.','How many things changed?'),
+ mc('Your three trials are 70 cm, 71 cm, and 45 cm. What do you do?','Look for what changed, and do that trial again','Erase the 45','Every result tells you something. Write it down.','Pick your favorite number','Your data has to be what really happened.','Which number doesn’t fit?')]],
+ ['Better comment?','Which comment helps a teammate more?',[
+ two('Above “wait 3 seconds” at the start','“Give people time to step back”',0,'“Wait 3 seconds”','That one only repeats the block. Which one says why?','A good comment says why.'),
+ two('Above “spin FirstMotor forward”','“Spin the motor”',1,'“Drive to the survivor”','That one only repeats the block. Which one says why?','A good comment says why.'),
+ two('Above “stop FirstMotor”','“Stop before the wall”',0,'“This stops it”','Which one tells you the reason?','A good comment says why.'),
+ two('At the top of the program','“My code”',1,'“Drives to the survivor and stops”','Which one tells you what the whole program does?','What would a new teammate need to know?'),
+ two('Above “wait 4 seconds”','“4 seconds gets us about 90 cm”',0,'“4”','Which one tells you why it’s 4?','What if you need to change the number later?')]]]
+PR['a1-4']=[['Read the plan','What does the plan tell you?',[
+ mc('Forward 2 seconds, back 2 seconds, stop. Where does the robot end?','Close to where it started','2 seconds ahead','It goes back for the same time.','2 seconds behind','It goes forward first.','Compare the time forward with the time back.'),
+ mc('Forward 1, back 3, forward 2. How long is the dance?','6 seconds','3 seconds','Add all three moves.','2 seconds','That’s only the last move.','Add every wait.'),
+ mc('One box says “Go forward, spin back, and stop.” What’s wrong with it?','It has three moves in one box','It needs a diamond','A diamond asks a yes-or-no question.','Nothing','How many moves are in it?','One box, one move.'),
+ mc('The dance starts as soon as you tap Run. The client wants a press to start it. What do you change?','Start with “when bumper pressed”','Add a longer wait','It would still start without a press.','Move the bumper','The first block doesn’t listen for the bumper.','Which block waits for something to happen?'),
+ mc('Your code has “spin forward, spin reverse, stop,” with no waits. What do you see?','The robot hardly moves','A slow dance','There’s nothing to give each move time.','A dance that never ends','There’s a stop block.','What gives each move time to happen?'),
+ mc('The bumper’s cable is in Smart Port 2. Why doesn’t it work?','It has to go in a 3-Wire Port, like A','It has to go in Smart Port 1','Smart Ports have numbers. The bumper needs a letter.','The cable is too long','Look at the kind of port.','Number or letter?')]],
+ ['Driver or navigator?','Who does this job?',[
+ dn('Drags a wait block into the program','D','That takes hands on the iPad.'),dn('Says, “The next box says back 2 seconds.”','N','That person is reading the plan.'),
+ dn('Notices that a block is outside the program','N','That person is watching for mistakes.'),dn('Taps Download','D','That takes hands on the iPad.'),
+ dn('Checks each move off on the flowchart','N','That person is following the plan.'),dn('Renames the project','D','That takes hands on the iPad.')]]]
+PR['a1-5']=[['How many? How long?','Work it out one pass at a time.',[
+ mc('Repeat 4. Inside: spin forward, wait 1, spin back, wait 1. How long does it run?','8 seconds','4 seconds','One pass is 2 seconds, not 1.','2 seconds','That’s only one pass.','How long is one pass?'),
+ mc('Repeat 3. Inside: spin, wait 2, stop, wait 1. How long does it run?','9 seconds','6 seconds','Don’t forget the second wait.','3 seconds','That’s only one pass.','Add the waits in one pass. Then multiply.'),
+ mc('Repeat 5 has 4 blocks inside. How many blocks does the Brain run inside the loop?','20','9','Multiply. Don’t add.','4','It runs those 4 blocks again on every pass.','4 blocks, 5 times.'),
+ mc('Jump, turn, clap, jump, turn, clap, jump, turn, clap, jump, turn, clap. Which loop fits?','Repeat 4: jump, turn, clap','Repeat 3: jump, turn, clap','Count the groups again.','Repeat 4: jump, turn','What about the clap?','Circle each group.'),
+ mc('Red, red, blue, red, red, blue. What is the smallest part that repeats?','Red, red, blue','Red, red','Then where does blue go?','Red, blue','Try it: red, blue, red, blue. That isn’t the same.','Say the group two times. Does it match?'),
+ mc('The dance should be 12 seconds. One pass is 3 seconds. What number goes in the repeat block?','4','3','That would be 9 seconds.','12','That would be 36 seconds.','12 ÷ 3 = ?')]],
+ ['Repeat or forever?','Which loop fits the job?',[
+ rf('Blink a light exactly 10 times','R','It should stop after 10.'),rf('Watch for people at a door all day','F','No one knows how many people will come.'),
+ rf('Knock on a door 3 times, and then wait','R','It should stop after 3, so the next step can run.'),rf('Keep a fan’s speed matched to the room’s temperature','F','It has to keep checking.'),
+ rf('Play a song’s chorus twice, and then end the song','R','The song has to end.','Does anything need to happen after it?'),rf('Check whether a button is pressed, again and again, while a game is on','F','A player could press it at any time.')]]]
 def practice(g):
     d=json.dumps(PR[g],ensure_ascii=False).replace('</','<\\/')
-    return f'<h2 id="practice">Practice: think like an engineer</h2><p>Pick an answer. If it isn’t right, read the reply, and try again. It isn’t graded, and nothing is saved.</p><div class="pr" id="practice-tool"><noscript>Turn on JavaScript to use the practice problems.</noscript></div><script type="application/json" id="practice-data">{d}</script>'
+    return f'<h2 id="practice">{"Practice: think like an engineer" if g in SP else "Practice: try it, then check it"}</h2><p>Pick an answer. If it isn’t right, read the reply, and try again. It isn’t graded, and nothing is saved.</p><div class="pr" id="practice-tool"><noscript>Turn on JavaScript to use the practice problems.</noscript></div><script type="application/json" id="practice-data">{d}</script>'
 for _g,_s in PR.items():
     for _t,_q,_l in _s:
         for _p,_o,_h in _l: assert sum(x[1] for x in _o)==1 and all(x[1] or x[2] for x in _o),_p
