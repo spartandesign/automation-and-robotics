@@ -34,7 +34,7 @@ def pics(i): # [(file, label)]: two sides when parts go on both, or the finished
     if s.get('pv'): a,b=('From the back','From the front') if s['pv'][0]['d'][2]<0 else ('From the front','From the back'); return [(f'step-{i+1:02d}',a),(f'step-{i+1:02d}b',b)]
     return [(f'step-{i+1:02d}','')]+([(f'done-{i+1:02d}','When it’s done')] if s['a'] and i else [])
 G=dict(id='1.1',slug='a1-1',model='g1-1',file='build-1-1',title='Gear Train')
-CREDIT='VEX EXP part models © VEX Robotics, used with permission. The pictures, animation, and steps are by Mr. T’s class. This isn’t an official VEX or PLTW guide.'
+CREDIT='VEX EXP part models © VEX Robotics, used with permission. The pictures, animation, and steps were made for Mr. T’s class. This isn’t an official VEX or PLTW guide.'
 def body():
     g=G; im=f'media/{g["file"]}/'; J=[dict(s) for s in S]; b=lambda k,t,c='',x='':f'<button type="button" class="sim__btn{c}" data-bg="{k}"{x}>{t}</button>'
     data=json.dumps(J,ensure_ascii=False).replace('</','<\\/')
