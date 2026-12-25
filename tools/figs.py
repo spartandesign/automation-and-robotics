@@ -124,3 +124,15 @@ def screen():
 def blocks(rows):
     "rows: (indent,cat,text)"
     return '<div class="code" role="img" aria-label="Block program">'+''.join(f'<div class="b {c}" style="margin-left:{i*26}px">{t}</div>' for i,c,t in rows)+'</div><p class="cap">Drawn to look like VEXcode blocks. Yours may be worded a little differently.</p>'
+def shapes():
+    """our own chart of the five block shapes"""
+    T=lambda x,y,s,c='#fff':f'<text x="{x}" y="{y}" fill="{c}" font-size="17" font-weight="700" font-family="Inter,Arial,sans-serif">{s}</text>'
+    sv=lambda h,b,l:f'<svg viewBox="0 0 250 {h}" width="250" height="{h}" role="img" aria-label="{l}" style="width:200px;max-width:none;height:auto;display:block">{b}</svg>'
+    nt=lambda x,y,w,h:f'M{x} {y+5}q0-5 5-5h12l5 6h14l5-6h{w-46}q5 0 5 5v{h-10}q0 5-5 5h-{w-46}l-5 6h-14l-5-6h-12q-5 0-5-5z' # stack block: notch on top, bump below
+    hat=f'<path fill="#B77900" d="M6 26q55-34 110 0h70q5 0 5 5v34q0 5-5 5h-144l-5 6h-14l-5-6h-7q-5 0-5-5z"/>'+T(20,55,'when started')
+    st=f'<path fill="#2B6CB0" d="{nt(6,4,226,42)}"/>'+T(20,32,'stop FirstMotor')
+    c='<path fill="#B4500F" d="M6 9q0-5 5-5h12l5 6h14l5-6h140q5 0 5 5v28q0 5-5 5h-118l-5 6h-14l-5-6h-12q-5 0-5 5v28q0 5 5 5h154q5 0 5 5v16q0 5-5 5h-140l-5 6h-14l-5-6h-12q-5 0-5-5z"/><rect x="82" y="11" width="40" height="24" rx="12" fill="#fff"/>'+T(18,29,'repeat')+T(97,29,'3','#1a2433')+f'<text x="60" y="70" fill="#4a5668" font-size="14" font-family="Inter,Arial,sans-serif">blocks go here</text>'
+    bo='<path fill="#1F6E79" d="M24 4h176l18 20-18 20h-176l-18-20z"/>'+T(34,30,'BumperA pressed?')
+    re='<rect x="6" y="4" width="196" height="40" rx="20" fill="#1F6E79"/>'+T(28,30,'timer in seconds')
+    R=[('Hat',sv(80,hat,'Hat block with a rounded top: when started'),'Starts a stack. Nothing can go above it.'),('Stack',sv(54,st,'Stack block with a notch on top and a bump below: stop FirstMotor'),'Tells the robot to do one thing. Blocks can snap on above and below.'),('C block',sv(114,c,'C-shaped block that wraps around other blocks: repeat 3'),'Wraps around other blocks. It repeats them, or decides if they run.'),('Boolean',sv(48,bo,'Block with pointed ends: BumperA pressed?'),'Answers true or false. It fits in a space with pointed ends.'),('Reporter',sv(48,re,'Block with round ends: timer in seconds'),'Gives a number. It fits in a space with round ends.')]
+    return '<div class="tablewrap"><table class="dtable"><tr><th>Shape</th><th>What it does</th></tr>'+''.join(f'<tr><td style="text-align:left"><b>{a}</b><br>{b}</td><td style="text-align:left;white-space:normal;vertical-align:middle">{d}</td></tr>' for a,b,d in R)+'</table></div><p class="cap">Drawn to look like VEXcode blocks. Your colors may be a little different.</p>'
