@@ -1,4 +1,4 @@
-"""Animated build guides. Words, order and timing for each step. Pictures: python3 cad/shots.py  Voice: python3 buildguide.py voice
+"""Animated build guides. Words, order and timing for each step. 1.1 is here and the others are in guides.py. Pictures: python3 cad/shots.py [1.2 ...]  Voice: python3 buildguide.py 1.2 [steps]
 Track for one part: [start, end, from z, to z, (z in the printed picture or None), turns]. z is the distance from where the part ends up; + is the front."""
 import json,html
 F=.032
@@ -29,20 +29,22 @@ S=[
  dict(h='Test build 2',t='Turn the crank slowly. The two end gears are your <b>outputs</b>. Watch which way each one turns.',ok='Both end gears turn the opposite way from the big gear.',parts=[],a=[],spin=1,min=.6,v=[[0,dict(c=[.2,0,.3],r=4.3,d=[-5,4.2,14])]]),
 ]
 PARTS=[('plate16',1,'Flat plate, 4 × 16'),('g60',1,'60-tooth gear'),('g48',2,'48-tooth gear'),('cr',1,'Hand crank'),('sh3',1,'Drive shaft, 3 inch'),('sh4',2,'Drive shaft, 4 inch'),('bear',3,'Bearing flat'),('ret',3,'Standoff retainer'),('ad',3,'Shaft adapter'),('sp',3,'Click-on spacer, 1/8 inch'),('col',7,'Rubber shaft collar'),('s1',6,'Screw, 1 inch'),('s38',1,'Screw, 3/8 inch'),('nut',7,'Nut')]
-def pics(i): # [(file, label)]: two sides when parts go on both, or the finished step
+def pics(S,i): # [(file, label)]: two sides when parts go on both, or the finished step
     s=S[i]
-    if s.get('pv'): a,b=('From the back','From the front') if s['pv'][0]['d'][2]<0 else ('From the front','From the back'); return [(f'step-{i+1:02d}',a),(f'step-{i+1:02d}b',b)]
-    return [(f'step-{i+1:02d}','')]+([(f'done-{i+1:02d}','When it’s done')] if s['a'] and i else [])
-G=dict(id='1.1',slug='a1-1',model='g1-1',file='build-1-1',title='Gear Train')
-CREDIT='VEX EXP part models © VEX Robotics, used with permission. The pictures, animation, and steps were made for Mr. T’s class. This isn’t an official VEX or PLTW guide.'
-def body():
-    g=G; im=f'media/{g["file"]}/'; J=[dict(s) for s in S]; b=lambda k,t,c='',x='':f'<button type="button" class="sim__btn{c}" data-bg="{k}"{x}>{t}</button>'
+    if s.get('pv'): a,b=('From the back','From the front') if s['pv'][0]['d'][2]<0 else ('From the front','From the back'); a,b=s.get('sides',(a,b)); return [(f'step-{i+1:02d}',a),(f'step-{i+1:02d}b',b)]
+    return [(f'step-{i+1:02d}','')]+([(f'done-{i+1:02d}','When it’s done')] if s['a'] and i and not s.get('quiet') else [])
+import guides
+G=dict(id='1.1',slug='a1-1',model='g1-1',file='build-1-1',title='Gear Train',h1='Build the Gear Train',S=S,PARTS=PARTS,lede='Build the 1.1 gear train one step at a time.',need='You also need the star key and a nut wrench from your kit.',keep='Your gear train is built. Keep this build, because you’ll add a motor to it in 1.2.',own='the 4 × 16 plate')
+GUIDES=[G]+guides.GUIDES; BY={g['id']:g for g in GUIDES}
+def credit(g): return 'VEX part models © VEX Robotics, used with permission. The pictures, animation, and steps were made for Mr. T’s class. This isn’t an official VEX or PLTW guide.'+(f' We couldn’t find VEX 3D files for these parts, so we drew them ourselves: {g["own"]}. The real ones may look a little different.' if g['own'] else '')
+def body(g):
+    S,PARTS=g['S'],g['PARTS']; im=f'media/{g["file"]}/'; J=[dict(s) for s in S]; b=lambda k,t,c='',x='':f'<button type="button" class="sim__btn{c}" data-bg="{k}"{x}>{t}</button>'
     data=json.dumps(J,ensure_ascii=False).replace('</','<\\/')
     pl=''.join(f'<li><label><input type="checkbox"><img src="{im}{p}.jpg" alt="" width="240" height="180" loading="lazy"><span><b>{n}×</b> {t}</span></label></li>' for p,n,t in PARTS)
-    al=''.join(f'<li class="bs" id="s{i+1}"><h3>Step {i+1}: {s["h"]}</h3><div class="bs__p{" two" if len(pics(i))>1 else ""}">'+''.join(f'<figure><img src="{im}{f}.jpg" alt="Step {i+1}: {html.escape(s["h"].lower())}. {l}" width="900" height="620" loading="lazy">'+(f'<figcaption>{l}</figcaption>' if l else '')+'</figure>' for f,l in pics(i))+'</div>'+(f'<p class="bs__n">{" · ".join(f"<b>{n}×</b> {t}" for _,n,t in s["parts"])}</p>' if s['parts'] else '')+f'<p>{s["t"]}</p><p class="bs__k"><b>☐ Check:</b> {s["ok"]}</p><p class="bs__w"><a href="#step-{i+1}" data-go="{i}">▶ Watch this step</a></p></li>' for i,s in enumerate(S))
-    return f'''<article class="prose wrap bgpage"><p class="lede">Build the 1.1 gear train one step at a time. Watch a step, build it, check it, and then go on.</p>
+    al=''.join(f'<li class="bs" id="s{i+1}"><h3>Step {i+1}: {s["h"]}</h3><div class="bs__p{" two" if len(pics(S,i))>1 else ""}">'+''.join(f'<figure><img src="{im}{f}.jpg" alt="Step {i+1}: {html.escape(s["h"].lower())}. {l}" width="900" height="620" loading="lazy">'+(f'<figcaption>{l}</figcaption>' if l else '')+'</figure>' for f,l in pics(S,i))+'</div>'+(f'<p class="bs__n">{" · ".join(f"<b>{n}×</b> {t}" for _,n,t in s["parts"])}</p>' if s['parts'] else '')+f'<p>{s["t"]}</p><p class="bs__k"><b>☐ Check:</b> {s["ok"]}</p><p class="bs__w"><a href="#step-{i+1}" data-go="{i}">▶ Watch this step</a></p></li>' for i,s in enumerate(S))
+    return f'''<article class="prose wrap bgpage"><p class="lede">{g["lede"]} Watch a step, build it, check it, and then go on.</p>
 <p class="bg__links"><a href="{g["slug"]}.html">← Back to Activity {g["id"]}</a> <a href="media/{g["file"]}/{g["file"]}.pdf" target="_blank" rel="noopener">🖨 Print the build sheet (PDF)</a></p>
-<h2 id="parts">Get your parts</h2><p>Check off each part as you find it. Your part colors may be different. You also need the star key and a nut wrench from your kit.</p><ul class="bp">{pl}</ul>
+<h2 id="parts">Get your parts</h2><p>Check off each part as you find it. Your part colors may be different. {g["need"]}</p><ul class="bp">{pl}</ul>
 <h2 id="build">Watch and build</h2>
 <div class="bg" data-model="models/{g["model"]}.json" data-img="{im}" data-audio="{im}step-"><script type="application/json">{data}</script>
 <div class="bg__top"><strong data-bg="n">Step 1 of {len(S)}</strong><span data-bg="h" class="bg__h"></span></div><div class="bg__view"><p>Loading the animation…</p></div>
@@ -52,23 +54,23 @@ def body():
 <div class="bg__dots" role="group" aria-label="Go to a step">{"".join(f'<button type="button" aria-label="Step {i+1}: {s["h"]}">{i+1}</button>' for i,s in enumerate(S))}</div>
 <div class="bg__more">{b("voice","🔈 Read it to me",x=' aria-pressed="false"')}{b("home","Reset the view")}<span>Drag to turn it. Pinch to zoom.</span></div></div>
 <h2 id="steps">All the steps in pictures</h2><p>Orange lines show where each part goes.</p><ol class="bsl">{al}</ol>
-<h2 id="next">What’s next?</h2><p>Your gear train is built. Go back to <a href="{g["slug"]}.html">Activity {g["id"]}</a>, and follow the plan. Keep this build, because you’ll add a motor to it in 1.2.</p>
-<p class="sources">{CREDIT}</p></article>'''
-def pdfhtml():
-    im=''; return f'''<!doctype html><meta charset="utf-8"><title>Activity {G["id"]} build sheet</title><style>@page{{size:letter;margin:.5in .55in .55in}}*{{box-sizing:border-box}}body{{font:12pt/1.35 Inter,Arial,sans-serif;color:#1a2433;margin:0}}h1{{font-size:22pt;color:#1F3864;margin:0;border-bottom:4px solid #C55A11;padding-bottom:6px}}.nm{{margin:10px 0 12px}}ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}ul li{{border:1px solid #CFE0F2;border-radius:8px;padding:6px;text-align:center;font-size:11pt}}ul img{{width:100%;display:block}}.first{{break-after:page}}.s{{break-inside:avoid;height:4.72in;border-top:2px solid #1F3864;padding-top:8px;margin-bottom:.14in;display:grid;grid-template-columns:1fr 1fr;gap:0 .2in;align-content:start}}.s h2{{grid-column:1/3;font-size:15pt;margin:0 0 4px;color:#1F3864}}.s img{{width:100%;display:block;border:1px solid #d8e0ea;border-radius:8px}}.w{{grid-column:1/3;margin-top:4px}}.s p{{margin:3px 0 6px}}p{{margin:0 0 8px}}.k{{background:#E2EFDA;border-radius:8px;padding:7px 10px}}.n{{font-size:11pt;color:#1F4D78}}.f{{font-size:10pt;color:#555}}</style>
-<div class="first"><h1>Activity {G["id"]} build sheet: {G["title"]}</h1><p class="nm">Name: ______________________________ &nbsp; Team: ____________________</p><p><b>Get your parts.</b> Check off each one. You also need the star key and a nut wrench.</p><ul>'''+''.join(f'<li><img src="{p}.jpg">☐ <b>{n}×</b> {t}</li>' for p,n,t in PARTS)+f'''</ul><p class="f" style="margin-top:12px">{CREDIT} Watch the animated version: spartandesign.github.io/automation-and-robotics/{G["file"]}.html</p></div>'''+''.join(_ps(i,s) for i,s in enumerate(S))
-def _ps(i,s):
-    P=pics(i); f=''.join(f'<div><img src="{a}.jpg">'+(f'<p class="n"><b>{l}</b></p>' if l else '')+'</div>' for a,l in P)
+<h2 id="next">What’s next?</h2><p>{g["keep"]} Now go back to <a href="{g["slug"]}.html">Activity {g["id"]}</a>, and follow the plan.</p>
+<p class="sources">{credit(g)}</p></article>'''
+def pdfhtml(G):
+    S,PARTS=G['S'],G['PARTS']; return f'''<!doctype html><meta charset="utf-8"><title>Activity {G["id"]} build sheet</title><style>@page{{size:letter;margin:.5in .55in .55in}}*{{box-sizing:border-box}}body{{font:12pt/1.35 Inter,Arial,sans-serif;color:#1a2433;margin:0}}h1{{font-size:22pt;color:#1F3864;margin:0;border-bottom:4px solid #C55A11;padding-bottom:6px}}.nm{{margin:10px 0 12px}}ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}ul li{{border:1px solid #CFE0F2;border-radius:8px;padding:6px;text-align:center;font-size:11pt}}ul img{{width:100%;display:block}}.first{{break-after:page}}.s{{break-inside:avoid;height:4.72in;border-top:2px solid #1F3864;padding-top:8px;margin-bottom:.14in;display:grid;grid-template-columns:1fr 1fr;gap:0 .2in;align-content:start}}.s h2{{grid-column:1/3;font-size:15pt;margin:0 0 4px;color:#1F3864}}.s img{{width:100%;display:block;border:1px solid #d8e0ea;border-radius:8px}}.w{{grid-column:1/3;margin-top:4px}}.s p{{margin:3px 0 6px}}p{{margin:0 0 8px}}.k{{background:#E2EFDA;border-radius:8px;padding:7px 10px}}.n{{font-size:11pt;color:#1F4D78}}.f{{font-size:10pt;color:#555}}</style>
+<div class="first"><h1>Activity {G["id"]} build sheet: {G["title"]}</h1><p class="nm">Name: ______________________________ &nbsp; Team: ____________________</p><p><b>Get your parts.</b> Check off each one. {G["need"]}</p><ul>'''+''.join(f'<li><img src="{p}.jpg">☐ <b>{n}×</b> {t}</li>' for p,n,t in PARTS)+f'''</ul><p class="f" style="margin-top:12px">{credit(G)} Watch the animated version: spartandesign.github.io/automation-and-robotics/{G["file"]}.html</p></div>'''+''.join(_ps(S,i,s) for i,s in enumerate(S))
+def _ps(S,i,s):
+    P=pics(S,i); f=''.join(f'<div><img src="{a}.jpg">'+(f'<p class="n"><b>{l}</b></p>' if l else '')+'</div>' for a,l in P)
     t=(f'<p class="n">'+' &nbsp;·&nbsp; '.join(f'<b>{n}×</b> {x}' for _,n,x in s['parts'])+'</p>' if s['parts'] else '')+f'<p>{s["t"]}</p><p class="k">☐ <b>Check:</b> {s["ok"]}</p>'
     return f'<div class="s"><h2>Step {i+1}: {s["h"]}</h2>{f}<div{" class=w" if len(P)>1 else ""}>{t}</div></div>'
 if __name__=='__main__': # voice: python3 buildguide.py
     import re,os,subprocess,numpy as np,soundfile as sf
     from kokoro_onnx import Kokoro
     H=os.path.dirname(os.path.abspath(__file__)); T='/home/claude/work/tts/'; k=Kokoro(T+'kokoro-v1.0.onnx',T+'voices-v1.0.bin'); src=open(H+'/video/tts.py').read(); ns={'re':re}; exec(src[src.index("N='zero"):src.index('for name in')],ns)
-    import sys; only=[int(x) for x in sys.argv[1:]]
+    import sys; G=BY[sys.argv[1]]; S=G['S']; os.makedirs(f'{H}/../docs/media/{G["file"]}',exist_ok=True); only=[int(x) for x in sys.argv[2:]]
     for i,s in enumerate(S):
         if only and i+1 not in only: continue
-        t=re.sub('<[^>]+>','',f"Step {i+1}. {s['h']}. {s['t']} Check. {s['ok']}").replace('1 1/4','one and a quarter').replace('1/8-inch','one-eighth inch').replace('3/8-inch','three-eighths inch').replace('5/8 inch','five-eighths of an inch')
+        t=re.sub('<[^>]+>','',f"Step {i+1}. {s['h']}. {s['t']} Check. {s['ok']}").replace('1 1/4','one and a quarter').replace('1/8-inch','one-eighth inch').replace('3/8-inch','three-eighths inch').replace('5/8 inch','five-eighths of an inch').replace('1/4-inch','quarter-inch').replace('1/2-inch','half-inch').replace(' × ',' by ').replace('4.6 mm','four point six millimeter').replace('11W','eleven watt').replace('6th','sixth').replace('8th','eighth').replace('2nd','second').replace('3-Wire','three-wire')
         o=[]
         for x in re.split(r'(?<=[.?!])\s+',t): a,r=k.create(ns['say'](x),voice='af_heart',speed=.95); o+=[a.astype('float32'),np.zeros(int(r*.22),'float32')]
         sf.write('/tmp/v.wav',np.concatenate(o),r); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/v.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-b:a','64k',f'{H}/../docs/media/{G["file"]}/step-{i+1:02d}.mp3'],check=True)

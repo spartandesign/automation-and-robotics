@@ -673,3 +673,5 @@ body[data-chapter="VR"] .dtable{min-width:0;}
 .bs__k{background:var(--green-bg);border-radius:9px;padding:8px 12px;}
 @media(max-width:560px){.bg{padding:10px;}.bs__p.two{grid-template-columns:1fr;}}
 @media print{.bg,#build,.bs__w{display:none;}}
+.gcard{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;border:2px solid #CFE0F2;border-radius:14px;padding:14px;margin:14px 0;}.gcard img{width:100%;height:auto;display:block;border-radius:10px;}.gcard p{margin:0 0 10px;}.gcard__go{display:inline-block;background:#1F3864;color:#fff!important;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;}
+@media(max-width:640px){.gcard{grid-template-columns:1fr;}}

@@ -119,11 +119,6 @@ const BOOK = [
     "file": "starter-code.html"
    },
    {
-    "n": "3D",
-    "title": "Build guide 1.1",
-    "file": "build-1-1.html"
-   },
-   {
     "n": "VR",
     "title": "Virtual robot practice",
     "file": "virtual-robot.html"
@@ -142,6 +137,46 @@ const BOOK = [
     "n": "A–Z",
     "title": "Glossary",
     "file": "glossary.html"
+   }
+  ]
+ },
+ {
+  "unit": "Build guides",
+  "chapters": [
+   {
+    "n": "🔧",
+    "title": "1.1 Gear Train",
+    "file": "build-1-1.html"
+   },
+   {
+    "n": "🔧",
+    "title": "1.2 Add the Motor",
+    "file": "build-1-2.html"
+   },
+   {
+    "n": "🔧",
+    "title": "1.3 Res-Q-Bot",
+    "file": "build-1-3.html"
+   },
+   {
+    "n": "🔧",
+    "title": "1.4 Add a Bumper Switch",
+    "file": "build-1-4.html"
+   },
+   {
+    "n": "🔧",
+    "title": "1.7 Double Universal Joint",
+    "file": "build-1-7.html"
+   },
+   {
+    "n": "🔧",
+    "title": "1.8 Bevel Gears",
+    "file": "build-1-8.html"
+   },
+   {
+    "n": "🔧",
+    "title": "2.3 Cam and Follower",
+    "file": "build-2-3.html"
    }
   ]
  }
