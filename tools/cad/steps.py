@@ -3,7 +3,7 @@ import json,os,glob
 MD=os.path.dirname(os.path.abspath(__file__))+'/../../docs/models/'
 GUIDE='Use the build guide in Canvas for the exact holes.'
 ASM={
-'a1-1':dict(note=GUIDE,ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
+'a1-1':dict(note='To build it, open the <a href="build-1-1.html">animated build guide</a>.',ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
  ['Hold the shaft.','Bolt a bearing flat to the front of the plate with two long screws and two nuts. The top hole stays open for the shaft.'],
  ['Hold it from the back, too.','Bolt the standoff retainer to the back with the short screw. Now the shaft has two points of support.'],
  ['Add the big gear.','Slide the 3-inch shaft through. Then add the spacer, the 60-tooth gear, the shaft adapter, and the collars.'],

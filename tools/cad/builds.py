@@ -10,7 +10,7 @@ def train(a,st,crank=True,back=True):
     a.group('m',(*M,0),(0,0,1)); a.group('l',(*L,0),(0,0,1),-1.25); a.group('r',(*R,0),(0,0,1),-1.25)
     a.add('plate16',Pos(0,0,0),st[0]); a.add('bear',Pos(M[0],M[1]-.5,F)*Rot(0,0,90),st[0],(0,0,.55))
     for y in(-.25,-.75): a.screwset('s1',M[0],y,F+.19,-F,st[0])
-    if back: a.add('ret',Pos(*M,-F)*Rot(0,180,180),st[1],(0,0,-.55)); a.add('s38',Pos(M[0]-.5,M[1],F),st[1],(0,0,.7)); a.add('nut',Pos(M[0]-.5,M[1],-F-.24),st[1],(0,0,-1.05))
+    if back: a.add('ret',Pos(*M,-F)*Rot(0,180,0),st[1],(0,0,-.55)); a.add('s38',Pos(M[0]-.5,M[1],F),st[1],(0,0,.7)); a.add('nut',Pos(M[0]-.5,M[1],-F-.24),st[1],(0,0,-1.05))
     axle(a,M,'sh3',-1.2,3,'g60',st[2],'m')
     if crank:
         for p,z,e in(('cr',1.14,.8),('col',1.43,2.0)):
@@ -18,7 +18,9 @@ def train(a,st,crank=True,back=True):
         a.extra['alt']=dict(g='r',k=-.8)
     for c in(L,R):
         a.add('bear',Pos(*c,F),st[4],(0,0,.55))
-        for d in(-.5,.5): a.screwset('s1',c[0]+d,c[1],F+.19,-F,st[4])
+        s=1 if c is L else -1 # the retainer points toward the big gear
+        a.add('ret',Pos(*c,-F)*(Rot(180,0,0) if s>0 else Rot(0,180,0)),st[4],(0,0,-.55))
+        for d in(-.5,.5): a.screwset('s1',c[0]+d,c[1],F+.19,-F-(.12 if d==.5*s else 0),st[4])
     axle(a,L,'sh4',-1.9,4,'g48',st[5],'l',ph(L)); axle(a,R,'sh4',-1.9,4,'g48',st[5],'r',ph(R))
 def withmotor(a,base,st):
     train(a,[base]*6,crank=False); nomo(a); a.add('motor',Pos(*M,-F),st,(0,0,-2.4))
@@ -65,7 +67,7 @@ def a1_4():
     zc=-.45; W=Pos(x,-.25,zc)*Rot(0,90,0)*Rot(0,0,90)
     for p,d,e in(('bb',0,3.6),('br',.2,3.6),('bt',.5,3.6)): a.add(p,W*Pos(0,0,d),2,(e,0,0))
     for z in(-.68,.68): a.add('s1',Pos(x+.2,-.25,zc+z)*Rot(0,90,0),2,(5.2,0,0)); a.add('nut',Pos(x-.07,-.25,zc+z)*Rot(0,-90,0),2,(1.9,0,0))
-    a.add('ret',Pos(3.5,-.5,-F)*Rot(0,180,0),3,(0,0,-.9)); a.add('s1',Pos(3.5+.0,-.5,F+.064),3,(0,0,1.6)); a.add('nut',Pos(3.5,-.5,-F-.24),3,(0,0,-1.5))
+    a.add('ret4',Pos(3.5,-.5,-F)*Rot(0,180,0),3,(0,0,-.9)); a.add('s1',Pos(3.5+.0,-.5,F+.064),3,(0,0,1.6)); a.add('nut',Pos(3.5,-.5,-F-.24),3,(0,0,-1.5))
     a.part('wire',cable([(x+.3,-.25,-1.0),(x+.7,.5,-2.6),(x+.9,1.8,-3.1),(5.35,2.75,-2.6),(5.05,3.07,-2.0)],.05),'redd','Bumper cable to 3-Wire Port A'); a.add('wire',Pos(0,0,0),4,(1.4,0,-1))
     a.write(dict(c=[1.6,1.1,-.3],r=5.8,d=[11,7,-11]),.014)
 def a1_7():

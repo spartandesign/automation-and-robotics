@@ -1,9 +1,9 @@
-import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import './player.js';import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 var q=function(s,r){return (r||document).querySelector(s)};
 function start(el){if(el.dataset.on)return;el.dataset.on=1;var say=q('.asm__say',el),box=q('.asm__view',el);say.textContent='Loading the 3D model…';
  fetch(el.dataset.model).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){go(el,box,say,D)}).catch(function(){say.textContent='The 3D model didn’t load. Check your connection, and reload the page.'})}
 function go(el,box,say,D){var steps=JSON.parse(q('script[type="application/json"]',el).textContent),R;
- try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){say.textContent='This device can’t show 3D models. Use the build guide in myPLTW.';return}
+ try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){say.textContent='This device can’t show 3D models. Use the pictures in the build guide.';return}
  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));box.innerHTML='';box.appendChild(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D model of this build. The steps below describe it in words.');
  var S=new T.Scene(),cam=new T.PerspectiveCamera(32,1.5,.1,200),O=new OrbitControls(cam,R.domElement);O.enablePan=false;O.minDistance=5;O.maxDistance=40;O.enableDamping=true;
  S.add(new T.HemisphereLight(0xffffff,0x8d99ab,2.1));var L=new T.DirectionalLight(0xffffff,2.2);L.position.set(5,8,12);S.add(L);var L2=new T.DirectionalLight(0xffffff,.8);L2.position.set(-8,-3,-9);S.add(L2);

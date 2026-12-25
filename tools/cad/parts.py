@@ -16,7 +16,10 @@ def gear(T,w=.5,bore=.25):
     return g-Box(bore,bore,2*w)
 def bearing(): # three holes, 0.5 in apart
     return extrude(SlotOverall(1.42,.44),.19)-extrude(Sketch()+[Pos(x,0)*Circle(.085) for x in(-P,0,P)],.4,both=True)
-def retainer():
+def retainer(): # shaft hole at 0, nut pocket at P, square peg at 2P (the peg points to -z, into the plate)
+    b=extrude(Circle(.2),.19)+extrude(Pos(P/2,0)*Rectangle(P,.3),.12)+extrude(Pos(1.5*P,0)*Rectangle(P,.24),.12)+Pos(P,0)*extrude(Circle(.255),.27)+Pos(2*P,0)*extrude(Circle(.15),.14)+Pos(2*P,0,-.09)*Box(.17,.17,.2)
+    return b-extrude(Sketch()+[Pos(x,0)*Circle(.085) for x in(0,P)],.6,both=True)-Pos(P,0,.12)*extrude(RegularPolygon(.195,6),.3)
+def retainer4():
     b=extrude(SlotOverall(1.36,.40),.12)+extrude(Circle(.24),.19)+Pos(P,0)*extrude(Circle(.19),.30)
     return b-extrude(Sketch()+[Pos(x,0)*Circle(.085) for x in(-P,0)],.6,both=True)-Pos(P,0,.12)*extrude(RegularPolygon(.12,6),.3)
 def screw(L): # head sits at z>0, threads go to -z
