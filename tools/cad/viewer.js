@@ -1,4 +1,4 @@
-import './player.js';import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import './player.js';import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 var q=function(s,r){return (r||document).querySelector(s)};
 function start(el){if(el.dataset.on)return;el.dataset.on=1;var say=q('.asm__say',el),box=q('.asm__view',el);say.textContent='Loading the 3D model…';
  fetch(el.dataset.model).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){go(el,box,say,D)}).catch(function(){say.textContent='The 3D model didn’t load. Check your connection, and reload the page.'})}
@@ -7,7 +7,7 @@ function go(el,box,say,D){var steps=JSON.parse(q('script[type="application/json"
  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));box.innerHTML='';box.appendChild(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D model of this build. The steps below describe it in words.');
  var S=new T.Scene(),cam=new T.PerspectiveCamera(32,1.5,.1,200),O=new OrbitControls(cam,R.domElement);O.enablePan=false;O.minDistance=5;O.maxDistance=40;O.enableDamping=true;
  S.add(new T.HemisphereLight(0xffffff,0x8d99ab,2.1));var L=new T.DirectionalLight(0xffffff,2.2);L.position.set(5,8,12);S.add(L);var L2=new T.DirectionalLight(0xffffff,.8);L2.position.set(-8,-3,-9);S.add(L2);
- var G={};Object.keys(D.parts).forEach(function(k){var p=D.parts[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.v,3));g.setIndex(p.i);var f=g.toNonIndexed();f.computeVertexNormals();G[k]={g:f,e:new T.EdgesGeometry(g,28),c:p.c,n:p.n}});
+ var G={};Object.keys(D.parts).forEach(function(k){var p=D.parts[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.v,3));g.setIndex(p.i);var f=g.toNonIndexed();if(D.edge)f=toCreasedNormals(f,.6);else f.computeVertexNormals();G[k]={g:f,e:new T.EdgesGeometry(g,D.edge||28),c:p.c,n:p.n}});
  var spin={},GR=D.groups||{};Object.keys(GR).forEach(function(k){var o=new T.Group();o.position.fromArray(GR[k].o);S.add(o);spin[k]=o});
  var mat=function(t){return new T.Matrix4().set(t[0],t[1],t[2],t[3],t[4],t[5],t[6],t[7],t[8],t[9],t[10],t[11],0,0,0,1)};
  var pose=function(x,g,t){var M=mat(t);if(g){var o=GR[g].o;M.premultiply(new T.Matrix4().makeTranslation(-o[0],-o[1],-o[2]))}M.decompose(x.h.position,x.h.quaternion,x.h.scale);x.p=x.h.position.clone();(g?spin[g]:S).add(x.h)};

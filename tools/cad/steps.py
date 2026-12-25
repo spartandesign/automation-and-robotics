@@ -3,7 +3,7 @@ import json,os,glob
 MD=os.path.dirname(os.path.abspath(__file__))+'/../../docs/models/'
 GUIDE='Use the build guide in Canvas for the exact holes.'
 ASM={
-'a1-1':dict(note='To build it, open the <a href="build-1-1.html">animated build guide</a>.',ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
+'a1-1':dict(model='g1-1',credit='VEX EXP part models in the 3D view © VEX Robotics, used with permission. ',note='To build it, open the <a href="build-1-1.html">animated build guide</a>.',ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
  ['Hold the shaft.','Bolt a bearing flat to the front of the plate with two long screws and two nuts. The top hole stays open for the shaft.'],
  ['Hold it from the back, too.','Bolt the standoff retainer to the back with the short screw. Now the shaft has two points of support.'],
  ['Add the big gear.','Slide the 3-inch shaft through. Then add the spacer, the 60-tooth gear, the shaft adapter, and the collars.'],
@@ -68,10 +68,10 @@ def asm(g):
     f=glob.glob(MD+g+'-*.step')[0]; mb=max(1,round(os.path.getsize(f)/1e6)); u=a['ui']; q=lambda x:json.dumps(x,ensure_ascii=False)
     b=lambda k,t,c='':f'<button class="sim__btn{c}" type="button" data-asm="{k}">{t}</button>'
     return f'''<h2 id="model">See the build in 3D</h2><p>Drag to turn it. Pinch to zoom. Step through the build, or slide the parts apart to see how they fit. {a["note"]}</p>
-<div class="sim asm" data-model="models/{g}.json" data-ui="{q(u).replace("&","&amp;").replace(chr(34),"&quot;")}"><script type="application/json">{q(a["steps"])}</script><div class="asm__view"></div>
+<div class="sim asm" data-model="models/{a.get("model",g)}.json" data-ui="{q(u).replace("&","&amp;").replace(chr(34),"&quot;")}"><script type="application/json">{q(a["steps"])}</script><div class="asm__view"></div>
 <div class="asm__row"><strong data-asm="step" class="asm__n">Loading…</strong><span data-asm="part" class="asm__p">Tap a part to see its name.</span></div><p class="sim__say asm__say" aria-live="polite">The 3D model loads when you get here.</p>
 <div class="sim__bar">{b("prev","← Back")}{b("next","Next step →"," sim__btn--go")}{b("first","Start at step 1")}{b("home","Reset the view")}</div>
 <div class="sim__ctl"><label>Pull it apart <input type="range" min="0" max="100" value="0" data-asm="ex"></label></div>
 <div class="sim__bar">{b("turn",u["turn"])}{b("move",u["move"]) if "move" in u else ""}</div></div>
 <details class="transcript"><summary>Read the steps</summary><ol>'''+''.join(f'<li><strong>{x}</strong> {y}</li>' for x,y in a['steps'])+f'''</ol></details>
-<div class="card card--cad"><p class="card__title">📐 Open it in Onshape</p><p><a href="models/{os.path.basename(f)}" download>Download the CAD file</a> (STEP, {mb} MB). In Onshape, choose <b>Create</b>, then <b>Import</b>, and pick the file. The parts are simple models close to VEX sizes. They are not official VEX parts.</p></div>'''
+<div class="card card--cad"><p class="card__title">📐 Open it in Onshape</p><p><a href="models/{os.path.basename(f)}" download>Download the CAD file</a> (STEP, {mb} MB). In Onshape, choose <b>Create</b>, then <b>Import</b>, and pick the file. The parts in this file are simple models close to VEX sizes. They are not official VEX parts.</p></div>'''+(f'<p class="sources">{a["credit"]}</p>' if 'credit' in a else '')

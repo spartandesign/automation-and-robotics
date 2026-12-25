@@ -1,5 +1,5 @@
 /* Animated build guide. Plays one build step at a time: parts slide in, screws and nuts turn, the camera moves. */
-import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import * as T from 'three';import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const q=(s,r)=>(r||document).querySelector(s),ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,cl=x=>Math.max(0,Math.min(1,x)),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(el){const say=q('.bg__t',el);fetch(el.dataset.model).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>go(el,D)).catch(e=>{console.error(e);q('.bg__view',el).textContent='The animation didn’t load. Use the pictures below.'})}
 function go(el,D){
@@ -8,13 +8,13 @@ function go(el,D){
  R.setPixelRatio(window.SHOT?1:Math.min(2,devicePixelRatio||1));box.innerHTML='';box.appendChild(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Animation of this build step. The words below describe it.');
  const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1.5,.1,200),O=new OrbitControls(cam,R.domElement);O.enablePan=false;O.minDistance=4;O.maxDistance=50;
  S.add(new T.HemisphereLight(0xffffff,0x8d99ab,2.1));const rig=new T.Group();S.add(rig);[[4,7,10,2.2],[-7,-2,4,.7]].forEach(l=>{const d=new T.DirectionalLight(0xffffff,l[3]);d.position.set(l[0],l[1],l[2]);rig.add(d);rig.add(d.target)});
- const G={};for(const k in D.parts){const p=D.parts[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.v,3));g.setIndex(p.i);const f=g.toNonIndexed();f.computeVertexNormals();f.computeBoundingBox();G[k]={g:f,e:new T.EdgesGeometry(g,28),c:p.c,b:f.boundingBox}}
+ const G={};for(const k in D.parts){const p=D.parts[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.v,3));g.setIndex(p.i);let f=g.toNonIndexed();if(D.edge)f=toCreasedNormals(f,.6);else f.computeVertexNormals();f.computeBoundingBox();G[k]={g:f,e:new T.EdgesGeometry(g,D.edge||28),c:p.c,b:f.boundingBox}}
  const spin={};for(const k in D.groups){const o=new T.Group();o.position.fromArray(D.groups[k].o);S.add(o);spin[k]=o}
  const Z=new T.Vector3(0,0,1),tq=new T.Quaternion(),V3=a=>new T.Vector3().fromArray(a);
  const items=D.items.map((i,n)=>{const h=new T.Group(),m=new T.Mesh(G[i.p].g,new T.MeshStandardMaterial({color:G[i.p].c==='#23262B'?'#3A4049':G[i.p].c,roughness:.55,metalness:.12})),l=new T.LineSegments(G[i.p].e,new T.LineBasicMaterial({color:0x14181f,transparent:true,opacity:.5}));h.add(m,l);
   const t=i.t,M=new T.Matrix4().set(t[0],t[1],t[2],t[3],t[4],t[5],t[6],t[7],t[8],t[9],t[10],t[11],0,0,0,1),w=V3([t[3],t[7],t[11]]);if(i.g){const o=D.groups[i.g].o;M.premultiply(new T.Matrix4().makeTranslation(-o[0],-o[1],-o[2]))}M.decompose(h.position,h.quaternion,h.scale);(i.g?spin[i.g]:S).add(h);
   const gl=new T.Line(new T.BufferGeometry().setFromPoints([w,w.clone()]),new T.LineDashedMaterial({color:0xE8730C,dashSize:.12,gapSize:.08}));gl.visible=false;gl.frustumCulled=false;S.add(gl);return{i,h,m,l,gl,w,p:h.position.clone(),q:h.quaternion.clone(),s:-1,k:null,off:new T.Vector3()}});
- steps.forEach((s,n)=>s.a.forEach(a=>{items[a.i].s=n;items[a.i].k=a.k}));
+ steps.forEach((s,n)=>s.a.forEach(a=>{items[a.i].d=a.d?V3(a.d):null;items[a.i].s=n;items[a.i].k=a.k}));
  const len=s=>Math.max(s.min||1.2,...s.a.map(a=>a.k[a.k.length-1][1]))+(s.spin?6.3:.5);
  /* number tags and target rings */
  const tag=(t,big)=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle=big?'#C55A11':'#1F3864';x.beginPath();x.arc(48,48,44,0,7);x.fill();x.fillStyle='#fff';x.font='bold 54px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(t,48,52);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));s.renderOrder=9;s.scale.setScalar(big?.52:.36);return s};
@@ -25,11 +25,11 @@ function go(el,D){
  function viewAt(s,x){let v=from||vw(s.v[0][1]);const L=s.v;let c=mix(v,vw(L[0][1]),from?ez(cl(x/.9)):1);for(let j=1;j<L.length;j++)c=mix(c,vw(L[j][1]),ez(cl((x-L[j][0])/.9)));return c}
  function setCam(v){O.target.copy(v.c);cam.position.copy(v.c).addScaledVector(v.d,dist(v));cam.lookAt(v.c)}
  let front=true;function pose(X){/* X: exploded picture */const s=steps[n];items.forEach(x=>{let vis=x.s>=0&&x.s<n,off=x.off.set(0,0,0),turn=0,mv=false,hot=x.s===n,sc=1;
-   if(hot){const K=x.k;if(X){vis=true;off.set(0,0,X>1?0:(K[0][4]!=null?K[0][4]:K[0][2]*.62));mv=X<=1&&Math.abs(off.z)>.05}
-    else{vis=t>=K[0][0];let z=K[0][2];for(const k of K){if(t>=k[0]){const f=ez(cl((t-k[0])/(k[1]-k[0])));z=k[2]+(k[3]-k[2])*f;turn=(k[4+1]||0)*6.283*(1-f);if(f<1)mv=true}}off.z=z;mv=mv||Math.abs(z)>.02;sc=.4+.6*cl((t-K[0][0])/.22)}}
+   if(hot){const K=x.k;if(X){vis=true;off.set(0,0,X>1?0:(K[0][4]!=null?K[0][4]:K[0][2]*.62));mv=X<=1&&Math.abs(off.z)>.05;if(x.d)off.copy(x.d).multiplyScalar(off.z)}
+    else{vis=t>=K[0][0];let z=K[0][2];for(const k of K){if(t>=k[0]){const f=ez(cl((t-k[0])/(k[1]-k[0])));z=k[2]+(k[3]-k[2])*f;turn=(k[4+1]||0)*6.283*(1-f);if(f<1)mv=true}}mv=mv||Math.abs(z)>.02;x.d?off.copy(x.d).multiplyScalar(z):off.set(0,0,z);sc=.4+.6*cl((t-K[0][0])/.22)}}
    x.h.visible=vis;x.gl.visible=vis&&mv;x.l.material.color.set(hot&&!s.spin?0xE8730C:0x14181f);x.l.material.opacity=hot&&!s.spin?1:.5;
    x.h.position.copy(x.p).add(off);x.h.quaternion.copy(x.q).multiply(tq.setFromAxisAngle(Z,turn));x.h.scale.setScalar(sc);
-   if(x.gl.visible){const P=x.gl.geometry.attributes.position;P.setXYZ(0,x.w.x,x.w.y,x.w.z);P.setXYZ(1,x.w.x,x.w.y,x.w.z+off.z);P.needsUpdate=true;x.gl.computeLineDistances()}});
+   if(x.gl.visible){const P=x.gl.geometry.attributes.position;P.setXYZ(0,x.w.x,x.w.y,x.w.z);P.setXYZ(1,x.w.x+off.x,x.w.y+off.y,x.w.z+off.z);P.needsUpdate=true;x.gl.computeLineDistances()}});
   marks.forEach((g,j)=>{g.visible=j===n&&front;if(j===n)g.children.forEach(o=>{o.visible=X>1?false:X||(o.userData.r?t<(s.ringOff||99):t>=o.userData.t);if(o.userData.r&&!X)o.material.opacity=.55+.45*Math.sin(t*6)})});
   const ang=s.spin&&!X?-Math.max(0,t-.6)*1.0:0;for(const k in D.groups)spin[k].quaternion.setFromAxisAngle(V3(D.groups[k].a),ang*D.groups[k].r)}
  function draw(){if(!free)setCam(viewAt(steps[n],t));front=cam.position.z>0;pose(0);rig.quaternion.copy(cam.quaternion);R.render(S,cam)}
