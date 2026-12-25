@@ -8,7 +8,7 @@ def steps(c,*segs): return dict(h='Your goal',k='steps',c=c,segs=list(segs))
 def mech(h,m,t,*segs,**k): return dict(h=h,k='mech',m=m,t=t,segs=list(segs),**k)
 def comp(h,c,*segs): return dict(h=h,k='comp',c=c,segs=list(segs))
 def recap(*c): return dict(h='Recap',k='list',c=[x[0] for x in c],segs=[s('Let’s recap.',pad=.2)]+[s(x[1],pad=.3) for x in c])
-def end(m,cap,id,cast=0,**k): return dict(h='What’s next',k='end',m=m,c=([['▶ Watch the screencast','below this video']] if cast else [])+[['Do it in myPLTW',('Problem ' if id=='3.1' else 'Project ' if id in('1.9','2.5') else 'Activity ')+id]],segs=[s(cap,pad=1.3)],**k)
+def end(m,cap,id,cast=0,**k): return dict(h='What’s next',k='end',m=m,c=([['▶ Watch the screencast','below this video']] if cast else [])+[['Follow the plan','step by step, on this page']],segs=[s(cap,pad=1.3)],**k)
 def walk(slug,id,name,lesson,*sc): V[slug+'-walkthrough']=dict(tag=('PROBLEM' if id=='3.1' else 'PROJECT' if id in('1.9','2.5') else 'ACTIVITY')+f' {id} · WALKTHROUGH',title=name,lesson=lesson,scenes=list(sc))
 
 def work(h,q,rows,*segs,**k): return dict(h=h,k='work',q=q,rows=rows,segs=list(segs),**k)
@@ -27,7 +27,7 @@ walk('a1-1','1.1','Welcome Interns!',L1,
  work('Watch me: build one step',None,[[1,'Find the parts','Match the picture and the size'],[2,'Build it','One person reads, one builds'],[3,'Spin it','Does it turn easily?'],[4,'Then go on','Never skip the check']],s('Now, how to follow a build guide. I do every step the same way.',pad=.4),s('First, I find the parts. I check the size, because some shafts look almost the same.',pad=.6),s('Then I build it, while my partner reads the step out loud.',pad=.6),s('Then I spin it. If it sticks now, it will stick later.',pad=.6),s('If it turns easily, we go to the next step.',pad=1),m='onetwo',r=.15),
  comp('If the crank is hard to turn',[['Too tight',['Collar pressed on the frame','It rubs and slows down'],0],['Just right',['A tiny gap by the collar','The shaft spins freely'],1]],s('If the crank is hard to turn, look at the collars. A collar that presses on the frame will rub.',pad=.7),s('Slide it back a little. Leave a tiny gap, about as thick as a card.',pad=1.2)),
  recap(['Input: driving. Output: driven.','The driving gear is the input. The driven gear is the output.'],['Touching gears turn opposite ways','Gears that touch turn opposite ways.'],['Flip at every gear','To predict the last gear, flip at every gear.'],['Check each step before the next','Check each step before you do the next one.']),
- end('onetwo','Now practice on this page. Then open myPLTW, and build your gear train.','1.1'))
+ end('onetwo','Now practice on this page. Then follow the plan, and build your gear train.','1.1'))
 V['a1-1-walkthrough']['speed']=.9
 
 M0=[B_('ev','when started'),B_('mo','spin',_v('FirstMotor'),_v('forward')),B_('mo','stop',_v('FirstMotor'))]
@@ -41,7 +41,7 @@ walk('a1-2','1.2','On the Move',L1,
  prog('Now add a wait','motor',M1,[[1,dict(a=.1),'Spin'],[2,dict(a=2.1),'Wait 4 seconds. Keep spinning!',.2,5.4],[3,dict(a=2.1),'Stop']],s('Now I add a wait. Spin the motor.',pad=.5),s('Wait four seconds. I don’t go to the next block yet, so the motor keeps spinning.',pad=1.4),s('Then I stop it.',pad=1.2),z=22),
  work('Your turn','You change the wait from 6 to 2, but you don’t download it. How long does the motor spin?',[[1,'6 seconds','The Brain has the old program'],[1,'Download every time','Change, download, run',2.8]],s('Your turn. You change the wait from six seconds to two. But you forget to download. How long will the motor spin? Pause, and decide.',pad=6.3),s('Six seconds. The Brain still has the old program. Every time you change something, download it, and then run it.',pad=1.4),m='motor',ask=0,r=.2),
  recap(['Input, process, output','Every system has an input, a process, and an output.'],['Match the ports','Match the port in VEXcode to the port on the Brain.'],['A wait gives the motor time','A wait block gives the motor time to work.'],['Change, download, run','Change it, download it, and run it.']),
- end('motor','Next, watch the programming screencast. Then add your motor in myPLTW.','1.2',1))
+ end('motor','Next, watch the programming screencast. Then follow the plan, and add your motor.','1.2',1))
 V['a1-2-walkthrough']['speed']=.9
 
 M3=[B_('ev','when started'),B_('lo','wait',dict(n='3'),'seconds'),B_('mo','spin',_v('FirstMotor'),_v('forward')),B_('lo','wait',dict(n='4'),'seconds'),B_('mo','stop',_v('FirstMotor'))]
@@ -54,7 +54,7 @@ walk('a1-3','1.3','Rescue Mission',L1,
  work('Your turn','Trial 1: 96 cm. Trial 2: 94 cm. Trial 3: 61 cm. What do you notice?',[[1,'Trial 3 is very different','Something changed'],[1,'Look before you go on','A loose wheel? A bad start?',2.6]],s('Your turn. A robot goes ninety-six centimeters, then ninety-four, then sixty-one. What do you notice? What would you check? Pause, and think.',pad=6.3),s('Trial three is very different. Something changed. Maybe a wheel got loose, or the robot started in the wrong place.',pad=1.4),m='robot',ask=0,r=.15),
  comp('Write comments that help',[['Not helpful',['“Spin motor”','It only repeats the block'],0],['Helpful',['“Drive to the survivor”','It says why'],1]],s('Last, add comments. “Spin motor” only repeats the block.',pad=.7),s('“Drive to the survivor” tells a teammate why it is there.',pad=1.2)),
  recap(['Two supports for every shaft','Give every shaft two supports.'],['Check one thing at a time','Check one thing at a time.'],['Same start, same program, 3 trials','Test it the same way three times.'],['Comments say why','Write comments that say why.']),
- end('robot','Next, watch the programming screencast. Then build your robot in myPLTW.','1.3',1,r=.2))
+ end('robot','Next, watch the programming screencast. Then follow the plan, and build your robot.','1.3',1,r=.2))
 V['a1-3-walkthrough']['speed']=.9
 
 M4=[B_('ev','when',_v('BumperA'),_v('pressed')),B_('mo','spin',_v('FirstMotor'),_v('forward')),B_('lo','wait',dict(n='2'),'seconds'),B_('mo','spin',_v('FirstMotor'),_v('reverse')),B_('lo','wait',dict(n='2'),'seconds'),B_('mo','stop',_v('FirstMotor'))]
@@ -68,7 +68,7 @@ walk('a1-4','1.4','Robot Shuffle',L1,
  work('Your turn','Forward 3 seconds. Back 1 second. Does it end where it started?',[[1,'No. It stops too far forward','3 out, but only 1 back'],[1,'Fix: back 3 seconds','3 out and 3 back',2.6]],s('Your turn. A robot goes forward for three seconds, and back for one. Will it end where it started? Pause, and decide.',pad=6.3),s('No. It goes out for three seconds, but comes back for only one. It needs to go back for three seconds, too.',pad=1.4),m='robot',o=_x(430),ask=0),
  comp('Two people, one program',[['Driver',['Holds the iPad','Moves the blocks'],1],['Navigator',['Reads the flowchart','Catches mistakes'],1]],s('Work in pairs. The driver holds the iPad and moves the blocks.',pad=.5),s('The navigator reads the plan, and says, “Next is back, two seconds.” Then you swap.',pad=1.1)),
  recap(['An event starts the program','An event starts the program.'],['Turn each need into a test','Turn each thing the client wants into a test.'],['Flowchart first, blocks second','Make the flowchart first, and the blocks second.'],['Driver and navigator swap','The driver and navigator swap jobs.']),
- end('shuffle','Next, watch the programming screencast. Then plan your own dance in myPLTW.','1.4',1))
+ end('shuffle','Next, watch the programming screencast. Then follow the plan, and make your own dance.','1.4',1))
 V['a1-4-walkthrough']['speed']=.9
 
 M5=[B_('ev','when',_v('BumperA'),_v('pressed')),B_('lo','repeat',dict(n='3'),c=1),B_('mo','spin',_v('FirstMotor'),_v('forward'),i=1),B_('lo','wait',dict(n='1'),'seconds',i=1),B_('mo','spin',_v('FirstMotor'),_v('reverse'),i=1),B_('lo','wait',dict(n='1'),'seconds',i=1),B_('mo','stop',_v('FirstMotor'))]
@@ -80,7 +80,7 @@ walk('a1-5','1.5','Looping Shuffles',L1,
  work('Your turn','Repeat 5. Inside: spin, wait 2, spin back, wait 1. How long does it run?',[[1,'One pass: 2 + 1 = 3 seconds','Add the waits'],[2,'5 × 3 = 15 seconds','Times the number of passes']],s('Your turn. A repeat five loop has a two-second wait and a one-second wait inside. How long does the whole loop run? Pause, and work it out.',pad=6.3),s('First, find one pass. Two plus one is three seconds.',pad=.7),s('Five passes, three seconds each. Fifteen seconds.',pad=1.4),m='loop',ask=0,r=.45,o=dict(n=5)),
  comp('Why loops are easier to change',[['Copied 5 times',['Want a longer wait?','Change it 5 times'],0],['In a loop',['Want a longer wait?','Change it once'],1]],s('What if the client wants every move to be slower? With copied blocks, you change every copy.',pad=.6),s('In a loop, you change it one time.',pad=1.2)),
  recap(['Find the smallest part that repeats','Find the smallest part that repeats.'],['Count how many times','Count how many times it happens.'],['Repeat ends. Forever doesn’t.','Repeat ends. Forever doesn’t.'],['Things that happen once stay outside','Anything that happens only once stays outside the loop.']),
- end('loop','Next, watch the programming screencast. Then loop your own dance in myPLTW.','1.5',1,r=.4))
+ end('loop','Next, watch the programming screencast. Then follow the plan, and loop your own dance.','1.5',1,r=.4))
 V['a1-5-walkthrough']['speed']=.9
 
 walk('a1-6','1.6','Time to Switch Gears',L1,
@@ -92,7 +92,7 @@ walk('a1-6','1.6','Time to Switch Gears',L1,
  mech('Speed and torque trade places','winch',['Both sides use the same motor','Big drives small: fast, but weak','Small drives big: slow, but strong','You can’t have more of both'],s('Torque is turning force. Here are two lifts with the same motor.',pad=.8),s('On the left, a big gear drives a small gear. It lifts fast, but it can lift only one block.',pad=1),s('On the right, a small gear drives a big gear. It lifts slowly, but it can lift four blocks.',pad=1),s('That is the trade. When speed goes up, torque goes down.',pad=1.2),r=.42),
  work('Watch me: choose the gears','The motor turns at 120 rpm. A toy carousel needs 40 rpm.',[[1,'Slower','So a small gear drives a big one'],[2,'120 ÷ 40 = 3','It has to be 3 times slower'],[3,'12 drives 36','The driven gear has 3 times the teeth'],[4,'120 ÷ 3 = 40 rpm','Check it with math']],s('Last one. My motor turns at one hundred twenty rpm. That means turns in one minute. My toy carousel needs forty.',pad=.6),s('Do I need faster or slower? Slower. So a small gear drives a big gear.',pad=.8),s('How many times slower? One hundred twenty divided by forty is three.',pad=.8),s('So the driven gear needs three times as many teeth. I pick twelve and thirty-six.',pad=.8),s('Then I check. One hundred twenty divided by three is forty. It works.',pad=1.2),o=dict(a=12,b=36),rot=[[3,0,12,3]]),
  recap(['Teeth ratio = driven : driving','For the ratio from teeth, write driven first. Then reduce it.'],['Big drives small: faster','A big gear driving a small gear makes the output faster.'],['Small drives big: more torque','A small gear driving a big gear gives more torque.'],['Show your math, then check it','Show your math, and check it.']),
- end('ratio','Now try the practice problems on this page. Then open myPLTW, and count your gears.','1.6'))
+ end('ratio','Now try the practice problems on this page. Then follow the plan, and count your gears.','1.6'))
 V['a1-6-walkthrough']['speed']=.9
 
 walk('a1-7','1.7','It Is Universal',L1,
@@ -103,7 +103,7 @@ walk('a1-7','1.7','It Is Universal',L1,
  work('Your turn','Which label helps a builder more?',[[1,'“Wheel, 3 inches across”','A name and a size'],[1,'“Wheel”','How big? You’d have to guess.',2.6]],s('Your turn. Which label helps a builder more? “Wheel,” or “Wheel, three inches across.” Pause, and pick one.',pad=6.3),s('“Wheel, three inches across.” It gives a name and a size. With only “wheel,” you would have to guess.',pad=1.4),m='ujoint',ask=0,r=.25),
  work('Watch me: run a fair test',None,[[1,'Change one thing','Only the bump changes'],[2,'Keep the rest the same','Same toy, same slow speed'],[3,'Write what you see','“It turned, but it slowed down”']],s('Last, you test the toy on different bumps. A fair test changes only one thing.',pad=.5),s('Only the bump changes.',pad=.6),s('The toy and the cranking speed stay the same.',pad=.6),s('Then I write exactly what I see. Not “good,” but “It turned, but it slowed down.”',pad=1.2),m='ujoint',o=dict(g=30),r=.25),
  recap(['A universal joint turns at an angle','A universal joint can turn at an angle.'],['Slow and gentle','Turn it slowly and gently.'],['Name, size, arrow','A useful sketch has names, sizes, and arrows.'],['Change one thing in a test','In a fair test, change one thing.']),
- end('ujoint','Now practice on this page. Then open myPLTW, and build your cat toy.','1.7'))
+ end('ujoint','Now practice on this page. Then follow the plan, and build your cat toy.','1.7'))
 V['a1-7-walkthrough']['speed']=.9
 
 walk('a1-8','1.8','Bevel Up',L1,
@@ -115,7 +115,7 @@ walk('a1-8','1.8','Bevel Up',L1,
  comp('If the gears skip',[['Why it happens',['The gears drift apart','The teeth miss each other'],0],['How to fix it',['Support both shafts','Keep supports close to the gears'],1]],s('If the gears skip, they are drifting apart.',pad=.6),s('Support both shafts, close to the gears, so the teeth stay together.',pad=1.2)),
  work('Your turn','It needs 10 inches. Base: 4½. Tower: 4¾. Is it tall enough?',[[1,'4½ + 4¾ = 9¼ inches','Add the parts'],[2,'10 − 9¼ = ¾ inch short','Add a taller piece']],s('Your turn. A device has to be ten inches tall. The base is four and a half inches, and the tower is four and three quarters. Is it tall enough? Pause, and work it out.',pad=6.3),s('Add them. It is nine and a quarter inches.',pad=.8),s('Not yet. It is three quarters of an inch short.',pad=1.4),m='bevel',ask=0,r=.25),
  recap(['Bevel gears turn a corner','Bevel gears turn a corner.'],['Hardest part first','Build the hardest part first.'],['Supports close to the gears','Keep supports close to the gears.'],['Measure. Don’t guess.','Measure it. Don’t guess.']),
- end('bevel','Now practice on this page. Then open myPLTW, and design your device.','1.8'))
+ end('bevel','Now practice on this page. Then follow the plan, and design your device.','1.8'))
 V['a1-8-walkthrough']['speed']=.9
 
 walk('p1-9','1.9','Purposeful Design',L1,
@@ -127,7 +127,7 @@ walk('p1-9','1.9','Purposeful Design',L1,
  prog('Step 4: code one behavior','plant',[B_('ev','when',_v('BumperB'),_v('pressed')),B_('mo','set',_v('Motor1'),'velocity to',dict(n='25'),'%'),B_('mo','spin',_v('Motor1'),_v('forward'),'for',dict(n='270'),'degrees')],[[0,dict(q=0,press=False),'One press starts it'],[1,dict(q=0,press=True),'Slow, so nothing spills'],[2,dict(q=1,press=False),'A quarter turn',.3,2.4]],s('The code is short. When she presses the bumper, it starts.',pad=.7),s('The motor goes slowly, so nothing spills.',pad=.7),s('Then it turns two hundred seventy degrees, and the plant turns ninety.',pad=1.2),z=22),
  work('Step 5: test, fix, test again',None,[[1,'Version 1: only 30 degrees','Fix: change 90 to 270'],[2,'Version 2: the pot slid','Fix: slow down, add a rim'],[3,'Version 3: missed button','Fix: a bigger label']],s('Now they test. The first version is almost never right, and that is normal.',pad=.4),s('Version one turned only thirty degrees. They forgot the gear math. They changed ninety to two hundred seventy.',pad=.7),s('In version two, the pot slid. They slowed the motor down, and added a rim.',pad=.7),s('In version three, Ms. Reyes couldn’t find the button. They added a bigger label.',pad=1.2),m='plant',r=.4),
  recap(['Clear brief','Write a brief you can test.'],['Matrix picks the idea','Let the matrix pick the idea.'],['Change one thing, test again','Change one thing, and test again.'],['Practice the pitch','And practice your pitch with a timer.']),
- end('cycle','See the whole sample project on this page. Then open myPLTW and meet with your team.','1.9'))
+ end('cycle','See the whole sample project on this page. Then follow the plan, and meet with your team.','1.9'))
 V['p1-9-walkthrough']['speed']=.9
 
 D1=[B_('ev','when started'),B_('lo','if',_ask,'then',c=1),B_('wi','set',_v('LEDA'),_v('on'),i=1),B_('mo',*_open,i=1)]
@@ -140,7 +140,7 @@ walk('a2-1','2.1','Makes Sense',L2,
  code('Now add a forever loop',D2,[[1,0,0,0,'Ask again and again'],[8,0,0,0,'No. Run the else part.'],[4,1,1,1,'Yes! Light on, door open.',1.2],[6,1,0,1,'Wait, then close',2.6],[2,0,0,1,'Back to the question']],s('Here is the program with a forever loop. It asks the question again and again.',pad=.9),s('No one is there. So I run the else part. The light stays off.',pad=.9),s('Now a person walks up. The answer is yes. The light turns on, and the door opens.',pad=1.2),s('I wait three seconds, so they can walk through. Then the door closes.',pad=1.2),s('The person leaves. The loop goes back to the top, and I ask again.',pad=.9)),
  code('Your turn',D2,[[2,0,0,1,''],[8,0,0,0,'No. The else part turns the light off.']],s('Your turn. The person is gone, but the light is still on. Which block runs next? Pause here, and decide.',pad=6.3),s('No one is there, so the answer is no. The else part runs, and it turns the light off.',pad=1.4),ask=0),
  recap(['Sense, decide, act','Sense, decide, act.'],['If asks a yes-or-no question','If asks a yes or no question.'],['Forever keeps checking','Forever keeps checking.'],['Turn the LED off, too','And remember to turn the LED off, too.']),
- end('door','Next, watch the programming screencast. Then automate your door in myPLTW.','2.1',1))
+ end('door','Next, watch the programming screencast. Then follow the plan, and automate your door.','2.1',1))
 V['a2-1-walkthrough']['speed']=.9
 
 DY=[B_('ev','when started'),B_('lo','forever',c=1),B_('sc','clear screen',i=1),B_('lo','if',dict(h='Optical2 detects yellow?'),'then',i=1,c=1),B_('sc','print',dict(n='Yellow!'),i=2),B_('lo','wait',dict(n='1'),'seconds',i=1)]
@@ -153,7 +153,7 @@ walk('a2-2','2.2','Color Coded',L2,
  prog('Watch me: be the Brain','color',DY,[[2,dict(h=-1,lab=''),'Clear the old words'],[3,dict(h=60,lab=''),'Is it yellow? Yes.'],[4,dict(h=60,lab='Yellow!'),'Print the message'],[5,dict(h=60,lab='Yellow!'),'Wait 1 second. Go again.']],s('Here is a program for one color. At the top of the loop, I clear the old words.',pad=.8),s('Does the sensor see yellow? Yes.',pad=.9),s('So I print the message.',pad=.9),s('I wait one second, so people can read it. Then I go back to the top, and clear the screen again.',pad=1.2),z=20),
  comp('Test where it will be used',[['Only one place',['Works at your desk','Fails by the window'],0],['More than one place',['Bright light','Dim light','Near and far'],1]],s('Light changes what the sensor reads. If you test in only one place, it may fail in another.',pad=.6),s('Test in bright light and dim light. Then you know when you can trust it.',pad=1.2)),
  recap(['Hue is a number, 0 to 359','Hue is a number from 0 to 359.'],['Take three readings','Take three readings.'],['One color at a time','Code one color at a time.'],['Clear, then print','Clear the screen, and then print.']),
- end('color','Next, watch the programming screencast. Then write your own in myPLTW.','2.2',1))
+ end('color','Next, watch the programming screencast. Then follow the plan, and write your own.','2.2',1))
 V['a2-2-walkthrough']['speed']=.9
 
 DC=[B_('ev','when started'),B_('lo','forever',c=1),B_('lo','if',_ask,'then',i=1,c=1),B_('mo','spin',_v('Motor1'),_v('forward'),i=2),B_('lo','else',i=1,e=1),B_('mo','stop',_v('Motor1'),i=2)]
@@ -166,7 +166,7 @@ walk('a2-3','2.3','Follow Me',L2,
  work('Your turn','The motor spins, but the follower sticks at the top. What do you check?',[[1,'Does it slide freely?','Move it by hand'],[1,'Is the guide too tight?','Loosen it a little, and test',2.8]],s('Your turn. The motor spins, but the follower goes up and gets stuck. What would you check? Pause, and decide.',pad=6.3),s('See if the follower slides freely in the guide. If it is too tight, loosen it a little, and test again.',pad=1.4),m='cam',o=dict(a=.02),ask=0),
  comp('Keep it standing',[['Tips over',['Narrow base','Heavy top'],0],['Stays up',['Wide base','Brain down low','Light decoration'],1]],s('A tall build with a narrow base tips over, especially when it moves.',pad=.6),s('Make the base wide, and keep the Brain low. Decorate last, and keep it light.',pad=1.2)),
  recap(['Spinning becomes up and down','A cam turns spinning into up and down.'],['Farther off-center, bigger move','Farther off-center means a bigger move.'],['Turn it by hand first','Turn it by hand before you add the motor.'],['Wide base, light top','Build a wide base and a light top.']),
- end('cam','Next, watch the programming screencast. Then build yours in myPLTW.','2.3',1))
+ end('cam','Next, watch the programming screencast. Then follow the plan, and build yours.','2.3',1))
 V['a2-3-walkthrough']['speed']=.9
 
 walk('a2-4','2.4','End of the Line',L2,
@@ -178,7 +178,7 @@ walk('a2-4','2.4','End of the Line',L2,
  work('Watch me: find the problem','The chain moves, but the cube stays behind.',[[1,'Is the chain moving?','Yes. So the drive works.'],[2,'What pushes the cube?','Nothing! It just slides.'],[3,'Change one thing','Add a tall link behind the cube']],s('Here is a problem. The chain moves, but the cube stays behind.',pad=.5),s('Is the chain moving? Yes. So the crank and the sprockets are fine.',pad=.7),s('What is pushing the cube? Nothing. It just slides on top.',pad=.7),s('So I change one thing. I add a tall link behind the cube, to push it. Then I test again.',pad=1.2),m='chain',r=.2,o=dict(stuck=1)),
  work('Watch me: test more than once','Does it work every time?',[[1,'Trial 1: yes, 6 turns','Made it to the end'],[2,'Trial 2: no','Fell off after 4 turns'],[3,'Trial 3: yes, 6 turns','Made it to the end']],s('One good run doesn’t prove much. So I run it again and again.',pad=.5),s('Trial one. It made it, in six turns of the crank.',pad=.7),s('Trial two. It fell off after four turns. I write that down, too.',pad=.7),s('Trial three. It made it again. That is two out of three. Now I know what to fix.',pad=1.2),m='chain',r=.2),
  recap(['A chain carries motion far','A chain carries motion across a distance.'],['Sprockets turn the same way','Both sprockets turn the same way.'],['Tension: it moves a little','The chain should move just a little when you press it.'],['Write down every trial','Write down every trial, even the ones that fail.']),
- end('chain','Now practice on this page. Then open myPLTW, and build your assembly line.','2.4',r=.2))
+ end('chain','Now practice on this page. Then follow the plan, and build your assembly line.','2.4',r=.2))
 V['a2-4-walkthrough']['speed']=.9
 
 DF=[B_('ev','when started'),B_('lo','forever',c=1),B_('lo','if',_ask,'then',i=1,c=1),B_('wi','set',_v('LEDA'),_v('on'),i=2),B_('mo',*_open,i=2),B_('lo','wait',dict(n='5'),'seconds',i=2),B_('mo',*_shut,i=2),B_('lo','else',i=1,e=1),B_('wi','set',_v('LEDA'),_v('off'),i=2)]
@@ -191,7 +191,7 @@ walk('p2-5','2.5','Helping Hand',L2,
  work('Your turn','The flag goes up, but no one is there. What do you check first?',[[1,'Where the sensor points','It can see the counter'],[1,'Tilt it up. Test again.','One change at a time',3]],s('Your turn. The flag keeps going up, but no one is there. What would you check first? Pause, and decide.',pad=6.3),s('Check where the sensor is pointing. Theirs could see the edge of the counter. They tilted it up, and tested again.',pad=1.4),m='flag',o=dict(p=0,up=1,lit=1),ask=0),
  work('Step 5: test, fix, test again',None,[[1,'Version 1: 3 false alarms','Fix: tilt the sensor up'],[2,'Version 2: hard to notice','Fix: a bigger, orange flag'],[3,'Version 3: 5 out of 5','Mr. Dan saw every one']],s('They wrote down every test.',pad=.3),s('Version one had three false alarms. They tilted the sensor.',pad=.7),s('In version two, Mr. Dan didn’t notice the flag. They made it bigger, and orange.',pad=.7),s('In version three, he saw it five times out of five.',pad=1.2),m='flag',r=.4),
  recap(['Start with the user','Start with the user.'],['Sense, decide, act','Sense, decide, act.'],['One behavior at a time','Program one behavior at a time.'],['Numbers show it got better','Use numbers to show it got better.']),
- end('flag','See the whole sample project on this page. Then open myPLTW and start your brief.','2.5'))
+ end('flag','See the whole sample project on this page. Then follow the plan, and start your brief.','2.5'))
 V['p2-5-walkthrough']['speed']=.9
 
 DS=[B_('ev','when',_v('BumperB'),_v('pressed')),B_('mo','spin',_v('Motor1'),_v('forward')),B_('lo','wait',dict(n='3'),'seconds'),B_('mo','stop',_v('Motor1')),B_('mo','spin',_v('Motor3'),_v('forward')),B_('lo','wait',dict(n='4'),'seconds'),B_('mo','stop',_v('Motor3')),B_('mo','spin',_v('Motor1'),_v('reverse')),B_('lo','wait',dict(n='3'),'seconds'),B_('mo','stop',_v('Motor1'))]
@@ -206,7 +206,7 @@ walk('p3-1','3.1','Show Your Skills','LESSON 3 · CREATE AND AUTOMATE',
  work('Section E: two rounds of testing',None,[[1,'Build log: boat hit the end','Fix: wait 3, not 4'],[2,'Round 1: 2 of 5 kids started it','Fix: sign, arrow, and light'],[3,'Round 2: 5 of 5 kids','Ran 3 times in a row']],s('Look at how the numbers changed.',pad=.3),s('In the build log, the boat hit the end. They made the wait shorter.',pad=.7),s('In round one, two of five kids started it on their own. They added a sign, an arrow, and a light.',pad=.7),s('In round two, all five did. That is real evidence.',pad=1.2),m='stage',r=.45),
  comp('Your class days',[['Plan it',['Day 1: brief','Day 3: matrix','Day 4: design plan'],1],['Make it',['Day 6: version 1','Days 7 and 9: tests','Day 10: showcase'],1]],s('Your plan is finished by the end of day four.',pad=.4),s('Version one runs by day six, and the showcase is day ten. The due date is on Canvas.',pad=1.2)),
  recap(['Two mechanisms, an input, an output','Two mechanisms, an input, and an output.'],['Main job first, decorations last','Get the main job working first. Decorate last.'],['Show people what to do','Show people what to do.'],['Test twice, and count','Test it twice, and count what happens.']),
- end('stage','See the whole sample project on this page. Then open myPLTW, meet with your team, and choose your client.','3.1'))
+ end('stage','See the whole sample project on this page. Then follow the plan, meet with your team, and choose your client.','3.1'))
 V['p3-1-walkthrough']['speed']=.9
 
 # ---------- iPad screencasts ----------
@@ -235,7 +235,7 @@ msg=lambda *m,o=0:dict(op='msg',m=list(m) or None,o=o)
 proj=lambda t,o=.3:dict(op='proj',n=t,o=o,len=3)
 def add(t,name,port,wire=0,o=.2): return dict(op='add',type=t,name=name,port=port,wire=wire,o=o,len=6.5 if wire else 5.9)
 def fix(first,*c): return dict(h='If it doesn’t work',segs=[s(first,dict(op='check',c=[x[0] for x in c]),pad=.2)]+[s(x[1],pad=.35) for x in c])
-def fin(cap,m='Now do it in myPLTW'): return dict(h='Your turn',segs=[s(cap,dict(op='end',m=m),pad=1.6)])
+def fin(cap,m='Now you try it'): return dict(h='Your turn',segs=[s(cap,dict(op='end',m=m),pad=1.6)])
 sc=lambda h_,*g:dict(h=h_,segs=list(g))
 def cast(slug,id,start,*scenes,name=None,**k): V[name or slug+'-screencast']=dict(tag=(f'ACTIVITY {id} · VEXCODE SCREENCAST' if id else 'iPAD SETUP · SCREENCAST'),start=start,scenes=list(scenes),**k)
 PW='Is the Brain on, and is its battery charged?'
@@ -265,7 +265,7 @@ cast('a1-2','1.2',[ST],
  sc('Add the missing wait',s('Open the Logic drawer, and drag a wait block in between.',msg(),view(note=None),drag([ST,spin(),wait(1),stopb()],2,'Logic',0)),s('Tap the 1, and change it to ten.',edit(A12,2)),s('Download it again. The Brain keeps the old program until you do.',dl())),
  sc('Run it again',s('Now run it. The motor spins for ten seconds, and then it stops.',run(.2),hi(2,.7),vel(.3,.7),view(o=.7,note='Motor spinning'),vel(0,10.7),hi(3,10.7),view(o=10.7,note='Stopped at 10 seconds'),hi(-1,11.6),pad=7.5)),
  fix('If yours doesn’t move, check three things.',['Same port in VEXcode and on the Brain?','Does the port in VEXcode match the port on the Brain?'],['Brain on, battery charged?',PW],['Newest version downloaded?','Did you download your newest version?']),
- fin('Now it’s your turn. Open myPLTW and finish Activity 1.2.'),view=dict(kind='train',ports=[]),poster=62)
+ fin('Now it’s your turn. Write your program, and test it.'),view=dict(kind='train',ports=[]),poster=62)
 
 R0=A12; R1=[ST,wait(1),spin(),wait(10),stopb()]; R2=[ST,wait(3),spin(),wait(10),stopb()]; R3=[ST,wait(3),spin(),wait(4),stopb()]
 R4=[ST,cm('Drive to the survivor, then stop'),wait(3),spin(),wait(4),stopb()]; R5=[ST,cm('Drive to the survivor, then stop'),cm('Time to step back'),wait(3),spin(),wait(4),stopb()]
@@ -322,7 +322,7 @@ cast('a2-1','2.1',[ST],
  sc('Close the door',s('Add a wait for three seconds, so people can walk through.',drag(D7,5,'Logic',0)),s('Add another spin block, and change it to reverse. That closes the door.',drag(D8,6,'Motion',1))),
  sc('Test the whole thing',s('Download it and run it. A person walks up. The light turns on, and the door opens.',dl(),run(3.3),view(o=4.4,p=1),view(o=4.7,lit=1,note='LED on, door opens'),hi(3,4.7),vel(1.6,4.9),hi(4,4.9),vel(0,5.6),hi(5,5.6),pad=.8),s('It waits. Then the door closes, and the light goes off.',view(o=.8,p=0,note='Waiting 3 seconds'),vel(-1.6,1.8),hi(6,1.8),view(o=1.8,note='Door closes'),vel(0,2.5),view(o=2.9,lit=0,note='LED off'),hi(8,2.9),hi(-1,3.8),pad=1.4)),
  fix('If it doesn’t work, check these.',['LED wire turned the right way?','Is the LED plugged in the right way around?'],['Sensor in Port 2, LED in Port A?','Is the sensor in Port 2, and the LED in Port A?'],['If-then inside the forever loop?','Is the if-then block inside the forever loop?']),
- fin('Now it’s your turn. Add comments, and test your door in myPLTW.'),motor='Motor1',view=dict(kind='door',ports=[1]),poster=74)
+ fin('Now it’s your turn. Add comments, and test your door.'),motor='Motor1',view=dict(kind='door',ports=[1]),poster=74)
 
 pr=lambda t,**x:b('sc','print',n(t),**x); CL=lambda **x:b('sc','clear screen',**x); CU=lambda **x:b('sc','set cursor to row',n(1),'column',n(1),**x)
 qb='Optical2 detects blue?'; qg='Optical2 detects green?'

@@ -646,3 +646,9 @@ body[data-chapter="VR"] .dtable{min-width:0;}
 .sm .dtable th,.sm .dtable td{white-space:normal;vertical-align:top}
 .sm .dtable td:first-child{min-width:5em}
 .sm__p>svg,.sm__p figure svg{max-width:360px;height:auto}
+
+/* what to do, in four steps */
+.path{border:2px solid var(--orange);border-radius:12px;background:#fff;padding:14px 18px;margin:14px 0 8px;}
+.path__t{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--navy);}
+.path ol{margin:0;padding-left:26px;}.path li{margin:6px 0;}
+.path__f{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:16px;}

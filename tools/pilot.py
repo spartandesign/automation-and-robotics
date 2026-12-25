@@ -22,7 +22,7 @@ RECAP12=['An automated system has an input, a process, and an output.','The port
 P={
 'a1-1':dict(live=[live('onetwo','This is your build. The crank turns the middle gear, so both end gears turn opposite to it.'),'<h3>Move the crank to an end gear</h3>'+live('crank','Now the middle gear is an idler. The far gear turns the same way as the crank.')],after={'direction':'<h3>Try it: predict a longer row</h3>'+live('trace','Pick how many gears. Say which way the last one will turn. Then press Start to check.',dict(n=4),'<label>Gears <select data-set="n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>',.2)},
  res='<h3>Gears from ancient Greece</h3><p>Sailors found the Antikythera mechanism in a shipwreck. It is more than 2,000 years old. A person turned a crank, and bronze gears moved pointers that showed where the sun and moon would be. One input, many outputs.</p>',
- look=[f"Read about {a('https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets','how scientists figured out the machine')}. What was the input? What was the output?",'Find something at home with gears in it. What turns them?'],
+ look=[f"Read about {a('https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets','how scientists figured out the machine')}. What was the input? What was the output?",'Find something at home with gears in it. What turns them?',f"Watch {a('https://www.youtube.com/watch?v=4ROtKKuSaBI','Gears Explained on YouTube')} for more about gears."],
  qa=[('Three gears in a row. The first turns clockwise. What does the third do?','It turns clockwise, too. The direction flips twice.'),('What does a shaft collar do?','It locks onto the shaft so parts can’t slide off.'),('Does an idler gear change the speed of the last gear?','No. It only changes the direction.')],
  terms=['gear train','driving gear','driven gear','idler gear','input','output','clockwise','bearing','shaft collar','spacer'],
  src=[('History.com: Antikythera Mechanism','https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets'),('GlobalSpec: How the Antikythera Mechanism Works','https://insights.globalspec.com/article/5158/how-the-antikythera-mechanism-works')]),
@@ -141,7 +141,29 @@ def listen(slug):
     return f'<div class="listen" data-src="media/{slug}-listen.mp3" data-min="{m}"></div>'
 def mission(slug,kind):
     k=K[slug]; c,b,e=TYPE[k['type']]
-    return f'<section class="mission" aria-label="Mission card"><div class="mission__head"><span class="apb apb--{c}">{b}</span><span class="mission__when">{kind} · due date is on Canvas</span></div><p class="mission__apb">{e} The steps are in <a class="ext" href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>. Use this page to review, or to catch up if you were absent.</p><div class="mission__grid"><div class="mission__box mission__box--goal"><h3>🎯 Your goal</h3>{ul(k["goals"])}</div><div class="mission__box"><h3>🧰 You’ll need</h3>{ul(k["need"])}</div><div class="mission__box"><h3>⏳ Time and limits</h3>{ul([f"<strong>{len(k["plan"])} class meetings</strong>"]+k["time"])}</div></div></section>'
+    return f'<section class="mission" aria-label="Mission card"><div class="mission__head"><span class="apb apb--{c}">{b}</span><span class="mission__when">{kind} · due date is on Canvas</span></div><p class="mission__apb">{e} Mr. T goes over it in class. Then you work from this page.</p><div class="mission__grid"><div class="mission__box mission__box--goal"><h3>🎯 Your goal</h3>{ul(k["goals"])}</div><div class="mission__box"><h3>🧰 You’ll need</h3>{ul(k["need"])}</div><div class="mission__box"><h3>⏳ Time and limits</h3>{ul([f"<strong>{len(k["plan"])} class meetings</strong>"]+k["time"])}</div></div></section>'
+PW='<a class="ext" href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>'
+# what a student can only get somewhere else: (in Canvas, in myPLTW). No PLTW files on this site.
+FILES={'a1-1':('parts lists and build guides 1 and 2',''),'a1-2':('parts list, build guide, and VEXcode block shapes',''),'a1-3':('parts list and build guide',''),'a1-4':('parts list and build guide','what the client needs, if you missed it in class'),'a1-5':('','what the client needs, if you missed it in class'),'a1-6':('','gear videos 1 to 9'),'a1-7':('parts list and build guide for the joint','the 1.7 sketches'),'a1-8':('parts list and build guide for the bevel gears',''),'p1-9':('bevel gear build guide, if your design uses one','the Client Summaries'),'a2-2':('','what the client needs, if you missed it in class'),'a2-3':('pictures you can use for your decoration','the cam and follower build guide'),'a2-4':('','what the client needs, if you missed it in class'),'p2-5':('','the Client Summaries')}
+# optional extensions, by the names myPLTW uses
+EXTRA={'a1-3':['Design Improvements','Delivery Cart Challenge','Drones to the Rescue'],'a1-5':['Limit the Shuffle','Loops with VEXcode VR'],'a1-6':['Mechanical Valley Game','Feel the Difference'],'a1-7':['Double Universal Joint Challenge','Concept Sketching'],'a1-8':['Wind Turbine Construction','Fidget Toy Challenge','Worm and Wheel Mechanisms'],'a2-1':['Conditional Logic in VEXcode VR'],'a2-2':['Distance Sensor','Advanced Conditionals in VEXcode VR'],'a2-3':['Leadscrew Mechanisms','Rack and Pinion Mechanisms','Crank and Slider Mechanisms'],'a2-4':['Belt Drive Mechanisms'],'p3-1':['Young Entrepreneur']}
+CV='<a class="ext" href="https://downey.instructure.com/courses/71676/assignments" target="_blank" rel="noopener">Canvas</a>'
+def path(g):
+    i=g[1:].replace('-','.'); team=g[0]=='p'
+    if team: L=[f'<strong>Copy the {"notebook" if g=="p3-1" else "Doc"}.</strong> <a class="ext" href="{TEAM[g][0]}" target="_blank" rel="noopener">Make one copy for your team</a>, and share it with everyone.','<strong>Follow the plan.</strong> Do one day at a time, and fill in your '+('notebook' if g=='p3-1' else 'Doc')+' as you go.',f'<strong>Make your presentation.</strong> <a class="ext" href="{TEAM[g][1]}" target="_blank" rel="noopener">Copy the slides</a>, one per team.','<strong><a href="#turnin">Turn it in</a>.</strong> One PDF for the whole team, in '+CV+'.']
+    else: L=[f'<strong>Open your Doc.</strong> In {CV}, open {i}, and then Google Assignments. Keep it open while you work.','<strong>Follow the plan.</strong> Do one day at a time, and fill in your Doc as you go.','<strong>Take the <a href="#check">self-check quiz</a>.</strong> It isn’t graded.','<strong><a href="#turnin">Turn it in</a>.</strong> Your own Doc, in Google Assignments.']
+    c,m=FILES.get(g,('','')); f=[f'<strong>In {CV}, on the {i} page:</strong> {c}.']*bool(c)+[f'<strong>In {PW}:</strong> {m}.']*bool(m)
+    return '<section class="path" aria-label="What to do"><p class="path__t">What to do</p><ol>'+''.join(f'<li>{x}</li>' for x in L)+'</ol>'+(f'<p class="path__f">📎 Files you’ll need. '+' '.join(f)+'</p>' if f else '')+'</section>'
+_C='https://docs.google.com/%s/d/%s/copy'
+TEAM={'p1-9':(_C%('document','1NvqjClQbw-7Pe3JuRo8DM80RjpmGnv2mJLr2-3FA_YY'),_C%('presentation','1l92QXMO-5zSbTGODpFnF8MA-XgvByESOuLtk6RV4sRQ')),'p2-5':(_C%('document','1it0v7JG2snpN1laavwXuZ5s28ynuT2Va9J2tK92IIrw'),_C%('presentation','1TQMHOsKus5kYZMOaT_EylsPexA91d8Kx7ngdDHS2-Uo')),'p3-1':(_C%('presentation','1YU28JnPdLj1jQ89IXDg8FfhDiYQkZm2PIzHkwoBdzeo'),_C%('presentation','1pcd_yCS2b1shrRMb_nnf5Ry35VRPlPmr4sNj4nOIb-4'))}
+def early(g):
+    if g not in EXTRA and g not in VRL and g!='p2-5': return ''
+    i=g[1:].replace('-','.'); w='Problem' if g=='p3-1' else 'Activity'; x=EXTRA.get(g,[])
+    o='<h2 id="early">Finished early?</h2>'
+    if x: o+=f'<p>These are optional, and they aren’t graded. In {PW}, open <strong>{w} {i}: Optional Extension{"s" if len(x)>1 else ""}</strong>.</p>'+ul(x)
+    if g in VRL: o+=f'<p><strong>No robot today?</strong> Try <b>{VRL[g][1]}</b>. <a href="virtual-robot.html#{VRL[g][0]}">Get ready here</a>.</p>'
+    if g=='p2-5': o+=f'<p>Need another way to make something move? In {PW}, look at <strong>Activity 2.3: Optional Extensions</strong>.</p>'
+    return o
 def plan(slug):
     o='<h2>Step-by-step plan</h2><p class="plan__intro">Follow the steps in order. The days and minutes are a guide, and your teacher may add or move a day. Check off each checkpoint before you move on.</p><div class="plan">'
     for x in K[slug]['plan']: o+=f'<div class="session"><p class="session__head">{x["d"]} · {x["n"]} min</p><ol class="steps">'+''.join(f'<li><span class="steps__min">{m} min</span><span>{t}</span></li>' for m,t in x['s'])+f'</ol><p class="checkpoint"><span aria-hidden="true">✔</span> <strong>Checkpoint:</strong> {x["c"]}</p></div>'
@@ -164,12 +186,11 @@ HELP={'a1-2':'Fill in a '+TK('portmap','port map')+' before you plug in the moto
 VRL={'a1-5':('loops','Loops with VEXcode VR'),'a2-1':('v21','Conditional Logic in VEXcode VR'),'a2-2':('v22','Advanced Conditionals in VEXcode VR')}
 def full(g,title,secs,inner,ctx):
     p=P[g]; k=K[g]; w=f'{g}-walkthrough'; c=f'{g}-screencast'; code=c in V; name=k['tries']
-    o=listen(g)+mission(g,ctx['kind'])+plan(g)+(card('tip','🧰 Tools for this one','<p>'+HELP[g]+'</p>') if g in HELP else '')
+    o=path(g)+listen(g)+mission(g,ctx['kind'])+plan(g)+(card('tip','🧰 Tools for this one','<p>'+HELP[g]+'</p>') if g in HELP else '')
     x_=XW.get(g,{}); o+=x_.get('pre','')
     o+=f'<h2 id="watch">Watch first: {k["watch"]}</h2>{video(w,"Narrated introduction to "+title+", with captions","Narrated walkthrough")}'+x_.get('build','')
     if code: o+=f'<h2 id="code">Screencast: {NAMES[g]} in VEXcode EXP</h2><p>Watch it once. Then play it again, and pause after each step while you do it in the VEXcode EXP app.</p>{video(c,"VEXcode programming screencast for "+title+", with captions","Follow along on your iPad")}{IPADNOTE}<h3 id="steps">Step by step, with pictures</h3><p>Follow the numbers in each picture. Download and Run stay gray until your Brain is connected.</p>{steps(c)}'
     elif g in('p1-9','p2-5','p3-1'): o+=card('note','Programming on your iPad','<p>Need help with the app? See <a href="ipad.html">Set up VEXcode EXP on your iPad</a>. For blocks you’ve used before, go back to <a href="a1-4.html#code">button starts</a>, <a href="a1-5.html#code">loops</a>'+(', <a href="a2-1.html#code">sensor decisions</a>, or <a href="a2-2.html#code">screen messages</a>' if g!='p1-9' else ', or <a href="a1-2.html#code">your first program</a>')+f'.</p><p><strong>Need a place to begin?</strong> See <a href="starter-code.html#for-{g[1:]}">starter code for {g[1:].replace("-",".")}</a>. It has small pieces of code you can change to fit your design.</p>')
-    if g in VRL: o+=card('note','🤖 Finished early, or no robot today?',f'<p>Try <b>{VRL[g][1]}</b>. It’s an optional extension in myPLTW. <a href="virtual-robot.html#{VRL[g][0]}">Get ready here</a>. It isn’t graded.</p>')
     lv=p['live']; o+=f'<h2 id="mech">{name}</h2><p>Press Start, and watch what each part does. Then try Reverse and Slow motion.</p>'+lv[0]+''.join(lv[1:]).replace('<h3>','<h2>').replace('</h3>','</h2>')
     o+=asm(g)
     for x in secs: o+=f'<section id="{x["i"]}"><h2>{x["h"]}</h2>{inner(x)}{p.get("after",{}).get(x["i"],"")}</section>'
@@ -178,7 +199,7 @@ def full(g,title,secs,inner,ctx):
     o+=f'<h2 id="research">Research</h2>{p["res"]}'+card('learn','🔎 Look it up','<ol>'+''.join(f'<li>{x}</li>' for x in p['look'])+'</ol>')+ctx['more']
     rec=p.get('recap') or [q[0] for q in next(s for s in V[w]['scenes'] if s['h']=='Recap')['segs'][1:]]
     o+='<h2 id="recap">Recap</h2>'+ul(rec)+ctx['log']+'<h2>What to submit</h2>'+ul(ctx['submit'])+ctx['openq']+x_.get('frames','')+graded(g)+quiz(g,ctx['n'])
-    o+=card('tip','✅ Turn it in',ctx['turnin'])+ctx['test']+terms(p['terms'])+'<p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. The activity itself is in myPLTW.</p>'
+    o+='<h2 id="turnin">✅ Turn it in</h2>'+ctx['turnin']+ctx['test']+early(g)+terms(p['terms'])+'<p class="sources"><strong>Sources:</strong> '+', '.join(a(u,t) for t,u in p['src'])+'. This activity is from PLTW Gateway.</p>'
     return o
 # ---------- iPad page ----------
 L=lambda *x:'<ol>'+''.join(f'<li>{y}</li>' for y in x)+'</ol>'

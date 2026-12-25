@@ -1,7 +1,7 @@
 """Words for each 3D model. Our own wording; the full guides are in myPLTW."""
 import json,os,glob
 MD=os.path.dirname(os.path.abspath(__file__))+'/../../docs/models/'
-GUIDE='Use the build guide in myPLTW for the exact holes.'
+GUIDE='Use the build guide in Canvas for the exact holes.'
 ASM={
 'a1-1':dict(note=GUIDE,ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
  ['Hold the shaft.','Bolt a bearing flat to the front of the plate with two long screws and two nuts. The top hole stays open for the shaft.'],
@@ -28,7 +28,7 @@ ASM={
  ['Build the bumper part.','Bolt the bumper switch to a 90-degree gusset with two long screws and two nuts.'],
  ['Attach it to the robot.','Bolt the gusset to the end of the plate, with the retainer on the other side. The bumper faces out.'],
  ['Plug it in.','Run the cable up to 3-Wire Port A on the Brain. Keep it away from the wheels.']]),
-'a1-7':dict(note='This is the double universal joint from the myPLTW guide. Your cat toy uses the same kind of joint, but you build that from the sketches.',ui=dict(turn='Turn the crank',dir=-1,done='<b>The motion goes around two bends.</b> You turn the crank on one side, and the cam turns on the other.'),steps=[
+'a1-7':dict(note='This is the double universal joint from the build guide. Your cat toy uses the same kind of joint, but you build that from the sketches.',ui=dict(turn='Turn the crank',dir=-1,done='<b>The motion goes around two bends.</b> You turn the crank on one side, and the cam turns on the other.'),steps=[
  ['Make the base.','Cross the two long plates. Bolt them together in the middle with a bearing flat.'],
  ['Add the first stand.','Put a bearing flat on each side of the angle gusset. Then bolt it to the plate.'],
  ['Add the second stand.','Build another one, and bolt it to the end of the other plate.'],
@@ -37,7 +37,7 @@ ASM={
  ['Add the last shaft.','Slide it through the second stand and into the joint. Add a collar.'],
  ['Add the cam.','Put on a collar, the drop-off cam, and another collar.'],
  ['Add the crank.','Put on a collar, the crank, and another collar. Turn it slowly.']]),
-'a1-8':dict(note='This is the bevel gear part from the myPLTW guide. You design the rest of your tall device around it. '+GUIDE,ui=dict(turn='Turn the crank',dir=1,done='<b>The turn goes around a corner.</b> The big gear has 32 teeth, and the small gear has 16. So the tall shaft turns twice for each turn of the crank.'),steps=[
+'a1-8':dict(note='This is the bevel gear part from the build guide. You design the rest of your tall device around it. '+GUIDE,ui=dict(turn='Turn the crank',dir=1,done='<b>The turn goes around a corner.</b> The big gear has 32 teeth, and the small gear has 16. So the tall shaft turns twice for each turn of the crank.'),steps=[
  ['Support the tall shaft.','Bolt one bearing flat above the bracket and one below it.'],
  ['Support the crank shaft.','Bolt a bearing flat inside each leg of the bracket.'],
  ['Add the tall shaft.','Slide a 12-inch shaft down through the top. Add the small bevel gear, with a collar above the bracket and one below the gear.'],

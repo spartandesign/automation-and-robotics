@@ -4,10 +4,10 @@ B='VEX EXP kit and battery'; IP='iPad with the VEXcode EXP app'; DOC='Your Evide
 def S(d,n,steps,chk): return dict(d=f'Day {d}',n=n,s=steps,c=chk)
 K={}
 def add(slug,**k): K[slug]=k
-CL='Take the self-check quiz. Finish your Evidence Doc, and turn it in from Canvas.'
+CL='Take the self-check quiz. Finish your Evidence Doc, and <a href="#turnin">turn it in</a>.'
 add('a1-1',type='A',watch='how a gear train works',tries='Try it: turn the gear train',
  goals=['I can build a gear train that turns smoothly.','I can name the driving, driven, and idler gears.','I can predict which way each gear will turn.'],
- need=[B,'1.1 build guide in myPLTW',DOC,'iPad camera'],
+ need=[B,'Parts lists and build guides 1 and 2 (in Canvas)',DOC,'iPad camera'],
  time=['Build and test with your team. Turn in your own Evidence Doc.','Turn the crank gently. Forcing it can bend a shaft.'],
  plan=[S(1,80,[(10,'Finish your myPLTW sign-up.'),(10,'Watch the video. Do “Try it: turn the gear train.”'),(10,'Get your kit. Check that every part on the parts list is there.'),(40,'Follow the build guide. Swap builder and reader halfway.'),(10,'Label your bin and clean up.')],'Your gear train is at least half built.'),
   S(2,47,[(30,'Finish the build. Turn the crank and fix anything that sticks.'),(12,'Take a photo. Label the driving, idler, and driven gears.'),(5,'Clean up.')],'All three gears turn when you turn the crank.'),
@@ -20,7 +20,7 @@ add('a1-1',type='A',watch='how a gear train works',tries='Try it: turn the gear 
   ('Your crank is hard to turn. What should you check first?','Whether the collars are pressed tight against the frame','Whether the gears are the same color','Whether the Brain is on','Whether the crank is long enough','Leave a tiny gap. A collar pressed on the frame rubs and slows the shaft.','What could be rubbing?')])
 add('a1-2',type='A',watch='input, process, output',tries='Try it: run the gear train with a motor',
  goals=['I can add a motor and match its port in VEXcode.','I can write a program that spins a motor for a set time.','I can explain why a wait block matters.'],
- need=['Your 1.1 gear train','Smart Motor and Smart Cable','EXP Brain and charged battery',IP,DOC],
+ need=['Your 1.1 gear train','Smart Motor and Smart Cable','Parts list and build guide (in Canvas)','EXP Brain and charged battery',IP,DOC],
  time=['Build and test with your team. Turn in your own Evidence Doc.','<a href="ipad.html">Set up your iPad</a> before you code.','Save the project as A12_RunMotor, plus your initials.','Keep fingers and hair away from moving gears.'],
  plan=[S(1,80,[(10,'Watch the video. Sort the parts into inputs and outputs.'),(30,'Follow the build guide to add the motor.'),(20,'Connect your iPad to the Brain. Use the iPad setup page.'),(10,'Add the motor in Devices and name it FirstMotor.'),(5,'Do four <a href="#practice">practice questions</a>.'),(5,'Clean up.')],'The Brain icon is green, and FirstMotor is in your Devices list.'),
   S(2,80,[(10,'Watch the VEXcode screencast.'),(30,'Write the program. Run it with no wait, then with a wait.'),(15,'Do the wait test: none, 1 second, 10 seconds.'),(20,CL),(5,'Clean up.')],'Your gears spin for 10 seconds and stop.')],
@@ -32,11 +32,11 @@ add('a1-2',type='A',watch='input, process, output',tries='Try it: run the gear t
   ('Your robot has three motors. Which set of names is easiest to read in code?','LeftWheel, RightWheel, Arm','Motor1, Motor2, Motor3','A, B, C','Thing, Thing2, Other','Each name says what the motor does.','Which names tell you what each motor moves?')])
 add('a1-3',type='A',watch='how the Res-Q-Bot drives',tries='Try it: drive the robot',
  goals=['I can build a four-wheeled robot from a build guide.','I can find a problem by checking one thing at a time.','I can write comments that say why the blocks are there.'],
- need=['Your 1.2 build and RunMotor program','1.3 build guide in myPLTW','Measuring tape',IP,DOC],
+ need=['Your 1.2 build and RunMotor program','Parts list and build guide (in Canvas)','Measuring tape',IP,DOC],
  time=['Build and test with your team. Turn in your own Evidence Doc.','Test on the floor, never on a table.'],
  plan=[S(1,80,[(10,'Watch the video. Read about the first rescue robots.'),(65,'Build the Res-Q-Bot. Check each step before you go on.'),(5,'Put your robot and parts in your team’s bin.')],'The wheels are on, and your parts are in the bin.'),
   S(2,47,[(10,'No building today. Watch the VEXcode screencast.'),(12,'<a href="toolkit.html#tracing">Trace a program</a>, one block at a time.'),(5,'Do four <a href="#practice">practice questions</a>.'),(15,'Take the <a href="#check">self-check quiz</a>. Start the Reflect questions in your Doc.'),(5,'Put everything away.')],'Your tracing chart is full, and you can say what each wait does.'),
-  S(3,80,[(20,'Finish the build. Spin each wheel by hand. Take a labeled photo.'),(20,'Add a starting wait and comments. Download and test.'),(20,'Drive test: three trials from the same start line.'),(15,'Finish your Evidence Doc, and turn it in from Canvas.'),(5,'Clean up.')],'You have three distances written in centimeters.')],
+  S(3,80,[(20,'Finish the build. Spin each wheel by hand. Take a labeled photo.'),(20,'Add a starting wait and comments. Download and test.'),(20,'Drive test: three trials from the same start line.'),(15,'Finish your Evidence Doc, and <a href="#turnin">turn it in</a>.'),(5,'Clean up.')],'You have three distances written in centimeters.')],
  grade=[('Photo of the finished robot with the Brain, battery, and motor labeled',5,'Develop: Res-Q-Bot photo'),('Troubleshooting log shows what you checked and what fixed it',4,'Develop: troubleshooting log'),('Screenshot with comments, and three drive-test distances in cm',7,'Optimize: screenshot and drive test'),('Claim, evidence, and reasoning about stability',4,'Reflect')],
  quiz=[('Why add a wait at the very <strong>start</strong> of the program?','It gives you time to step back','It charges the battery','It makes the robot faster','It saves the program','The robot won’t move until the wait is over.','What do you need to do right after you press the button?'),
   ('Your robot went 82 cm, 80 cm, and 84 cm. What is the average?','82 cm','80 cm','84 cm','246 cm','82 + 80 + 84 = 246, and 246 ÷ 3 = 82.','Add the three numbers. Then divide by 3.'),
@@ -45,9 +45,9 @@ add('a1-3',type='A',watch='how the Res-Q-Bot drives',tries='Try it: drive the ro
   ('What does the Brain do with a comment?','It skips it','It says it out loud','It runs it twice','It stops the program','Comments are for people. They don’t change what the robot does.','Who is a comment written for?')])
 add('a1-4',type='A',watch='events and algorithms',tries='Try it: watch the shuffle',
  goals=['I can plan a dance with a flowchart.','I can start a program with a bumper switch.','I can work as driver and navigator, and swap.'],
- need=['Your Res-Q-Bot','Bumper switch and 3-Wire cable','Paper for a flowchart',IP,DOC],
+ need=['Your Res-Q-Bot','Bumper switch and 3-Wire cable','Parts list and build guide (in Canvas)','Paper for a flowchart',IP,DOC],
  time=['Build and test with your team. Turn in your own Evidence Doc.','Your teacher approves the flowchart before you code.','Swap driver and navigator at least once.','Save the project as A14_Shuffle.'],
- plan=[S(1,80,[(10,'Watch the video. Read the client’s requirements in myPLTW.'),(25,'Add the bumper switch in 3-Wire Port A.'),(25,'Draw your flowchart, one move in each box.'),(5,'Do three <a href="#practice">practice questions</a> while you wait.'),(10,'Get your flowchart approved. Fix it if you need to.'),(5,'Clean up.')],'Your teacher has approved your flowchart.'),
+ plan=[S(1,80,[(10,'Watch the video. Mr. T goes over what the client needs. Write each requirement in your Doc.'),(25,'Add the bumper switch in 3-Wire Port A.'),(25,'Draw your flowchart, one move in each box.'),(5,'Do three <a href="#practice">practice questions</a> while you wait.'),(10,'Get your flowchart approved. Fix it if you need to.'),(5,'Clean up.')],'Your teacher has approved your flowchart.'),
   S(2,47,[(10,'Watch the VEXcode screencast.'),(32,'Add both devices. Code the first half of the dance.'),(5,'Clean up.')],'The robot starts moving when you press the bumper.'),
   S(3,80,[(35,'Swap roles. Finish the dance, and test it.'),(20,'Fill in the test log: v1, v2, v3.'),(20,CL),(5,'Clean up.')],'The dance meets every client requirement.')],
  grade=[('Client requirements are listed, with how you met each one',4,'Define: client requirements'),('Approved flowchart, bumper photo, and driver and navigator table',6,'Develop: flowchart, photo, roles'),('Screenshot that starts with the bumper event, and a three-version test log',6,'Optimize: screenshot and test log'),('Claim, evidence, and reasoning about the requirements',4,'Reflect')],
@@ -70,7 +70,7 @@ add('a1-5',type='A',watch='repeat and forever loops',tries='Try it: count the lo
   ('You want every spin in the loop to be faster. How many places do you change?','One, inside the loop','One for each repeat','Every block in the project','None','Fix it once inside the loop, and every pass changes.','What is good about having only one copy of the moves?')])
 add('a1-6',type='A',watch='gear ratios, speed, and torque',tries='Try it: pick two gears',
  goals=['I can find a gear ratio by counting turns and by counting teeth.','I can predict if the output will be faster or slower.','I can explain what happens to torque.'],
- need=['Gear videos 1 to 9 in myPLTW','Calculator','Headphones',DOC],
+ need=['Gear videos 1 to 9 (in myPLTW)','Calculator','Headphones',DOC],
  time=['This one is worth 40 points, so plan both blocks.','Individual work. Check answers with a partner, but write your own.'],
  plan=[S(1,80,[(10,'Watch the video. Do “Try it: pick two gears.”'),(10,'Do four <a href="#practice">practice problems</a>.'),(30,'Count turns for gear trains 1 to 6 and fill in the table.'),(20,'Count teeth and reduce each ratio.'),(10,'Compare with a partner. Recount any that don’t match.')],'Both ratio tables are filled in for all six gear trains.'),
   S(2,80,[(15,'Faster or slower? Finish the speed table.'),(20,'Watch videos 7 to 9 and fill in the torque table.'),(20,'Solve the fan challenge. Show your math.'),(25,CL)],'Your fan spins at 300 rpm or more, and you can prove it.')],
@@ -82,9 +82,9 @@ add('a1-6',type='A',watch='gear ratios, speed, and torque',tries='Try it: pick t
   ('Both gears have 36 teeth. What happens to speed and torque?','Both stay about the same','Speed doubles','Torque doubles','Both drop to zero','A 1 : 1 ratio changes the direction, not the speed or torque.','What is 36 : 36 reduced?')])
 add('a1-7',type='A',watch='how a universal joint works',tries='Try it: bend the joint',
  goals=['I can build from another team’s sketch.','I can explain how a universal joint turns at an angle.','I can draw a sketch someone else could build from.'],
- need=[B,'Universal joint','1.7 sketches in myPLTW','Notebook and base plate for the bump test',DOC],
+ need=[B,'Universal joint','1.7 sketches (in myPLTW)','Parts list and build guide (in Canvas)','Notebook and base plate for the bump test',DOC],
  time=['Build and test with your team. Turn in your own Evidence Doc.','Turn the crank slowly. The joint has tiny pins that can pop out.'],
- plan=[S(1,47,[(10,'No building today. Watch the video. Do “Try it: bend the joint.”'),(15,'Read the 1.7 sketches in myPLTW. List what they show and what they leave out.'),(5,'Do four <a href="#practice">practice questions</a>.'),(12,'Draw your own better sketch, with labels, a size, and an arrow.'),(5,'Put everything away.')],'You have a list of what’s missing, and a labeled sketch.'),
+ plan=[S(1,47,[(10,'No building today. Watch the video. Do “Try it: bend the joint.”'),(15,'Open the 1.7 sketches in myPLTW. List what they show and what they leave out.'),(5,'Do four <a href="#practice">practice questions</a>.'),(12,'Draw your own better sketch, with labels, a size, and an arrow.'),(5,'Put everything away.')],'You have a list of what’s missing, and a labeled sketch.'),
   S(2,80,[(35,'Build the toy. Take a photo with the joint circled.'),(15,'Test it: flat floor, over a notebook, over both.'),(5,'Fix your sketch so it matches what you built.'),(20,CL),(5,'Clean up.')],'You have three test results and a labeled sketch.')],
  grade=[('Tells who the toy is for, and what the sketches left out',4,'Define'),('Photo of the toy with the joint circled, and your improved labeled sketch',7,'Develop: photo and sketch'),('Toy test is complete for all three setups',5,'Optimize: toy test'),('Claim, evidence, and reasoning about the joint',4,'Reflect')],
  quiz=[('What does a universal joint let you do?','Turn a shaft that sits at an angle','Make a shaft spin twice as fast','Stop a shaft from turning','Change up-and-down into spinning','It connects two shafts that aren’t in a straight line.','What happens when you bend it?'),
@@ -94,7 +94,7 @@ add('a1-7',type='A',watch='how a universal joint works',tries='Try it: bend the 
   ('Where would a universal joint be useful?','In a car whose wheels bounce up and down','On a shelf that never moves','In a light switch','On a wall clock’s numbers','The shaft has to keep turning while the angle changes.','Look for something that turns and changes angle.')])
 add('a1-8',type='A',watch='turning a corner with bevel gears',tries='Try it: turn the corner',
  goals=['I can use bevel gears to send motion around a corner.','I can build something that meets a height requirement.','I can check my work against every requirement.'],
- need=[B,'Bevel gears','1.8 bevel gear build guide','Ruler',DOC],
+ need=[B,'Bevel gears','Parts list and build guide (in Canvas)','Ruler',DOC],
  time=['Build and test with your team. Turn in your own Evidence Doc.','The device must be at least 12 inches tall.','It must have a place for a camera, and the crank must turn the head.'],
  plan=[S(1,80,[(10,'Watch the video. Do “Try it: turn the corner.”'),(15,'Sketch your design, with labels.'),(5,'Do four <a href="#practice">practice questions</a>.'),(45,'Build the bevel gear part first. Test it.'),(5,'Clean up.')],'The bevel gears turn together without skipping.'),
   S(2,47,[(40,'Build up the tower and the camera platform.'),(7,'Clean up.')],'Your device stands up by itself.'),
@@ -107,7 +107,7 @@ add('a1-8',type='A',watch='turning a corner with bevel gears',tries='Try it: tur
   ('Why put a ruler in the photo?','It proves the height','It makes the photo bigger','It holds the tower up','It shows the date','A reader can see the measurement for themselves.','What would someone who wasn’t there want to know?')])
 add('p1-9',type='P',watch='the design process',tries='Try it: walk through the design process',
  goals=['We can write a brief with requirements we can test.','We can use a decision matrix to choose an idea.','We can build, program, test, and improve a prototype.'],
- need=[B,IP,'Client Summary in myPLTW',DOC+' (one per team)','Timer for the pitch'],
+ need=[B,IP,'Client Summaries (in myPLTW)',DOC+' (one per team)','Timer for the pitch'],
  time=['One team, one Evidence Doc, one PDF.','The pitch is 5 minutes. Everyone speaks.','Decide your design by the end of Day 2.'],
  plan=[S(1,80,[(15,'Watch the video, and look through the <a href="#sample">sample project</a>. Set two team norms.'),(25,'Choose a client and write your brief.'),(15,'Everyone sketches an idea.'),(20,'Fill in the decision matrix, and pick one.'),(5,'Clean up.')],'Your team can say your client’s problem in one sentence.'),
   S(2,47,[(20,'Draw the labeled sketch and the flowchart.'),(22,'Get approval. Pull your parts and start building.'),(5,'Clean up.')],'Your teacher has approved your plan.'),
@@ -173,7 +173,7 @@ add('a2-4',type='A',watch='how a chain drive works',tries='Try it: run the chain
   ('What is the best way to show that your machine is reliable?','Run it several times and write down each result','Say that it works','Run it once','Show a drawing','More trials give you real evidence.','What would convince the client?')])
 add('p2-5',type='P',watch='sense, decide, act',tries='Try it: follow the signal',
  goals=['We can design for a real user’s needs.','We can combine mechanisms, sensors, and code in one system.','We can use test results to make our design better.'],
- need=[B,'Sensors and switches your design needs',IP,'Client Summaries in myPLTW',DOC+' (one per team)'],
+ need=[B,'Sensors and switches your design needs',IP,'Client Summaries (in myPLTW)',DOC+' (one per team)'],
  time=['Use at least one sensor, and more than one skill from this unit.','One team, one Evidence Doc, one PDF.','The pitch is 5 minutes. Everyone speaks.'],
  plan=[S(1,80,[(15,'Watch the video, and look through the <a href="#sample">sample project</a>. Read the Client Summaries.'),(25,'Write your brief. Ask what is hard for the user.'),(20,'Sketch ideas, and fill in the decision matrix.'),(15,'Plan your milestones, and choose who leads each one.'),(5,'Clean up.')],'Your team picked one design, and everyone has a job.'),
   S(2,47,[(15,'Draw the flowchart and port map. Get approval.'),(27,'Start the build.'),(5,'Clean up.')],'Your teacher has approved your plan.'),
@@ -189,7 +189,7 @@ add('p3-1',type='B',watch='planning your capstone',tries='Try it: go around the 
  goals=['We can solve a problem we chose, from brief to showcase.','We can build a system with two mechanisms, an input, and an output.','We can use two rounds of testing to improve our design.'],
  need=[B,'Sensors, switches, and mechanisms your design needs',IP,'Capstone Team Notebook (one per team)','Craft supplies'],
  time=['Your system needs at least two mechanisms, one input, and one output.','Add visual cues or decorations that invite people to use it.','The plan below shows which notebook section to finish each day.'],
- plan=[S(1,80,[(15,'Watch the video, and look through the <a href="#sample">sample project</a>. Read the options in myPLTW.'),(15,'Set team norms and roles.'),(40,'Write your client and design brief.'),(10,'Teacher check-in.')],'Section A is done: client and design brief.'),
+ plan=[S(1,80,[(15,'Watch the video, and look through the <a href="#sample">sample project</a>. Read <a href="#options">Seven ways to go</a>.'),(15,'Set team norms and roles.'),(40,'Write your client and design brief.'),(10,'Teacher check-in.')],'Section A is done: client and design brief.'),
   S(2,47,[(15,'Everyone sketches one idea alone.'),(32,'Share ideas. Start the decision matrix.')],'Every teammate has an idea in the matrix.'),
   S(3,80,[(20,'Finish the matrix, and choose.'),(45,'Draw the labeled sketch. List your parts.'),(15,'Teacher check-in.')],'Section B is done: decision matrix.'),
   S(4,80,[(30,'Flowchart and port map.'),(15,'Milestone plan: what, who, and when.'),(30,'Start the build.'),(5,'Clean up.')],'Section C is done: design plan.'),

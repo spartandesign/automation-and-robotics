@@ -1,8 +1,8 @@
 # Automation & Robotics, Period 4
 
-Student review book for Automation & Robotics at Mary R. Stauffer Middle School. Live site: https://spartandesign.github.io/automation-and-robotics/
+Student guide for Automation & Robotics at Mary R. Stauffer Middle School. Live site: https://spartandesign.github.io/automation-and-robotics/
 
-It follows the Model & Make format: listen, watch, try it, check. The activities themselves are in myPLTW, and work is turned in on Canvas.
+It follows the Model & Make format: listen, watch, try it, check. This site is the students' main guide. Canvas holds the due dates, Docs, PLTW files and turn-in. The teacher reviews myPLTW in class.
 
 - `docs/`: the site (GitHub Pages)
 - `tools/build.py`: rebuilds every page. Content is in `tools/book.py` (mission cards, plans, grading tables, quizzes), `tools/pilot.py` (research, animations, terms), `tools/data.py` (dates, points, Evidence Doc parts), and `tools/glossary.py`.
