@@ -141,7 +141,7 @@ def listen(slug):
     return f'<div class="listen" data-src="media/{slug}-listen.mp3" data-min="{m}"></div>'
 def mission(slug,kind):
     k=K[slug]; c,b,e=TYPE[k['type']]
-    return f'<section class="mission" aria-label="Mission card"><div class="mission__head"><span class="apb apb--{c}">{b}</span><span class="mission__when">{kind} · due date is on Canvas</span></div><p class="mission__apb">{e} Mr. T goes over it in class. Then you work from this page.</p><div class="mission__grid"><div class="mission__box mission__box--goal"><h3>🎯 Your goal</h3>{ul(k["goals"])}</div><div class="mission__box"><h3>🧰 You’ll need</h3>{ul(k["need"])}</div><div class="mission__box"><h3>⏳ Time and limits</h3>{ul([f"<strong>{len(k["plan"])} class meetings</strong>"]+k["time"])}</div></div></section>'
+    return f'<section class="mission" aria-label="Mission card"><div class="mission__head"><span class="apb apb--{c}">{b}</span><span class="mission__when">{kind} · due date is on Canvas</span></div><p class="mission__apb">{e} Read it in {PW} first. Mr. T goes over it in class. Then you work from this page.</p><div class="mission__grid"><div class="mission__box mission__box--goal"><h3>🎯 Your goal</h3>{ul(k["goals"])}</div><div class="mission__box"><h3>🧰 You’ll need</h3>{ul(k["need"])}</div><div class="mission__box"><h3>⏳ Time and limits</h3>{ul([f"<strong>{len(k["plan"])} class meetings</strong>"]+k["time"])}</div></div></section>'
 PW='<a class="ext" href="https://my.pltw.org" target="_blank" rel="noopener">myPLTW</a>'
 # what a student can only get somewhere else: (in Canvas, in myPLTW). No PLTW files on this site.
 FILES={'a1-1': ('', ''), 'a1-2': ('VEXcode block shapes', ''), 'a1-3': ('', ''), 'a1-4': ('', 'what the client needs, if you missed it in class'), 'a1-5': ('', 'what the client needs, if you missed it in class'), 'a1-6': ('', 'gear videos 1 to 9'), 'a1-7': ('', 'the 1.7 sketches'), 'a1-8': ('', ''), 'p1-9': ('', 'the Client Summaries'), 'a2-2': ('', 'what the client needs, if you missed it in class'), 'a2-3': ('pictures you can use for your decoration', ''), 'a2-4': ('', 'what the client needs, if you missed it in class'), 'p2-5': ('', 'the Client Summaries')}
@@ -149,10 +149,12 @@ FILES={'a1-1': ('', ''), 'a1-2': ('VEXcode block shapes', ''), 'a1-3': ('', ''),
 EXTRA={'a1-3':['Design Improvements','Delivery Cart Challenge','Drones to the Rescue'],'a1-5':['Limit the Shuffle','Loops with VEXcode VR'],'a1-6':['Mechanical Valley Game','Feel the Difference'],'a1-7':['Double Universal Joint Challenge','Concept Sketching'],'a1-8':['Wind Turbine Construction','Fidget Toy Challenge','Worm and Wheel Mechanisms'],'a2-1':['Conditional Logic in VEXcode VR'],'a2-2':['Distance Sensor','Advanced Conditionals in VEXcode VR'],'a2-3':['Leadscrew Mechanisms','Rack and Pinion Mechanisms','Crank and Slider Mechanisms'],'a2-4':['Belt Drive Mechanisms'],'p3-1':['Young Entrepreneur']}
 CV='<a class="ext" href="https://downey.instructure.com/courses/71676/assignments" target="_blank" rel="noopener">Canvas</a>'
 import buildguide; GD={x['slug']:x for x in buildguide.GUIDES}
+def rd(g): return {'a':'Activity','p':'Project'}[g[0]] if g!='p3-1' else 'Problem'
 def path(g):
     i=g[1:].replace('-','.'); team=g[0]=='p'
     if team: L=[f'<strong>Copy the {"notebook" if g=="p3-1" else "Doc"}.</strong> <a class="ext" href="{TEAM[g][0]}" target="_blank" rel="noopener">Make one copy for your team</a>, and share it with everyone.','<strong>Follow the plan.</strong> Do one day at a time, and fill in your '+('notebook' if g=='p3-1' else 'Doc')+' as you go.',f'<strong>Make your presentation.</strong> <a class="ext" href="{TEAM[g][1]}" target="_blank" rel="noopener">Copy the slides</a>, one per team.','<strong><a href="#turnin">Turn it in</a>.</strong> One PDF for the whole team, in '+CV+'.']
     else: L=[f'<strong>Open your Doc.</strong> In {CV}, open {i}, and then Google Assignments. Keep it open while you work.','<strong>Follow the plan.</strong> Do one day at a time, and fill in your Doc as you go.','<strong>Take the <a href="#check">self-check quiz</a>.</strong> It isn’t graded.','<strong><a href="#turnin">Turn it in</a>.</strong> Your own Doc, in Google Assignments.']
+    L.insert(0,f'<strong>Read {rd(g)} {i} in {PW}.</strong> Mr. T goes over it in class to start.')
     c,m=FILES.get(g,('','')); f=[f'<strong>In {CV}, on the {i} page:</strong> {c}.']*bool(c)+[f'<strong>In {PW}:</strong> {m}.']*bool(m)
     if g in GD: f.insert(0,f'<strong><a href="{GD[g]["file"]}.html">Animated build guide</a>:</strong> every step, with a parts list and pictures you can print.')
     if g=='p1-9': f.insert(0,'<strong><a href="build-1-8.html">Bevel gear build guide</a>:</strong> only if your design uses bevel gears.')
@@ -169,7 +171,10 @@ def early(g):
     return o
 def plan(slug):
     o='<h2>Step-by-step plan</h2><p class="plan__intro">Follow the steps in order. The days and minutes are a guide, and your teacher may add or move a day. Check off each checkpoint before you move on.</p><div class="plan">'
-    for x in K[slug]['plan']: o+=f'<div class="session"><p class="session__head">{x["d"]} · {x["n"]} min</p><ol class="steps">'+''.join(f'<li><span class="steps__min">{m} min</span><span>{t}</span></li>' for m,t in x['s'])+f'</ol><p class="checkpoint"><span aria-hidden="true">✔</span> <strong>Checkpoint:</strong> {x["c"]}</p></div>'
+    for k,x in enumerate(K[slug]['plan']):
+        if k==0: # start in myPLTW. The teacher is out on 1.7 Day 1.
+            w=f"Read {rd(slug)} {slug[1:].replace('-','.')} in {PW}{'' if slug=='a1-7' else ' with Mr. T'}. Then watch the video"; j=next(j for j,y in enumerate(x['s']) if 'Watch the video' in y[1]); x=dict(x,s=[(m,t.replace('Watch the video',w,1) if n==j else t) for n,(m,t) in enumerate(x['s'])])
+        o+=f'<div class="session"><p class="session__head">{x["d"]} · {x["n"]} min</p><ol class="steps">'+''.join(f'<li><span class="steps__min">{m} min</span><span>{t}</span></li>' for m,t in x['s'])+f'</ol><p class="checkpoint"><span aria-hidden="true">✔</span> <strong>Checkpoint:</strong> {x["c"]}</p></div>'
     return o+'</div>'
 def graded(slug):
     r=K[slug]['grade']; return '<h2>How it’s graded</h2><table class="dtable gr"><tbody><tr><th>What you do</th><th>Points</th></tr>'+''.join(f'<tr><td>{d}</td><td>{p}</td></tr>' for d,p,_ in r)+f'<tr class="tot"><td>Total</td><td>{sum(x[1] for x in r)}</td></tr></tbody></table>'
