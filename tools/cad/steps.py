@@ -1,7 +1,7 @@
 """Words for each 3D model. Our own wording; the full guides are in myPLTW."""
 import json,os,glob
 MD=os.path.dirname(os.path.abspath(__file__))+'/../../docs/models/'
-GUIDE='Use the build guide in Canvas for the exact holes.'
+GUIDE='Use the build guide for the exact holes.'
 ASM={
 'a1-1':dict(model='g1-1',credit='VEX EXP part models in the 3D view © VEX Robotics, used with permission. ',note='To build it, open the <a href="build-1-1.html">animated build guide</a>.',ui=dict(turn='Turn the crank',move='Move the crank to an end gear',moveb='Move the crank to the middle',dir=-1,done='<b>Crank on the middle gear.</b> Both end gears are outputs. They turn <b>opposite</b> to the crank.',end='<b>Crank on the end gear.</b> The middle gear is now an idler. The far gear turns the <b>same</b> way as the crank.'),steps=[
  ['Hold the shaft.','Bolt a bearing flat to the front of the plate with two long screws and two nuts. The top hole stays open for the shaft.'],
@@ -43,7 +43,7 @@ ASM={
  ['Add the tall shaft.','Slide a 12-inch shaft down through the top. Add the small bevel gear, with a collar above the bracket and one below the gear.'],
  ['Add the crank shaft.','Slide the other 12-inch shaft in from the side. Add the big bevel gear and its collars. The teeth should touch without squeezing.'],
  ['Add the crank.','Put a collar on each side of it.']]),
-'a2-3':dict(note='This is one example of a finished decoration: a flower that grows when you walk up. Build the cam and follower from your myPLTW guide. Then design your own decoration around it.',ui=dict(turn='Walk up to it',dir=1,done='<b>The flower grows when it sees you.</b> The sensor finds your hand, and the Brain starts the motor. The cam lifts the flower a little at a time. Then the flower drops back down.'),steps=[
+'a2-3':dict(note='This is one example of a finished decoration: a flower that grows when you walk up. Build the cam and follower with the <a href="build-2-3.html">build guide</a>. Then design your own decoration around it.',ui=dict(turn='Walk up to it',dir=1,done='<b>The flower grows when it sees you.</b> The sensor finds your hand, and the Brain starts the motor. The cam lifts the flower a little at a time. Then the flower drops back down.'),steps=[
  ['Make a wide base.','Cross two long plates. Bolt them together with four screws. A wide base can’t tip as easily.'],
  ['Stand up the tall plate.','Bolt the winch bracket behind it and a 90-degree gusset in front. Bolt the gusset to the base.'],
  ['Add side supports.','Bolt an angle gusset on each side. Push on the tower. It shouldn’t wobble.'],
